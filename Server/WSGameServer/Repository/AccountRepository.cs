@@ -6,7 +6,7 @@ namespace WSGameServer;
 public class AccountRepository : IRepository
 {
     private const int FirstWorkSlotIndex = 0;
-    private const int FirstInventorySlot = 0;
+    private const int SecondWorkSlotIndex = 1;
 
     private long _userId;
     private bool _isNewbie;
@@ -47,29 +47,60 @@ public class AccountRepository : IRepository
 
     private Task CreateAccountAsync(DbConnection connection)
     {
-        // 최초 로그인 적재 전에 계정·램볼·농사 배치를 한 번에 저장한다.
+        // 최초 로그인 적재 전에 계정 · 시작 캐릭터 2명의 배치 · 시작 자원을 한 번에 저장한다 (#165 · #171).
         return connection.InTransactionAsync(async tx =>
         {
             var userId = await tx.ExecuteScalarAsync<long>(
                 "INSERT INTO t_user (provider_id, nickname) VALUES (@pid, @nickname) RETURNING user_id",
                 new { pid = User.Pid, nickname = User.NickName });
-            var characterId = await GrantCharacterRepository.InsertCharacterAsync(
-                tx, userId, WSGameServer.User.DefaultCharacterTid, EContainer.Inventory, FirstInventorySlot);
 
-            await tx.ExecuteAsync(
-                @"INSERT INTO t_user_workstation_slot (user_id, slot_index, industry, industry_level, character_id)
-                  VALUES (@userId, @slotIndex, @industry, @industryLevel, @characterId)",
-                new
-                {
-                    userId,
-                    slotIndex = FirstWorkSlotIndex,
-                    industry = (int)IndustryType.Farming,
-                    industryLevel = WorkStationSlot.DefaultIndustryLevel,
-                    characterId,
-                });
+            await AssignStarterAsync(tx, userId, WSGameServer.User.DefaultCharacterTid, FirstWorkSlotIndex, IndustryType.Farming);
+            await AssignStarterAsync(tx, userId, (int)Constants.SecondCharacterTid, SecondWorkSlotIndex, IndustryType.Mining);
+            await GrantStarterResourcesAsync(tx, userId);
 
             _userId = userId;
         });
+    }
+
+    // 시작 캐릭터를 캐릭터 목록 칸(= 작업슬롯 번호)에 넣고 그 작업슬롯에 배치한다.
+    private static async Task AssignStarterAsync(DbConnection tx, long userId, int characterTid, int slotIndex, IndustryType industry)
+    {
+        var characterId = await GrantCharacterRepository.InsertCharacterAsync(tx, userId, characterTid, EContainer.Inventory, slotIndex);
+
+        await tx.ExecuteAsync(
+            @"INSERT INTO t_user_workstation_slot (user_id, slot_index, industry, industry_level, character_id)
+              VALUES (@userId, @slotIndex, @industry, @industryLevel, @characterId)",
+            new
+            {
+                userId,
+                slotIndex,
+                industry = (int)industry,
+                industryLevel = WorkStationSlot.DefaultIndustryLevel,
+                characterId,
+            });
+    }
+
+    // 산업마다 첫 자원(그 산업 ItemType의 가장 작은 TID)을 인벤토리 앞 칸부터 넣는다.
+    private static async Task GrantStarterResourcesAsync(DbConnection tx, long userId)
+    {
+        var slot = 0;
+        foreach (var itemTid in StarterResourceTids())
+        {
+            await tx.ExecuteAsync(
+                @"INSERT INTO t_user_inventory (user_id, container, slot, item_id, count)
+                  VALUES (@userId, @container, @slot, @itemTid, @count)",
+                new { userId, container = (int)EContainer.Inventory, slot, itemTid, count = Constants.StarterResourceCount });
+            slot++;
+        }
+    }
+
+    private static IEnumerable<int> StarterResourceTids()
+    {
+        return Enum.GetValues<IndustryType>()
+            .Where(industry => industry is > IndustryType.None and < IndustryType.Max)
+            .Select(industry => GameTable.ItemTable.All
+                .Where(row => (byte)row.ItemType == (byte)industry)
+                .Min(row => row.ItemTID));
     }
 
     public void Apply()
