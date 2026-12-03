@@ -44,7 +44,7 @@
 | [T-113](T-113-특성다양화.md) | 기획 — **특성 다양화** · 콘텐츠 특화 · 특별한 특성 · 다른 종류 (레벨형 T-108 위에) | 진우 | New | 보통 | 261205 |
 | [T-197](T-197-전투시스템기획.md) | 기획 — **전투 시스템** · 서버 즉시 계산 · 공격력·체력 · 프리셋 편성 확정(2026-11-09) · 남은 것: 파티·보스·승패·보상 · [이슈 #118](https://github.com/JeongTaeWoong99/Windows_simulator/issues/118) · 레이드(T-114)의 선행 | 진우 | In Progress | 높음 | 261205 |
 | [T-114](T-114-레이드기획.md) | 기획 — **레이드 콘텐츠** · 보스 = 레이드 + 전투로 결정 (2026-11-07) · 허수아비형([#116](https://github.com/JeongTaeWoong99/Windows_simulator/issues/116)) 보류 · 선행 [T-197](T-197-전투시스템기획.md) | 진우 | New | 보통 | 261205 |
-| [T-019](T-019-온보딩.md) | 온보딩 1일차 시나리오 설계 — **결정 ✅ 2026-11-26**: 튜토리얼·가이드 퀘스트 없음 · 시작 캐릭터 슬롯 배치([#163](https://github.com/JeongTaeWoong99/Windows_simulator/issues/163)) · 거래소 = 계정 레벨 · 랭킹 = 마을 종합 레벨 · 섬 → 마을 컨셉 · 남은 것: 문서 반영([#164](https://github.com/JeongTaeWoong99/Windows_simulator/issues/164)) | 진우 | In Progress | 높음 | 261205 |
+| [T-019](T-019-온보딩.md) | 온보딩 1일차 시나리오 설계 — **결정 ✅ 2026-11-26**: 튜토리얼·가이드 퀘스트 없음 · 시작 캐릭터 슬롯 배치([#163](https://github.com/JeongTaeWoong99/Windows_simulator/issues/163)) · 거래소 = 계정 레벨 · 랭킹 = 마을 종합 레벨 · 섬 → 마을 컨셉 · 남은 것: 문서 반영([#164](https://github.com/JeongTaeWoong99/Windows_simulator/issues/164)) | 진우 | Resolve | 높음 | 261205 |
 | [T-076](T-076-성장재료소비처.md) | 기획 — 자원·캐릭터·장비를 성장 재료로 쓸지 (중복 개체의 출구) — ✅ 캐릭터 = **응축 ★** · 장비 = **분해 → 재료** (2026-10-07) · 남은 것: 자원 먹이기 · A안(산업 자원 → 장비 강화) 판단 — [T-125](archive/T-125-산업특성화.md) ✅ 끝남 · [이슈 #42](https://github.com/JeongTaeWoong99/Windows_simulator/issues/42) | 진우 | In Progress | 보통 | 261205 |
 | [T-150](T-150-발굴유물감정기획.md) | 기획 — **유적 발굴 고유 콘텐츠** · 미감정 유물 → 골드로 감정 → 보상 · 낮은 확률로 아티팩트(보유 = 계정 영구 효과) · 서버 구현까지 끝 | 진우 | In Progress | 보통 | 261205 |
 
@@ -55,8 +55,8 @@
 | ID | 제목 | 담당 | 상태 | **무엇을 기다리나** | 우선순위 |
 |----|------|------|------|--------------------|----------|
 | [T-211](T-211-스팀로그인클라연동.md) | 클라 — **스팀 로그인 연동** · 에디터 Id 유지 · 빌드는 로그인 화면 없이 바로 게임 · 실행 경로별 환경 표 · 에디터 시험 환경 ✅ (480 실측 2026-11-23) · [이슈 #152](https://github.com/JeongTaeWoong99/Windows_simulator/issues/152) · [#144](https://github.com/JeongTaeWoong99/Windows_simulator/issues/144) | 태웅 | In Progress | 서버 설정 확인(#152 · T-207) · AppID(T-210) | 높음 |
-| [T-212](T-212-슬롯소모품자동사용확대.md) | 클라 — **나침반 · 보물 지도 슬롯 자동 사용 ON/OFF** · 인벤토리 클릭은 안내로 · [이슈 #153](https://github.com/JeongTaeWoong99/Windows_simulator/issues/153) | 태웅 | New | 서버 PR #162 머지 — 결정은 #153에서 끝남(나침반만 자동 · 보물 지도는 직접 사용) | 보통 |
-| [T-214](T-214-스팀업적.md) | 클라 — **스팀 업적** · 게임 사건 → 업적 연결 구조 · 480(Spacewar) 업적으로 동작 시험 · 목록은 기획 · 등록은 AppID 뒤 | 태웅 | New | 업적 목록(기획) · 등록은 AppID(T-210) | 보통 |
+| [T-212](T-212-슬롯소모품자동사용확대.md) | 클라 — **나침반 슬롯 자동 사용 ON/OFF** · 인벤토리 클릭은 안내로 · 클라 ✅ · 실측만 남음 · [이슈 #168](https://github.com/JeongTaeWoong99/Windows_simulator/issues/168)(#153 합침) | 태웅 | In Progress | ⏸ 나침반 1개 = 판정 1번 · 2종으로 데이터 정리 (#168 · 진우) | 보통 |
+| [T-214](T-214-스팀업적.md) | 클라 — **스팀 업적** · 구조 ✅ `SteamAchievementManager.Unlock` · 480 걸기·되돌리기 에디터 ✅ · 남은 것: 목록(기획) · 판정 위치 · 빌드 시험 | 태웅 | In Progress | 업적 목록(기획) · 등록은 AppID(T-210) | 보통 |
 
 ### 🎨 뒤로 미뤘다
 
@@ -68,7 +68,7 @@
 > 지금은 비어 있다. 🎨만 남은 **클라** 일감(T-031·T-015·T-052·T-039)은 [`art/`](art/README.md)로, T-051은 [`later/`](later/README.md)로 옮겼다(2026-09-28).
 > 나머지 🎨는 항목 하나로 다른 일감 안에 산다 — 지금은 없다(T-033 연출 2026-10-09 끝).
 
-> 끝난 일감 185건은 [`archive/README.md`](archive/README.md)에 있다.
+> 끝난 일감 190건은 [`archive/README.md`](archive/README.md)에 있다.
 
 ---
 
