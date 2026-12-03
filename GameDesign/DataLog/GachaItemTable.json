@@ -610,10 +610,10 @@
   {
     "GachaItemTID": 26006,
     "GachaId": 26,
-    "ItemTID": 100011,
-    "Count": 1,
+    "ItemTID": 100037,
+    "Count": 20,
     "Weight": 1050,
-    "Description": "상자 전용 은빛 나침반 (감정 · 풀 13에서)"
+    "Description": "상자 전용 황금 나침반 x20 (감정 · 풀 13에서) (#168 은빛 대체)"
   },
   {
     "GachaItemTID": 26007,
@@ -1187,49 +1187,49 @@
     "GachaItemTID": 9020,
     "GachaId": 9,
     "ItemTID": 100036,
-    "Count": 1,
+    "Count": 20,
     "Weight": 7161000,
-    "Description": "상자 전용 낡은 나침반 (#111)"
+    "Description": "상자 전용 낡은 나침반 x20 (#111 · #168)"
   },
   {
     "GachaItemTID": 12020,
     "GachaId": 12,
     "ItemTID": 100036,
-    "Count": 1,
+    "Count": 20,
     "Weight": 13020000,
-    "Description": "상자 전용 낡은 나침반 (#111)"
+    "Description": "상자 전용 낡은 나침반 x20 (#111 · #168)"
   },
   {
     "GachaItemTID": 15020,
     "GachaId": 15,
     "ItemTID": 100036,
-    "Count": 1,
+    "Count": 20,
     "Weight": 7161000,
-    "Description": "상자 전용 낡은 나침반 (#111)"
+    "Description": "상자 전용 낡은 나침반 x20 (#111 · #168)"
   },
   {
     "GachaItemTID": 18020,
     "GachaId": 18,
     "ItemTID": 100036,
-    "Count": 1,
+    "Count": 20,
     "Weight": 13020000,
-    "Description": "상자 전용 낡은 나침반 (#111)"
+    "Description": "상자 전용 낡은 나침반 x20 (#111 · #168)"
   },
   {
     "GachaItemTID": 21020,
     "GachaId": 21,
     "ItemTID": 100036,
-    "Count": 1,
+    "Count": 20,
     "Weight": 13020000,
-    "Description": "상자 전용 낡은 나침반 (#111)"
+    "Description": "상자 전용 낡은 나침반 x20 (#111 · #168)"
   },
   {
     "GachaItemTID": 25020,
     "GachaId": 25,
     "ItemTID": 100036,
-    "Count": 1,
+    "Count": 20,
     "Weight": 1050,
-    "Description": "상자 전용 낡은 나침반 (감정 · 풀 9에서) (#111)"
+    "Description": "상자 전용 낡은 나침반 x20 (감정 · 풀 9에서) (#111 · #168)"
   },
   {
     "GachaItemTID": 26020,
@@ -1323,8 +1323,8 @@
     "GachaItemTID": 37020,
     "GachaId": 37,
     "ItemTID": 100036,
-    "Count": 1,
+    "Count": 20,
     "Weight": 13020000,
-    "Description": "상자 전용 낡은 나침반 (#111)"
+    "Description": "상자 전용 낡은 나침반 x20 (#111 · #168)"
   }
 ]
