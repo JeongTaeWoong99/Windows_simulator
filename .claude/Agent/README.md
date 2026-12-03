@@ -23,6 +23,7 @@
 
 ## INDEX
 
+- [2026-12-03 테마 상자 열기 보상 확정](2026-12-03-theme-box-open-reward-final.md) — `#data` `#design` 판정 10번어치 · 칸 비율 7.1 · 장비 행은 두고 나머지를 맞춘다(정확 비율 테스트)
 - [2026-12-03 나침반 2종 정리](2026-12-03-compass-two-kinds.md) — `#data` `#server` 1개 = 판정 1번 · 은빛 삭제 → 마이그레이션 0018로 황금 · 상자 풀 ×20
 - [2026-11-27 아티팩트 도감 특수 줄 · 창 크기 드롭다운](2026-11-27-codex-special-rows-dropdown-fix.md) — `#client` 상자·레이드 줄은 Special + 얻는 곳으로 표에서 가른다 · 드롭다운 Viewport 앵커 접힘 · eval 5초 제한
 - [2026-11-26 위젯 알림 줄 · 큐브 자동 [내리기] · 레드닷 4곳](2026-11-26-widget-alert-strip-red-dots.md) — `#client` 팝업 DIM 유지 · 큐브 창은 CanvasGroup으로 숨김(끄면 루프가 선다) · `UIManager.Reopened`로 복원 · 열리면 경고 점(툴팁)

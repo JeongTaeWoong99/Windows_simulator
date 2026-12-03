@@ -180,7 +180,7 @@
     "GachaId": 9,
     "ArtifactTID": 24,
     "Count": 1,
-    "Weight": 6580126,
+    "Weight": 1498478,
     "Description": "개척자의 상자 · 장인의 나무 자"
   },
   {
@@ -188,7 +188,7 @@
     "GachaId": 12,
     "ArtifactTID": 25,
     "Count": 1,
-    "Weight": 11956684,
+    "Weight": 2706282,
     "Description": "산골 상자 · 은빛 수확패"
   },
   {
@@ -196,7 +196,7 @@
     "GachaId": 15,
     "ArtifactTID": 34,
     "Count": 1,
-    "Weight": 6582101,
+    "Weight": 1503490,
     "Description": "광부의 상자 · 광부의 등불"
   },
   {
@@ -204,7 +204,7 @@
     "GachaId": 18,
     "ArtifactTID": 35,
     "Count": 1,
-    "Weight": 11956684,
+    "Weight": 2706282,
     "Description": "요새 보급 상자 · 보급관의 인장"
   },
   {
@@ -212,7 +212,7 @@
     "GachaId": 21,
     "ArtifactTID": 36,
     "Count": 1,
-    "Weight": 11956685,
+    "Weight": 2706282,
     "Description": "성주의 상자 · 성주의 열쇠"
   },
   {
@@ -244,7 +244,7 @@
     "GachaId": 37,
     "ArtifactTID": 37,
     "Count": 1,
-    "Weight": 11956684,
+    "Weight": 2706282,
     "Description": "왕실 상자 · 왕실의 홀"
   }
 ]
