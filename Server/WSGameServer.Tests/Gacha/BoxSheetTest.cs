@@ -109,6 +109,40 @@ public class BoxSheetTest
         }
     }
 
+    [Theory]
+    [InlineData(100081)]
+    [InlineData(100082)]
+    [InlineData(100083)]
+    [InlineData(100084)]
+    [InlineData(100085)]
+    [InlineData(100086)]
+    public void 테마_상자의_칸_비율은_레벨테마_7_1을_따른다(int boxTid)
+    {
+        // 7.1 — 장비·장신구 32.66 · 캐릭터 16.33 · 재료 20 · 골드 20 · 소모품 10.21 · 아티팩트 0.8 (%)
+        var poolId = GameTable.ItemTable[boxTid].OpenGachaId;
+        var items = GameTable.GachaItemTable.All.Where(r => r.GachaId == poolId).ToArray();
+        var shares = new Dictionary<string, long>
+        {
+            ["장비"]   = GameTable.GachaEquipTable.All.Where(r => r.GachaId == poolId).Sum(r => (long)r.Weight),
+            ["캐릭터"] = GameTable.GachaCharacterTable.All.Where(r => r.GachaId == poolId).Sum(r => (long)r.Weight),
+            ["재료"]   = items.Where(r => GameTable.ItemTable[r.ItemTID].ItemType != ItemType.Consumable).Sum(r => (long)r.Weight),
+            ["골드"]   = GameTable.GachaGoldTable.All.Where(r => r.GachaId == poolId).Sum(r => (long)r.Weight),
+            ["소모품"] = items.Where(r => GameTable.ItemTable[r.ItemTID].ItemType == ItemType.Consumable).Sum(r => (long)r.Weight),
+            ["아티팩트"] = GameTable.GachaArtifactTable.All.Where(r => r.GachaId == poolId).Sum(r => (long)r.Weight),
+        };
+        var total = shares.Values.Sum();
+        var expectedPerMillion = new Dictionary<string, int>
+        {
+            ["장비"] = 326_600, ["캐릭터"] = 163_300, ["재료"] = 200_000, ["골드"] = 200_000, ["소모품"] = 102_100, ["아티팩트"] = 8_000,
+        };
+
+        foreach (var (slot, expected) in expectedPerMillion)
+        {
+            var actual = shares[slot] * 1_000_000m / total;
+            Math.Abs(actual - expected).ShouldBeLessThanOrEqualTo(1m, slot);
+        }
+    }
+
     [Fact]
     public void 옛_재질_상자_15종은_표에_없다()
     {

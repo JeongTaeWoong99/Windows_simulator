@@ -1364,7 +1364,7 @@
     "GachaId": 9,
     "CharacterTID": 1001,
     "Count": 1,
-    "Weight": 10731213,
+    "Weight": 2447015,
     "Description": "Common 떠돌이 전사 (개척자의 상자)"
   },
   {
@@ -1372,7 +1372,7 @@
     "GachaId": 9,
     "CharacterTID": 1007,
     "Count": 1,
-    "Weight": 10731213,
+    "Weight": 2447015,
     "Description": "Common 들쥐 (개척자의 상자)"
   },
   {
@@ -1380,7 +1380,7 @@
     "GachaId": 9,
     "CharacterTID": 1008,
     "Count": 1,
-    "Weight": 10731213,
+    "Weight": 2447015,
     "Description": "Common 견습 발굴꾼 (개척자의 상자)"
   },
   {
@@ -1388,7 +1388,7 @@
     "GachaId": 9,
     "CharacterTID": 1009,
     "Count": 1,
-    "Weight": 10731213,
+    "Weight": 2447015,
     "Description": "Common 동굴 박쥐 (개척자의 상자)"
   },
   {
@@ -1396,7 +1396,7 @@
     "GachaId": 9,
     "CharacterTID": 1010,
     "Count": 1,
-    "Weight": 10731213,
+    "Weight": 2447015,
     "Description": "Common 견습 나무꾼 (개척자의 상자)"
   },
   {
@@ -1404,7 +1404,7 @@
     "GachaId": 9,
     "CharacterTID": 1011,
     "Count": 1,
-    "Weight": 10731213,
+    "Weight": 2447015,
     "Description": "Common 흡혈 박쥐 (개척자의 상자)"
   },
   {
@@ -1412,7 +1412,7 @@
     "GachaId": 9,
     "CharacterTID": 1002,
     "Count": 1,
-    "Weight": 5365606,
+    "Weight": 1223507,
     "Description": "Uncommon 숲 슬라임 (개척자의 상자)"
   },
   {
@@ -1420,7 +1420,7 @@
     "GachaId": 9,
     "CharacterTID": 1003,
     "Count": 1,
-    "Weight": 5365606,
+    "Weight": 1223507,
     "Description": "Uncommon 뿔쥐 (개척자의 상자)"
   },
   {
@@ -1428,7 +1428,7 @@
     "GachaId": 9,
     "CharacterTID": 1004,
     "Count": 1,
-    "Weight": 5365606,
+    "Weight": 1223507,
     "Description": "Uncommon 가시 슬라임 (개척자의 상자)"
   },
   {
@@ -1436,7 +1436,7 @@
     "GachaId": 9,
     "CharacterTID": 1005,
     "Count": 1,
-    "Weight": 5365606,
+    "Weight": 1223507,
     "Description": "Uncommon 방랑 기사 (개척자의 상자)"
   },
   {
@@ -1444,7 +1444,7 @@
     "GachaId": 9,
     "CharacterTID": 1006,
     "Count": 1,
-    "Weight": 5365606,
+    "Weight": 1223507,
     "Description": "Uncommon 날개 눈알 (개척자의 상자)"
   },
   {
@@ -1452,7 +1452,7 @@
     "GachaId": 9,
     "CharacterTID": 1012,
     "Count": 1,
-    "Weight": 5365606,
+    "Weight": 1223507,
     "Description": "Uncommon 망령 마법사 (개척자의 상자)"
   },
   {
@@ -1460,7 +1460,7 @@
     "GachaId": 9,
     "CharacterTID": 1013,
     "Count": 1,
-    "Weight": 5365606,
+    "Weight": 1223507,
     "Description": "Uncommon 화염 마법사 (개척자의 상자)"
   },
   {
@@ -1468,7 +1468,7 @@
     "GachaId": 9,
     "CharacterTID": 1014,
     "Count": 1,
-    "Weight": 5365606,
+    "Weight": 1223507,
     "Description": "Uncommon 나무꾼 (개척자의 상자)"
   },
   {
@@ -1476,7 +1476,7 @@
     "GachaId": 9,
     "CharacterTID": 1031,
     "Count": 1,
-    "Weight": 5365606,
+    "Weight": 1223507,
     "Description": "Uncommon 숙련 채굴꾼 (개척자의 상자)"
   },
   {
@@ -1484,7 +1484,7 @@
     "GachaId": 9,
     "CharacterTID": 1032,
     "Count": 1,
-    "Weight": 5365606,
+    "Weight": 1223507,
     "Description": "Uncommon 탐험가 (개척자의 상자)"
   },
   {
@@ -1492,7 +1492,7 @@
     "GachaId": 9,
     "CharacterTID": 1040,
     "Count": 1,
-    "Weight": 5365606,
+    "Weight": 1223507,
     "Description": "Uncommon 독 슬라임 (개척자의 상자)"
   },
   {
@@ -1500,7 +1500,7 @@
     "GachaId": 9,
     "CharacterTID": 1015,
     "Count": 1,
-    "Weight": 1341402,
+    "Weight": 305877,
     "Description": "Rare 미믹 (개척자의 상자)"
   },
   {
@@ -1508,7 +1508,7 @@
     "GachaId": 9,
     "CharacterTID": 1016,
     "Count": 1,
-    "Weight": 1341402,
+    "Weight": 305877,
     "Description": "Rare 버섯 인간 (개척자의 상자)"
   },
   {
@@ -1516,7 +1516,7 @@
     "GachaId": 9,
     "CharacterTID": 1017,
     "Count": 1,
-    "Weight": 1341402,
+    "Weight": 305877,
     "Description": "Rare 고블린 (개척자의 상자)"
   },
   {
@@ -1524,7 +1524,7 @@
     "GachaId": 9,
     "CharacterTID": 1018,
     "Count": 1,
-    "Weight": 1341402,
+    "Weight": 305877,
     "Description": "Rare 은빛 기사 (개척자의 상자)"
   },
   {
@@ -1532,7 +1532,7 @@
     "GachaId": 9,
     "CharacterTID": 1019,
     "Count": 1,
-    "Weight": 1341402,
+    "Weight": 305877,
     "Description": "Rare 그림자 마법사 (개척자의 상자)"
   },
   {
@@ -1540,7 +1540,7 @@
     "GachaId": 9,
     "CharacterTID": 1020,
     "Count": 1,
-    "Weight": 1341402,
+    "Weight": 305877,
     "Description": "Rare 무예가 (개척자의 상자)"
   },
   {
@@ -1548,7 +1548,7 @@
     "GachaId": 9,
     "CharacterTID": 1021,
     "Count": 1,
-    "Weight": 1341402,
+    "Weight": 305877,
     "Description": "Rare 해골 병사 (개척자의 상자)"
   },
   {
@@ -1556,7 +1556,7 @@
     "GachaId": 9,
     "CharacterTID": 1038,
     "Count": 1,
-    "Weight": 1341466,
+    "Weight": 305892,
     "Description": "Rare 숙련 벌목꾼 (개척자의 상자)"
   },
   {
@@ -1564,7 +1564,7 @@
     "GachaId": 12,
     "CharacterTID": 1001,
     "Count": 1,
-    "Weight": 10562275,
+    "Weight": 2393820,
     "Description": "Common 떠돌이 전사 (산골 상자)"
   },
   {
@@ -1572,7 +1572,7 @@
     "GachaId": 12,
     "CharacterTID": 1007,
     "Count": 1,
-    "Weight": 10562275,
+    "Weight": 2393820,
     "Description": "Common 들쥐 (산골 상자)"
   },
   {
@@ -1580,7 +1580,7 @@
     "GachaId": 12,
     "CharacterTID": 1008,
     "Count": 1,
-    "Weight": 10562275,
+    "Weight": 2393820,
     "Description": "Common 견습 발굴꾼 (산골 상자)"
   },
   {
@@ -1588,7 +1588,7 @@
     "GachaId": 12,
     "CharacterTID": 1009,
     "Count": 1,
-    "Weight": 10562275,
+    "Weight": 2393820,
     "Description": "Common 동굴 박쥐 (산골 상자)"
   },
   {
@@ -1596,7 +1596,7 @@
     "GachaId": 12,
     "CharacterTID": 1010,
     "Count": 1,
-    "Weight": 10562275,
+    "Weight": 2393820,
     "Description": "Common 견습 나무꾼 (산골 상자)"
   },
   {
@@ -1604,7 +1604,7 @@
     "GachaId": 12,
     "CharacterTID": 1011,
     "Count": 1,
-    "Weight": 10562275,
+    "Weight": 2393820,
     "Description": "Common 흡혈 박쥐 (산골 상자)"
   },
   {
@@ -1612,7 +1612,7 @@
     "GachaId": 12,
     "CharacterTID": 1002,
     "Count": 1,
-    "Weight": 9528206,
+    "Weight": 2159460,
     "Description": "Uncommon 숲 슬라임 (산골 상자)"
   },
   {
@@ -1620,7 +1620,7 @@
     "GachaId": 12,
     "CharacterTID": 1003,
     "Count": 1,
-    "Weight": 9528206,
+    "Weight": 2159460,
     "Description": "Uncommon 뿔쥐 (산골 상자)"
   },
   {
@@ -1628,7 +1628,7 @@
     "GachaId": 12,
     "CharacterTID": 1004,
     "Count": 1,
-    "Weight": 9528206,
+    "Weight": 2159460,
     "Description": "Uncommon 가시 슬라임 (산골 상자)"
   },
   {
@@ -1636,7 +1636,7 @@
     "GachaId": 12,
     "CharacterTID": 1005,
     "Count": 1,
-    "Weight": 9528206,
+    "Weight": 2159460,
     "Description": "Uncommon 방랑 기사 (산골 상자)"
   },
   {
@@ -1644,7 +1644,7 @@
     "GachaId": 12,
     "CharacterTID": 1006,
     "Count": 1,
-    "Weight": 9528206,
+    "Weight": 2159460,
     "Description": "Uncommon 날개 눈알 (산골 상자)"
   },
   {
@@ -1652,7 +1652,7 @@
     "GachaId": 12,
     "CharacterTID": 1012,
     "Count": 1,
-    "Weight": 9528206,
+    "Weight": 2159460,
     "Description": "Uncommon 망령 마법사 (산골 상자)"
   },
   {
@@ -1660,7 +1660,7 @@
     "GachaId": 12,
     "CharacterTID": 1013,
     "Count": 1,
-    "Weight": 9528206,
+    "Weight": 2159460,
     "Description": "Uncommon 화염 마법사 (산골 상자)"
   },
   {
@@ -1668,7 +1668,7 @@
     "GachaId": 12,
     "CharacterTID": 1014,
     "Count": 1,
-    "Weight": 9528206,
+    "Weight": 2159460,
     "Description": "Uncommon 나무꾼 (산골 상자)"
   },
   {
@@ -1676,7 +1676,7 @@
     "GachaId": 12,
     "CharacterTID": 1031,
     "Count": 1,
-    "Weight": 9528206,
+    "Weight": 2159460,
     "Description": "Uncommon 숙련 채굴꾼 (산골 상자)"
   },
   {
@@ -1684,7 +1684,7 @@
     "GachaId": 12,
     "CharacterTID": 1032,
     "Count": 1,
-    "Weight": 9528206,
+    "Weight": 2159460,
     "Description": "Uncommon 탐험가 (산골 상자)"
   },
   {
@@ -1692,7 +1692,7 @@
     "GachaId": 12,
     "CharacterTID": 1040,
     "Count": 1,
-    "Weight": 9528206,
+    "Weight": 2159460,
     "Description": "Uncommon 독 슬라임 (산골 상자)"
   },
   {
@@ -1700,7 +1700,7 @@
     "GachaId": 12,
     "CharacterTID": 1015,
     "Count": 1,
-    "Weight": 7617025,
+    "Weight": 1726312,
     "Description": "Rare 미믹 (산골 상자)"
   },
   {
@@ -1708,7 +1708,7 @@
     "GachaId": 12,
     "CharacterTID": 1016,
     "Count": 1,
-    "Weight": 7617025,
+    "Weight": 1726312,
     "Description": "Rare 버섯 인간 (산골 상자)"
   },
   {
@@ -1716,7 +1716,7 @@
     "GachaId": 12,
     "CharacterTID": 1017,
     "Count": 1,
-    "Weight": 7617025,
+    "Weight": 1726312,
     "Description": "Rare 고블린 (산골 상자)"
   },
   {
@@ -1724,7 +1724,7 @@
     "GachaId": 12,
     "CharacterTID": 1018,
     "Count": 1,
-    "Weight": 7617025,
+    "Weight": 1726312,
     "Description": "Rare 은빛 기사 (산골 상자)"
   },
   {
@@ -1732,7 +1732,7 @@
     "GachaId": 12,
     "CharacterTID": 1019,
     "Count": 1,
-    "Weight": 7617025,
+    "Weight": 1726312,
     "Description": "Rare 그림자 마법사 (산골 상자)"
   },
   {
@@ -1740,7 +1740,7 @@
     "GachaId": 12,
     "CharacterTID": 1020,
     "Count": 1,
-    "Weight": 7617025,
+    "Weight": 1726312,
     "Description": "Rare 무예가 (산골 상자)"
   },
   {
@@ -1748,7 +1748,7 @@
     "GachaId": 12,
     "CharacterTID": 1021,
     "Count": 1,
-    "Weight": 7617025,
+    "Weight": 1726312,
     "Description": "Rare 해골 병사 (산골 상자)"
   },
   {
@@ -1756,7 +1756,7 @@
     "GachaId": 12,
     "CharacterTID": 1038,
     "Count": 1,
-    "Weight": 7617025,
+    "Weight": 1726312,
     "Description": "Rare 숙련 벌목꾼 (산골 상자)"
   },
   {
@@ -1764,7 +1764,7 @@
     "GachaId": 12,
     "CharacterTID": 1022,
     "Count": 1,
-    "Weight": 1624965,
+    "Weight": 368280,
     "Description": "Epic 바위 골렘 (산골 상자)"
   },
   {
@@ -1772,7 +1772,7 @@
     "GachaId": 12,
     "CharacterTID": 1023,
     "Count": 1,
-    "Weight": 1624965,
+    "Weight": 368280,
     "Description": "Epic 고목 골렘 (산골 상자)"
   },
   {
@@ -1780,7 +1780,7 @@
     "GachaId": 12,
     "CharacterTID": 1024,
     "Count": 1,
-    "Weight": 1624965,
+    "Weight": 368280,
     "Description": "Epic 대검 전사 (산골 상자)"
   },
   {
@@ -1788,7 +1788,7 @@
     "GachaId": 12,
     "CharacterTID": 1025,
     "Count": 1,
-    "Weight": 1624965,
+    "Weight": 368280,
     "Description": "Epic 검왕 (산골 상자)"
   },
   {
@@ -1796,7 +1796,7 @@
     "GachaId": 12,
     "CharacterTID": 1026,
     "Count": 1,
-    "Weight": 1624965,
+    "Weight": 368280,
     "Description": "Epic 영웅 기사 (산골 상자)"
   },
   {
@@ -1804,7 +1804,7 @@
     "GachaId": 12,
     "CharacterTID": 1033,
     "Count": 1,
-    "Weight": 1624965,
+    "Weight": 368280,
     "Description": "Epic 드워프 발굴꾼 (산골 상자)"
   },
   {
@@ -1812,7 +1812,7 @@
     "GachaId": 12,
     "CharacterTID": 1036,
     "Count": 1,
-    "Weight": 1624965,
+    "Weight": 368280,
     "Description": "Epic 심연의 눈 사제 (산골 상자)"
   },
   {
@@ -1820,7 +1820,7 @@
     "GachaId": 12,
     "CharacterTID": 1037,
     "Count": 1,
-    "Weight": 1624965,
+    "Weight": 368280,
     "Description": "Epic 농부 (산골 상자)"
   },
   {
@@ -1828,7 +1828,7 @@
     "GachaId": 12,
     "CharacterTID": 1041,
     "Count": 1,
-    "Weight": 1624980,
+    "Weight": 368283,
     "Description": "Epic 얼음 골렘 (산골 상자)"
   },
   {
@@ -1836,7 +1836,7 @@
     "GachaId": 15,
     "CharacterTID": 1001,
     "Count": 1,
-    "Weight": 3801778,
+    "Weight": 869549,
     "Description": "Common 떠돌이 전사 (광부의 상자)"
   },
   {
@@ -1844,7 +1844,7 @@
     "GachaId": 15,
     "CharacterTID": 1007,
     "Count": 1,
-    "Weight": 3801778,
+    "Weight": 869549,
     "Description": "Common 들쥐 (광부의 상자)"
   },
   {
@@ -1852,7 +1852,7 @@
     "GachaId": 15,
     "CharacterTID": 1008,
     "Count": 1,
-    "Weight": 3801778,
+    "Weight": 869549,
     "Description": "Common 견습 발굴꾼 (광부의 상자)"
   },
   {
@@ -1860,7 +1860,7 @@
     "GachaId": 15,
     "CharacterTID": 1009,
     "Count": 1,
-    "Weight": 3801778,
+    "Weight": 869549,
     "Description": "Common 동굴 박쥐 (광부의 상자)"
   },
   {
@@ -1868,7 +1868,7 @@
     "GachaId": 15,
     "CharacterTID": 1010,
     "Count": 1,
-    "Weight": 3801778,
+    "Weight": 869549,
     "Description": "Common 견습 나무꾼 (광부의 상자)"
   },
   {
@@ -1876,7 +1876,7 @@
     "GachaId": 15,
     "CharacterTID": 1011,
     "Count": 1,
-    "Weight": 3801778,
+    "Weight": 869549,
     "Description": "Common 흡혈 박쥐 (광부의 상자)"
   },
   {
@@ -1884,7 +1884,7 @@
     "GachaId": 15,
     "CharacterTID": 1002,
     "Count": 1,
-    "Weight": 4147395,
+    "Weight": 948599,
     "Description": "Uncommon 숲 슬라임 (광부의 상자)"
   },
   {
@@ -1892,7 +1892,7 @@
     "GachaId": 15,
     "CharacterTID": 1003,
     "Count": 1,
-    "Weight": 4147395,
+    "Weight": 948599,
     "Description": "Uncommon 뿔쥐 (광부의 상자)"
   },
   {
@@ -1900,7 +1900,7 @@
     "GachaId": 15,
     "CharacterTID": 1004,
     "Count": 1,
-    "Weight": 4147395,
+    "Weight": 948599,
     "Description": "Uncommon 가시 슬라임 (광부의 상자)"
   },
   {
@@ -1908,7 +1908,7 @@
     "GachaId": 15,
     "CharacterTID": 1005,
     "Count": 1,
-    "Weight": 4147395,
+    "Weight": 948599,
     "Description": "Uncommon 방랑 기사 (광부의 상자)"
   },
   {
@@ -1916,7 +1916,7 @@
     "GachaId": 15,
     "CharacterTID": 1006,
     "Count": 1,
-    "Weight": 4147395,
+    "Weight": 948599,
     "Description": "Uncommon 날개 눈알 (광부의 상자)"
   },
   {
@@ -1924,7 +1924,7 @@
     "GachaId": 15,
     "CharacterTID": 1012,
     "Count": 1,
-    "Weight": 4147395,
+    "Weight": 948599,
     "Description": "Uncommon 망령 마법사 (광부의 상자)"
   },
   {
@@ -1932,7 +1932,7 @@
     "GachaId": 15,
     "CharacterTID": 1013,
     "Count": 1,
-    "Weight": 4147395,
+    "Weight": 948599,
     "Description": "Uncommon 화염 마법사 (광부의 상자)"
   },
   {
@@ -1940,7 +1940,7 @@
     "GachaId": 15,
     "CharacterTID": 1014,
     "Count": 1,
-    "Weight": 4147395,
+    "Weight": 948599,
     "Description": "Uncommon 나무꾼 (광부의 상자)"
   },
   {
@@ -1948,7 +1948,7 @@
     "GachaId": 15,
     "CharacterTID": 1031,
     "Count": 1,
-    "Weight": 4147395,
+    "Weight": 948599,
     "Description": "Uncommon 숙련 채굴꾼 (광부의 상자)"
   },
   {
@@ -1956,7 +1956,7 @@
     "GachaId": 15,
     "CharacterTID": 1032,
     "Count": 1,
-    "Weight": 4147395,
+    "Weight": 948599,
     "Description": "Uncommon 탐험가 (광부의 상자)"
   },
   {
@@ -1964,7 +1964,7 @@
     "GachaId": 15,
     "CharacterTID": 1040,
     "Count": 1,
-    "Weight": 4147395,
+    "Weight": 948599,
     "Description": "Uncommon 독 슬라임 (광부의 상자)"
   },
   {
@@ -1972,7 +1972,7 @@
     "GachaId": 15,
     "CharacterTID": 1015,
     "Count": 1,
-    "Weight": 4444726,
+    "Weight": 1016605,
     "Description": "Rare 미믹 (광부의 상자)"
   },
   {
@@ -1980,7 +1980,7 @@
     "GachaId": 15,
     "CharacterTID": 1016,
     "Count": 1,
-    "Weight": 4444726,
+    "Weight": 1016605,
     "Description": "Rare 버섯 인간 (광부의 상자)"
   },
   {
@@ -1988,7 +1988,7 @@
     "GachaId": 15,
     "CharacterTID": 1017,
     "Count": 1,
-    "Weight": 4444726,
+    "Weight": 1016605,
     "Description": "Rare 고블린 (광부의 상자)"
   },
   {
@@ -1996,7 +1996,7 @@
     "GachaId": 15,
     "CharacterTID": 1018,
     "Count": 1,
-    "Weight": 4444726,
+    "Weight": 1016605,
     "Description": "Rare 은빛 기사 (광부의 상자)"
   },
   {
@@ -2004,7 +2004,7 @@
     "GachaId": 15,
     "CharacterTID": 1019,
     "Count": 1,
-    "Weight": 4444726,
+    "Weight": 1016605,
     "Description": "Rare 그림자 마법사 (광부의 상자)"
   },
   {
@@ -2012,7 +2012,7 @@
     "GachaId": 15,
     "CharacterTID": 1020,
     "Count": 1,
-    "Weight": 4444726,
+    "Weight": 1016605,
     "Description": "Rare 무예가 (광부의 상자)"
   },
   {
@@ -2020,7 +2020,7 @@
     "GachaId": 15,
     "CharacterTID": 1021,
     "Count": 1,
-    "Weight": 4444726,
+    "Weight": 1016605,
     "Description": "Rare 해골 병사 (광부의 상자)"
   },
   {
@@ -2028,7 +2028,7 @@
     "GachaId": 15,
     "CharacterTID": 1038,
     "Count": 1,
-    "Weight": 4444726,
+    "Weight": 1016605,
     "Description": "Rare 숙련 벌목꾼 (광부의 상자)"
   },
   {
@@ -2036,7 +2036,7 @@
     "GachaId": 15,
     "CharacterTID": 1022,
     "Count": 1,
-    "Weight": 2907242,
+    "Weight": 664949,
     "Description": "Epic 바위 골렘 (광부의 상자)"
   },
   {
@@ -2044,7 +2044,7 @@
     "GachaId": 15,
     "CharacterTID": 1023,
     "Count": 1,
-    "Weight": 2907242,
+    "Weight": 664949,
     "Description": "Epic 고목 골렘 (광부의 상자)"
   },
   {
@@ -2052,7 +2052,7 @@
     "GachaId": 15,
     "CharacterTID": 1024,
     "Count": 1,
-    "Weight": 2907242,
+    "Weight": 664949,
     "Description": "Epic 대검 전사 (광부의 상자)"
   },
   {
@@ -2060,7 +2060,7 @@
     "GachaId": 15,
     "CharacterTID": 1025,
     "Count": 1,
-    "Weight": 2907242,
+    "Weight": 664949,
     "Description": "Epic 검왕 (광부의 상자)"
   },
   {
@@ -2068,7 +2068,7 @@
     "GachaId": 15,
     "CharacterTID": 1026,
     "Count": 1,
-    "Weight": 2907242,
+    "Weight": 664949,
     "Description": "Epic 영웅 기사 (광부의 상자)"
   },
   {
@@ -2076,7 +2076,7 @@
     "GachaId": 15,
     "CharacterTID": 1033,
     "Count": 1,
-    "Weight": 2907242,
+    "Weight": 664949,
     "Description": "Epic 드워프 발굴꾼 (광부의 상자)"
   },
   {
@@ -2084,7 +2084,7 @@
     "GachaId": 15,
     "CharacterTID": 1036,
     "Count": 1,
-    "Weight": 2907242,
+    "Weight": 664949,
     "Description": "Epic 심연의 눈 사제 (광부의 상자)"
   },
   {
@@ -2092,7 +2092,7 @@
     "GachaId": 15,
     "CharacterTID": 1037,
     "Count": 1,
-    "Weight": 2907242,
+    "Weight": 664949,
     "Description": "Epic 농부 (광부의 상자)"
   },
   {
@@ -2100,7 +2100,7 @@
     "GachaId": 15,
     "CharacterTID": 1041,
     "Count": 1,
-    "Weight": 2907242,
+    "Weight": 664949,
     "Description": "Epic 얼음 골렘 (광부의 상자)"
   },
   {
@@ -2108,7 +2108,7 @@
     "GachaId": 15,
     "CharacterTID": 1027,
     "Count": 1,
-    "Weight": 670902,
+    "Weight": 153450,
     "Description": "Legendary 죽음의 사신 (광부의 상자)"
   },
   {
@@ -2116,7 +2116,7 @@
     "GachaId": 15,
     "CharacterTID": 1028,
     "Count": 1,
-    "Weight": 670902,
+    "Weight": 153450,
     "Description": "Legendary 흑기사 (광부의 상자)"
   },
   {
@@ -2124,7 +2124,7 @@
     "GachaId": 15,
     "CharacterTID": 1029,
     "Count": 1,
-    "Weight": 670902,
+    "Weight": 153450,
     "Description": "Legendary 흑요석골렘 (광부의 상자)"
   },
   {
@@ -2132,7 +2132,7 @@
     "GachaId": 15,
     "CharacterTID": 1034,
     "Count": 1,
-    "Weight": 670902,
+    "Weight": 153450,
     "Description": "Legendary 보물 사냥꾼 (광부의 상자)"
   },
   {
@@ -2140,7 +2140,7 @@
     "GachaId": 15,
     "CharacterTID": 1035,
     "Count": 1,
-    "Weight": 670902,
+    "Weight": 153450,
     "Description": "Legendary 화염 군주 (광부의 상자)"
   },
   {
@@ -2148,7 +2148,7 @@
     "GachaId": 15,
     "CharacterTID": 1039,
     "Count": 1,
-    "Weight": 671015,
+    "Weight": 153476,
     "Description": "Legendary 백기사 (광부의 상자)"
   },
   {
@@ -2156,7 +2156,7 @@
     "GachaId": 18,
     "CharacterTID": 1001,
     "Count": 1,
-    "Weight": 4874896,
+    "Weight": 1104840,
     "Description": "Common 떠돌이 전사 (요새 보급 상자)"
   },
   {
@@ -2164,7 +2164,7 @@
     "GachaId": 18,
     "CharacterTID": 1007,
     "Count": 1,
-    "Weight": 4874896,
+    "Weight": 1104840,
     "Description": "Common 들쥐 (요새 보급 상자)"
   },
   {
@@ -2172,7 +2172,7 @@
     "GachaId": 18,
     "CharacterTID": 1008,
     "Count": 1,
-    "Weight": 4874896,
+    "Weight": 1104840,
     "Description": "Common 견습 발굴꾼 (요새 보급 상자)"
   },
   {
@@ -2180,7 +2180,7 @@
     "GachaId": 18,
     "CharacterTID": 1009,
     "Count": 1,
-    "Weight": 4874896,
+    "Weight": 1104840,
     "Description": "Common 동굴 박쥐 (요새 보급 상자)"
   },
   {
@@ -2188,7 +2188,7 @@
     "GachaId": 18,
     "CharacterTID": 1010,
     "Count": 1,
-    "Weight": 4874896,
+    "Weight": 1104840,
     "Description": "Common 견습 나무꾼 (요새 보급 상자)"
   },
   {
@@ -2196,7 +2196,7 @@
     "GachaId": 18,
     "CharacterTID": 1011,
     "Count": 1,
-    "Weight": 4874896,
+    "Weight": 1104840,
     "Description": "Common 흡혈 박쥐 (요새 보급 상자)"
   },
   {
@@ -2204,7 +2204,7 @@
     "GachaId": 18,
     "CharacterTID": 1002,
     "Count": 1,
-    "Weight": 5982827,
+    "Weight": 1355940,
     "Description": "Uncommon 숲 슬라임 (요새 보급 상자)"
   },
   {
@@ -2212,7 +2212,7 @@
     "GachaId": 18,
     "CharacterTID": 1003,
     "Count": 1,
-    "Weight": 5982827,
+    "Weight": 1355940,
     "Description": "Uncommon 뿔쥐 (요새 보급 상자)"
   },
   {
@@ -2220,7 +2220,7 @@
     "GachaId": 18,
     "CharacterTID": 1004,
     "Count": 1,
-    "Weight": 5982827,
+    "Weight": 1355940,
     "Description": "Uncommon 가시 슬라임 (요새 보급 상자)"
   },
   {
@@ -2228,7 +2228,7 @@
     "GachaId": 18,
     "CharacterTID": 1005,
     "Count": 1,
-    "Weight": 5982827,
+    "Weight": 1355940,
     "Description": "Uncommon 방랑 기사 (요새 보급 상자)"
   },
   {
@@ -2236,7 +2236,7 @@
     "GachaId": 18,
     "CharacterTID": 1006,
     "Count": 1,
-    "Weight": 5982827,
+    "Weight": 1355940,
     "Description": "Uncommon 날개 눈알 (요새 보급 상자)"
   },
   {
@@ -2244,7 +2244,7 @@
     "GachaId": 18,
     "CharacterTID": 1012,
     "Count": 1,
-    "Weight": 5982827,
+    "Weight": 1355940,
     "Description": "Uncommon 망령 마법사 (요새 보급 상자)"
   },
   {
@@ -2252,7 +2252,7 @@
     "GachaId": 18,
     "CharacterTID": 1013,
     "Count": 1,
-    "Weight": 5982827,
+    "Weight": 1355940,
     "Description": "Uncommon 화염 마법사 (요새 보급 상자)"
   },
   {
@@ -2260,7 +2260,7 @@
     "GachaId": 18,
     "CharacterTID": 1014,
     "Count": 1,
-    "Weight": 5982827,
+    "Weight": 1355940,
     "Description": "Uncommon 나무꾼 (요새 보급 상자)"
   },
   {
@@ -2268,7 +2268,7 @@
     "GachaId": 18,
     "CharacterTID": 1031,
     "Count": 1,
-    "Weight": 5982827,
+    "Weight": 1355940,
     "Description": "Uncommon 숙련 채굴꾼 (요새 보급 상자)"
   },
   {
@@ -2276,7 +2276,7 @@
     "GachaId": 18,
     "CharacterTID": 1032,
     "Count": 1,
-    "Weight": 5982827,
+    "Weight": 1355940,
     "Description": "Uncommon 탐험가 (요새 보급 상자)"
   },
   {
@@ -2284,7 +2284,7 @@
     "GachaId": 18,
     "CharacterTID": 1040,
     "Count": 1,
-    "Weight": 5982827,
+    "Weight": 1355940,
     "Description": "Uncommon 독 슬라임 (요새 보급 상자)"
   },
   {
@@ -2292,7 +2292,7 @@
     "GachaId": 18,
     "CharacterTID": 1015,
     "Count": 1,
-    "Weight": 7921707,
+    "Weight": 1795365,
     "Description": "Rare 미믹 (요새 보급 상자)"
   },
   {
@@ -2300,7 +2300,7 @@
     "GachaId": 18,
     "CharacterTID": 1016,
     "Count": 1,
-    "Weight": 7921707,
+    "Weight": 1795365,
     "Description": "Rare 버섯 인간 (요새 보급 상자)"
   },
   {
@@ -2308,7 +2308,7 @@
     "GachaId": 18,
     "CharacterTID": 1017,
     "Count": 1,
-    "Weight": 7921707,
+    "Weight": 1795365,
     "Description": "Rare 고블린 (요새 보급 상자)"
   },
   {
@@ -2316,7 +2316,7 @@
     "GachaId": 18,
     "CharacterTID": 1018,
     "Count": 1,
-    "Weight": 7921707,
+    "Weight": 1795365,
     "Description": "Rare 은빛 기사 (요새 보급 상자)"
   },
   {
@@ -2324,7 +2324,7 @@
     "GachaId": 18,
     "CharacterTID": 1019,
     "Count": 1,
-    "Weight": 7921707,
+    "Weight": 1795365,
     "Description": "Rare 그림자 마법사 (요새 보급 상자)"
   },
   {
@@ -2332,7 +2332,7 @@
     "GachaId": 18,
     "CharacterTID": 1020,
     "Count": 1,
-    "Weight": 7921707,
+    "Weight": 1795365,
     "Description": "Rare 무예가 (요새 보급 상자)"
   },
   {
@@ -2340,7 +2340,7 @@
     "GachaId": 18,
     "CharacterTID": 1021,
     "Count": 1,
-    "Weight": 7921707,
+    "Weight": 1795365,
     "Description": "Rare 해골 병사 (요새 보급 상자)"
   },
   {
@@ -2348,7 +2348,7 @@
     "GachaId": 18,
     "CharacterTID": 1038,
     "Count": 1,
-    "Weight": 7921707,
+    "Weight": 1795365,
     "Description": "Rare 숙련 벌목꾼 (요새 보급 상자)"
   },
   {
@@ -2356,7 +2356,7 @@
     "GachaId": 18,
     "CharacterTID": 1022,
     "Count": 1,
-    "Weight": 6499862,
+    "Weight": 1473120,
     "Description": "Epic 바위 골렘 (요새 보급 상자)"
   },
   {
@@ -2364,7 +2364,7 @@
     "GachaId": 18,
     "CharacterTID": 1023,
     "Count": 1,
-    "Weight": 6499862,
+    "Weight": 1473120,
     "Description": "Epic 고목 골렘 (요새 보급 상자)"
   },
   {
@@ -2372,7 +2372,7 @@
     "GachaId": 18,
     "CharacterTID": 1024,
     "Count": 1,
-    "Weight": 6499862,
+    "Weight": 1473120,
     "Description": "Epic 대검 전사 (요새 보급 상자)"
   },
   {
@@ -2380,7 +2380,7 @@
     "GachaId": 18,
     "CharacterTID": 1025,
     "Count": 1,
-    "Weight": 6499862,
+    "Weight": 1473120,
     "Description": "Epic 검왕 (요새 보급 상자)"
   },
   {
@@ -2388,7 +2388,7 @@
     "GachaId": 18,
     "CharacterTID": 1026,
     "Count": 1,
-    "Weight": 6499862,
+    "Weight": 1473120,
     "Description": "Epic 영웅 기사 (요새 보급 상자)"
   },
   {
@@ -2396,7 +2396,7 @@
     "GachaId": 18,
     "CharacterTID": 1033,
     "Count": 1,
-    "Weight": 6499862,
+    "Weight": 1473120,
     "Description": "Epic 드워프 발굴꾼 (요새 보급 상자)"
   },
   {
@@ -2404,7 +2404,7 @@
     "GachaId": 18,
     "CharacterTID": 1036,
     "Count": 1,
-    "Weight": 6499862,
+    "Weight": 1473120,
     "Description": "Epic 심연의 눈 사제 (요새 보급 상자)"
   },
   {
@@ -2412,7 +2412,7 @@
     "GachaId": 18,
     "CharacterTID": 1037,
     "Count": 1,
-    "Weight": 6499862,
+    "Weight": 1473120,
     "Description": "Epic 농부 (요새 보급 상자)"
   },
   {
@@ -2420,7 +2420,7 @@
     "GachaId": 18,
     "CharacterTID": 1041,
     "Count": 1,
-    "Weight": 6499862,
+    "Weight": 1473120,
     "Description": "Epic 얼음 골렘 (요새 보급 상자)"
   },
   {
@@ -2428,7 +2428,7 @@
     "GachaId": 18,
     "CharacterTID": 1027,
     "Count": 1,
-    "Weight": 4306158,
+    "Weight": 975942,
     "Description": "Legendary 죽음의 사신 (요새 보급 상자)"
   },
   {
@@ -2436,7 +2436,7 @@
     "GachaId": 18,
     "CharacterTID": 1028,
     "Count": 1,
-    "Weight": 4306158,
+    "Weight": 975942,
     "Description": "Legendary 흑기사 (요새 보급 상자)"
   },
   {
@@ -2444,7 +2444,7 @@
     "GachaId": 18,
     "CharacterTID": 1029,
     "Count": 1,
-    "Weight": 4306158,
+    "Weight": 975942,
     "Description": "Legendary 흑요석골렘 (요새 보급 상자)"
   },
   {
@@ -2452,7 +2452,7 @@
     "GachaId": 18,
     "CharacterTID": 1034,
     "Count": 1,
-    "Weight": 4306158,
+    "Weight": 975942,
     "Description": "Legendary 보물 사냥꾼 (요새 보급 상자)"
   },
   {
@@ -2460,7 +2460,7 @@
     "GachaId": 18,
     "CharacterTID": 1035,
     "Count": 1,
-    "Weight": 4306158,
+    "Weight": 975942,
     "Description": "Legendary 화염 군주 (요새 보급 상자)"
   },
   {
@@ -2468,7 +2468,7 @@
     "GachaId": 18,
     "CharacterTID": 1039,
     "Count": 1,
-    "Weight": 4306158,
+    "Weight": 975942,
     "Description": "Legendary 백기사 (요새 보급 상자)"
   },
   {
@@ -2476,7 +2476,7 @@
     "GachaId": 18,
     "CharacterTID": 1030,
     "Count": 1,
-    "Weight": 974981,
+    "Weight": 220968,
     "Description": "Mythic 질풍 검호 (요새 보급 상자)"
   },
   {
@@ -2484,7 +2484,7 @@
     "GachaId": 21,
     "CharacterTID": 1001,
     "Count": 1,
-    "Weight": 3249931,
+    "Weight": 736560,
     "Description": "Common 떠돌이 전사 (성주의 상자)"
   },
   {
@@ -2492,7 +2492,7 @@
     "GachaId": 21,
     "CharacterTID": 1007,
     "Count": 1,
-    "Weight": 3249931,
+    "Weight": 736560,
     "Description": "Common 들쥐 (성주의 상자)"
   },
   {
@@ -2500,7 +2500,7 @@
     "GachaId": 21,
     "CharacterTID": 1008,
     "Count": 1,
-    "Weight": 3249931,
+    "Weight": 736560,
     "Description": "Common 견습 발굴꾼 (성주의 상자)"
   },
   {
@@ -2508,7 +2508,7 @@
     "GachaId": 21,
     "CharacterTID": 1009,
     "Count": 1,
-    "Weight": 3249931,
+    "Weight": 736560,
     "Description": "Common 동굴 박쥐 (성주의 상자)"
   },
   {
@@ -2516,7 +2516,7 @@
     "GachaId": 21,
     "CharacterTID": 1010,
     "Count": 1,
-    "Weight": 3249931,
+    "Weight": 736560,
     "Description": "Common 견습 나무꾼 (성주의 상자)"
   },
   {
@@ -2524,7 +2524,7 @@
     "GachaId": 21,
     "CharacterTID": 1011,
     "Count": 1,
-    "Weight": 3249931,
+    "Weight": 736560,
     "Description": "Common 흡혈 박쥐 (성주의 상자)"
   },
   {
@@ -2532,7 +2532,7 @@
     "GachaId": 21,
     "CharacterTID": 1002,
     "Count": 1,
-    "Weight": 4431724,
+    "Weight": 1004400,
     "Description": "Uncommon 숲 슬라임 (성주의 상자)"
   },
   {
@@ -2540,7 +2540,7 @@
     "GachaId": 21,
     "CharacterTID": 1003,
     "Count": 1,
-    "Weight": 4431724,
+    "Weight": 1004400,
     "Description": "Uncommon 뿔쥐 (성주의 상자)"
   },
   {
@@ -2548,7 +2548,7 @@
     "GachaId": 21,
     "CharacterTID": 1004,
     "Count": 1,
-    "Weight": 4431724,
+    "Weight": 1004400,
     "Description": "Uncommon 가시 슬라임 (성주의 상자)"
   },
   {
@@ -2556,7 +2556,7 @@
     "GachaId": 21,
     "CharacterTID": 1005,
     "Count": 1,
-    "Weight": 4431724,
+    "Weight": 1004400,
     "Description": "Uncommon 방랑 기사 (성주의 상자)"
   },
   {
@@ -2564,7 +2564,7 @@
     "GachaId": 21,
     "CharacterTID": 1006,
     "Count": 1,
-    "Weight": 4431724,
+    "Weight": 1004400,
     "Description": "Uncommon 날개 눈알 (성주의 상자)"
   },
   {
@@ -2572,7 +2572,7 @@
     "GachaId": 21,
     "CharacterTID": 1012,
     "Count": 1,
-    "Weight": 4431724,
+    "Weight": 1004400,
     "Description": "Uncommon 망령 마법사 (성주의 상자)"
   },
   {
@@ -2580,7 +2580,7 @@
     "GachaId": 21,
     "CharacterTID": 1013,
     "Count": 1,
-    "Weight": 4431724,
+    "Weight": 1004400,
     "Description": "Uncommon 화염 마법사 (성주의 상자)"
   },
   {
@@ -2588,7 +2588,7 @@
     "GachaId": 21,
     "CharacterTID": 1014,
     "Count": 1,
-    "Weight": 4431724,
+    "Weight": 1004400,
     "Description": "Uncommon 나무꾼 (성주의 상자)"
   },
   {
@@ -2596,7 +2596,7 @@
     "GachaId": 21,
     "CharacterTID": 1031,
     "Count": 1,
-    "Weight": 4431724,
+    "Weight": 1004400,
     "Description": "Uncommon 숙련 채굴꾼 (성주의 상자)"
   },
   {
@@ -2604,7 +2604,7 @@
     "GachaId": 21,
     "CharacterTID": 1032,
     "Count": 1,
-    "Weight": 4431724,
+    "Weight": 1004400,
     "Description": "Uncommon 탐험가 (성주의 상자)"
   },
   {
@@ -2612,7 +2612,7 @@
     "GachaId": 21,
     "CharacterTID": 1040,
     "Count": 1,
-    "Weight": 4431724,
+    "Weight": 1004400,
     "Description": "Uncommon 독 슬라임 (성주의 상자)"
   },
   {
@@ -2620,7 +2620,7 @@
     "GachaId": 21,
     "CharacterTID": 1015,
     "Count": 1,
-    "Weight": 7921707,
+    "Weight": 1795364,
     "Description": "Rare 미믹 (성주의 상자)"
   },
   {
@@ -2628,7 +2628,7 @@
     "GachaId": 21,
     "CharacterTID": 1016,
     "Count": 1,
-    "Weight": 7921707,
+    "Weight": 1795364,
     "Description": "Rare 버섯 인간 (성주의 상자)"
   },
   {
@@ -2636,7 +2636,7 @@
     "GachaId": 21,
     "CharacterTID": 1017,
     "Count": 1,
-    "Weight": 7921707,
+    "Weight": 1795364,
     "Description": "Rare 고블린 (성주의 상자)"
   },
   {
@@ -2644,7 +2644,7 @@
     "GachaId": 21,
     "CharacterTID": 1018,
     "Count": 1,
-    "Weight": 7921707,
+    "Weight": 1795364,
     "Description": "Rare 은빛 기사 (성주의 상자)"
   },
   {
@@ -2652,7 +2652,7 @@
     "GachaId": 21,
     "CharacterTID": 1019,
     "Count": 1,
-    "Weight": 7921707,
+    "Weight": 1795364,
     "Description": "Rare 그림자 마법사 (성주의 상자)"
   },
   {
@@ -2660,7 +2660,7 @@
     "GachaId": 21,
     "CharacterTID": 1020,
     "Count": 1,
-    "Weight": 7921707,
+    "Weight": 1795364,
     "Description": "Rare 무예가 (성주의 상자)"
   },
   {
@@ -2668,7 +2668,7 @@
     "GachaId": 21,
     "CharacterTID": 1021,
     "Count": 1,
-    "Weight": 7921707,
+    "Weight": 1795364,
     "Description": "Rare 해골 병사 (성주의 상자)"
   },
   {
@@ -2676,7 +2676,7 @@
     "GachaId": 21,
     "CharacterTID": 1038,
     "Count": 1,
-    "Weight": 7921707,
+    "Weight": 1795364,
     "Description": "Rare 숙련 벌목꾼 (성주의 상자)"
   },
   {
@@ -2684,7 +2684,7 @@
     "GachaId": 21,
     "CharacterTID": 1022,
     "Count": 1,
-    "Weight": 7583172,
+    "Weight": 1718639,
     "Description": "Epic 바위 골렘 (성주의 상자)"
   },
   {
@@ -2692,7 +2692,7 @@
     "GachaId": 21,
     "CharacterTID": 1023,
     "Count": 1,
-    "Weight": 7583172,
+    "Weight": 1718639,
     "Description": "Epic 고목 골렘 (성주의 상자)"
   },
   {
@@ -2700,7 +2700,7 @@
     "GachaId": 21,
     "CharacterTID": 1024,
     "Count": 1,
-    "Weight": 7583172,
+    "Weight": 1718639,
     "Description": "Epic 대검 전사 (성주의 상자)"
   },
   {
@@ -2708,7 +2708,7 @@
     "GachaId": 21,
     "CharacterTID": 1025,
     "Count": 1,
-    "Weight": 7583172,
+    "Weight": 1718639,
     "Description": "Epic 검왕 (성주의 상자)"
   },
   {
@@ -2716,7 +2716,7 @@
     "GachaId": 21,
     "CharacterTID": 1026,
     "Count": 1,
-    "Weight": 7583172,
+    "Weight": 1718639,
     "Description": "Epic 영웅 기사 (성주의 상자)"
   },
   {
@@ -2724,7 +2724,7 @@
     "GachaId": 21,
     "CharacterTID": 1033,
     "Count": 1,
-    "Weight": 7583172,
+    "Weight": 1718639,
     "Description": "Epic 드워프 발굴꾼 (성주의 상자)"
   },
   {
@@ -2732,7 +2732,7 @@
     "GachaId": 21,
     "CharacterTID": 1036,
     "Count": 1,
-    "Weight": 7583172,
+    "Weight": 1718639,
     "Description": "Epic 심연의 눈 사제 (성주의 상자)"
   },
   {
@@ -2740,7 +2740,7 @@
     "GachaId": 21,
     "CharacterTID": 1037,
     "Count": 1,
-    "Weight": 7583172,
+    "Weight": 1718639,
     "Description": "Epic 농부 (성주의 상자)"
   },
   {
@@ -2748,7 +2748,7 @@
     "GachaId": 21,
     "CharacterTID": 1041,
     "Count": 1,
-    "Weight": 7583172,
+    "Weight": 1718639,
     "Description": "Epic 얼음 골렘 (성주의 상자)"
   },
   {
@@ -2756,7 +2756,7 @@
     "GachaId": 21,
     "CharacterTID": 1027,
     "Count": 1,
-    "Weight": 6499862,
+    "Weight": 1473119,
     "Description": "Legendary 죽음의 사신 (성주의 상자)"
   },
   {
@@ -2764,7 +2764,7 @@
     "GachaId": 21,
     "CharacterTID": 1028,
     "Count": 1,
-    "Weight": 6499862,
+    "Weight": 1473119,
     "Description": "Legendary 흑기사 (성주의 상자)"
   },
   {
@@ -2772,7 +2772,7 @@
     "GachaId": 21,
     "CharacterTID": 1029,
     "Count": 1,
-    "Weight": 6499862,
+    "Weight": 1473119,
     "Description": "Legendary 흑요석골렘 (성주의 상자)"
   },
   {
@@ -2780,7 +2780,7 @@
     "GachaId": 21,
     "CharacterTID": 1034,
     "Count": 1,
-    "Weight": 6499862,
+    "Weight": 1473119,
     "Description": "Legendary 보물 사냥꾼 (성주의 상자)"
   },
   {
@@ -2788,7 +2788,7 @@
     "GachaId": 21,
     "CharacterTID": 1035,
     "Count": 1,
-    "Weight": 6499862,
+    "Weight": 1473119,
     "Description": "Legendary 화염 군주 (성주의 상자)"
   },
   {
@@ -2796,7 +2796,7 @@
     "GachaId": 21,
     "CharacterTID": 1039,
     "Count": 1,
-    "Weight": 6499862,
+    "Weight": 1473119,
     "Description": "Legendary 백기사 (성주의 상자)"
   },
   {
@@ -2804,7 +2804,7 @@
     "GachaId": 21,
     "CharacterTID": 1030,
     "Count": 1,
-    "Weight": 4875014,
+    "Weight": 1104866,
     "Description": "Mythic 질풍 검호 (성주의 상자)"
   },
   {
@@ -2812,7 +2812,7 @@
     "GachaId": 37,
     "CharacterTID": 1001,
     "Count": 1,
-    "Weight": 2031207,
+    "Weight": 460350,
     "Description": "Common 떠돌이 전사 (왕실 상자)"
   },
   {
@@ -2820,7 +2820,7 @@
     "GachaId": 37,
     "CharacterTID": 1007,
     "Count": 1,
-    "Weight": 2031207,
+    "Weight": 460350,
     "Description": "Common 들쥐 (왕실 상자)"
   },
   {
@@ -2828,7 +2828,7 @@
     "GachaId": 37,
     "CharacterTID": 1008,
     "Count": 1,
-    "Weight": 2031207,
+    "Weight": 460350,
     "Description": "Common 견습 발굴꾼 (왕실 상자)"
   },
   {
@@ -2836,7 +2836,7 @@
     "GachaId": 37,
     "CharacterTID": 1009,
     "Count": 1,
-    "Weight": 2031207,
+    "Weight": 460350,
     "Description": "Common 동굴 박쥐 (왕실 상자)"
   },
   {
@@ -2844,7 +2844,7 @@
     "GachaId": 37,
     "CharacterTID": 1010,
     "Count": 1,
-    "Weight": 2031207,
+    "Weight": 460350,
     "Description": "Common 견습 나무꾼 (왕실 상자)"
   },
   {
@@ -2852,7 +2852,7 @@
     "GachaId": 37,
     "CharacterTID": 1011,
     "Count": 1,
-    "Weight": 2031207,
+    "Weight": 460350,
     "Description": "Common 흡혈 박쥐 (왕실 상자)"
   },
   {
@@ -2860,7 +2860,7 @@
     "GachaId": 37,
     "CharacterTID": 1002,
     "Count": 1,
-    "Weight": 3323793,
+    "Weight": 753300,
     "Description": "Uncommon 숲 슬라임 (왕실 상자)"
   },
   {
@@ -2868,7 +2868,7 @@
     "GachaId": 37,
     "CharacterTID": 1003,
     "Count": 1,
-    "Weight": 3323793,
+    "Weight": 753300,
     "Description": "Uncommon 뿔쥐 (왕실 상자)"
   },
   {
@@ -2876,7 +2876,7 @@
     "GachaId": 37,
     "CharacterTID": 1004,
     "Count": 1,
-    "Weight": 3323793,
+    "Weight": 753300,
     "Description": "Uncommon 가시 슬라임 (왕실 상자)"
   },
   {
@@ -2884,7 +2884,7 @@
     "GachaId": 37,
     "CharacterTID": 1005,
     "Count": 1,
-    "Weight": 3323793,
+    "Weight": 753300,
     "Description": "Uncommon 방랑 기사 (왕실 상자)"
   },
   {
@@ -2892,7 +2892,7 @@
     "GachaId": 37,
     "CharacterTID": 1006,
     "Count": 1,
-    "Weight": 3323793,
+    "Weight": 753300,
     "Description": "Uncommon 날개 눈알 (왕실 상자)"
   },
   {
@@ -2900,7 +2900,7 @@
     "GachaId": 37,
     "CharacterTID": 1012,
     "Count": 1,
-    "Weight": 3323793,
+    "Weight": 753300,
     "Description": "Uncommon 망령 마법사 (왕실 상자)"
   },
   {
@@ -2908,7 +2908,7 @@
     "GachaId": 37,
     "CharacterTID": 1013,
     "Count": 1,
-    "Weight": 3323793,
+    "Weight": 753300,
     "Description": "Uncommon 화염 마법사 (왕실 상자)"
   },
   {
@@ -2916,7 +2916,7 @@
     "GachaId": 37,
     "CharacterTID": 1014,
     "Count": 1,
-    "Weight": 3323793,
+    "Weight": 753300,
     "Description": "Uncommon 나무꾼 (왕실 상자)"
   },
   {
@@ -2924,7 +2924,7 @@
     "GachaId": 37,
     "CharacterTID": 1031,
     "Count": 1,
-    "Weight": 3323793,
+    "Weight": 753300,
     "Description": "Uncommon 숙련 채굴꾼 (왕실 상자)"
   },
   {
@@ -2932,7 +2932,7 @@
     "GachaId": 37,
     "CharacterTID": 1032,
     "Count": 1,
-    "Weight": 3323793,
+    "Weight": 753300,
     "Description": "Uncommon 탐험가 (왕실 상자)"
   },
   {
@@ -2940,7 +2940,7 @@
     "GachaId": 37,
     "CharacterTID": 1040,
     "Count": 1,
-    "Weight": 3323793,
+    "Weight": 753300,
     "Description": "Uncommon 독 슬라임 (왕실 상자)"
   },
   {
@@ -2948,7 +2948,7 @@
     "GachaId": 37,
     "CharacterTID": 1015,
     "Count": 1,
-    "Weight": 7312344,
+    "Weight": 1657260,
     "Description": "Rare 미믹 (왕실 상자)"
   },
   {
@@ -2956,7 +2956,7 @@
     "GachaId": 37,
     "CharacterTID": 1016,
     "Count": 1,
-    "Weight": 7312344,
+    "Weight": 1657260,
     "Description": "Rare 버섯 인간 (왕실 상자)"
   },
   {
@@ -2964,7 +2964,7 @@
     "GachaId": 37,
     "CharacterTID": 1017,
     "Count": 1,
-    "Weight": 7312344,
+    "Weight": 1657260,
     "Description": "Rare 고블린 (왕실 상자)"
   },
   {
@@ -2972,7 +2972,7 @@
     "GachaId": 37,
     "CharacterTID": 1018,
     "Count": 1,
-    "Weight": 7312344,
+    "Weight": 1657260,
     "Description": "Rare 은빛 기사 (왕실 상자)"
   },
   {
@@ -2980,7 +2980,7 @@
     "GachaId": 37,
     "CharacterTID": 1019,
     "Count": 1,
-    "Weight": 7312344,
+    "Weight": 1657260,
     "Description": "Rare 그림자 마법사 (왕실 상자)"
   },
   {
@@ -2988,7 +2988,7 @@
     "GachaId": 37,
     "CharacterTID": 1020,
     "Count": 1,
-    "Weight": 7312344,
+    "Weight": 1657260,
     "Description": "Rare 무예가 (왕실 상자)"
   },
   {
@@ -2996,7 +2996,7 @@
     "GachaId": 37,
     "CharacterTID": 1021,
     "Count": 1,
-    "Weight": 7312344,
+    "Weight": 1657260,
     "Description": "Rare 해골 병사 (왕실 상자)"
   },
   {
@@ -3004,7 +3004,7 @@
     "GachaId": 37,
     "CharacterTID": 1038,
     "Count": 1,
-    "Weight": 7312344,
+    "Weight": 1657260,
     "Description": "Rare 숙련 벌목꾼 (왕실 상자)"
   },
   {
@@ -3012,7 +3012,7 @@
     "GachaId": 37,
     "CharacterTID": 1022,
     "Count": 1,
-    "Weight": 8124827,
+    "Weight": 1841400,
     "Description": "Epic 바위 골렘 (왕실 상자)"
   },
   {
@@ -3020,7 +3020,7 @@
     "GachaId": 37,
     "CharacterTID": 1023,
     "Count": 1,
-    "Weight": 8124827,
+    "Weight": 1841400,
     "Description": "Epic 고목 골렘 (왕실 상자)"
   },
   {
@@ -3028,7 +3028,7 @@
     "GachaId": 37,
     "CharacterTID": 1024,
     "Count": 1,
-    "Weight": 8124827,
+    "Weight": 1841400,
     "Description": "Epic 대검 전사 (왕실 상자)"
   },
   {
@@ -3036,7 +3036,7 @@
     "GachaId": 37,
     "CharacterTID": 1025,
     "Count": 1,
-    "Weight": 8124827,
+    "Weight": 1841400,
     "Description": "Epic 검왕 (왕실 상자)"
   },
   {
@@ -3044,7 +3044,7 @@
     "GachaId": 37,
     "CharacterTID": 1026,
     "Count": 1,
-    "Weight": 8124827,
+    "Weight": 1841400,
     "Description": "Epic 영웅 기사 (왕실 상자)"
   },
   {
@@ -3052,7 +3052,7 @@
     "GachaId": 37,
     "CharacterTID": 1033,
     "Count": 1,
-    "Weight": 8124827,
+    "Weight": 1841400,
     "Description": "Epic 드워프 발굴꾼 (왕실 상자)"
   },
   {
@@ -3060,7 +3060,7 @@
     "GachaId": 37,
     "CharacterTID": 1036,
     "Count": 1,
-    "Weight": 8124827,
+    "Weight": 1841400,
     "Description": "Epic 심연의 눈 사제 (왕실 상자)"
   },
   {
@@ -3068,7 +3068,7 @@
     "GachaId": 37,
     "CharacterTID": 1037,
     "Count": 1,
-    "Weight": 8124827,
+    "Weight": 1841400,
     "Description": "Epic 농부 (왕실 상자)"
   },
   {
@@ -3076,7 +3076,7 @@
     "GachaId": 37,
     "CharacterTID": 1041,
     "Count": 1,
-    "Weight": 8124827,
+    "Weight": 1841400,
     "Description": "Epic 얼음 골렘 (왕실 상자)"
   },
   {
@@ -3084,7 +3084,7 @@
     "GachaId": 37,
     "CharacterTID": 1027,
     "Count": 1,
-    "Weight": 8937310,
+    "Weight": 2025540,
     "Description": "Legendary 죽음의 사신 (왕실 상자)"
   },
   {
@@ -3092,7 +3092,7 @@
     "GachaId": 37,
     "CharacterTID": 1028,
     "Count": 1,
-    "Weight": 8937310,
+    "Weight": 2025540,
     "Description": "Legendary 흑기사 (왕실 상자)"
   },
   {
@@ -3100,7 +3100,7 @@
     "GachaId": 37,
     "CharacterTID": 1029,
     "Count": 1,
-    "Weight": 8937310,
+    "Weight": 2025540,
     "Description": "Legendary 흑요석골렘 (왕실 상자)"
   },
   {
@@ -3108,7 +3108,7 @@
     "GachaId": 37,
     "CharacterTID": 1034,
     "Count": 1,
-    "Weight": 8937310,
+    "Weight": 2025540,
     "Description": "Legendary 보물 사냥꾼 (왕실 상자)"
   },
   {
@@ -3116,7 +3116,7 @@
     "GachaId": 37,
     "CharacterTID": 1035,
     "Count": 1,
-    "Weight": 8937310,
+    "Weight": 2025540,
     "Description": "Legendary 화염 군주 (왕실 상자)"
   },
   {
@@ -3124,7 +3124,7 @@
     "GachaId": 37,
     "CharacterTID": 1039,
     "Count": 1,
-    "Weight": 8937310,
+    "Weight": 2025540,
     "Description": "Legendary 백기사 (왕실 상자)"
   },
   {
@@ -3132,7 +3132,7 @@
     "GachaId": 37,
     "CharacterTID": 1030,
     "Count": 1,
-    "Weight": 9749796,
+    "Weight": 2209681,
     "Description": "Mythic 질풍 검호 (왕실 상자)"
   }
 ]
