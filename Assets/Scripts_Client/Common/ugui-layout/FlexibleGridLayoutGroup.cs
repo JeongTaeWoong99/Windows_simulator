@@ -57,7 +57,13 @@ public class FlexibleGridLayoutGroup : GridLayoutGroup
         // 열 수가 고정되지 않은 모드는 셀 크기가 배치의 '입력'이라 순환이 없다 — base 값을 그대로 둔다
         if (m_Constraint == Constraint.FixedColumnCount)
         {
+#if UNITY_6000_6_OR_NEWER
+            // Unity 6.6 uGUI부터 최대 크기 인수가 생겼다. base는 고정 열 수 모드에서 최대 = 전체 폭으로 두므로,
+            // 최소를 패딩으로 내린 만큼 최대도 풀어 둔다(무한대) — 그대로 두면 그 폭이 상한으로 굳는다
+            SetLayoutInputForAxis(padding.horizontal, LayoutUtility.DefaultMaxSize, padding.horizontal, -1f, 0);
+#else
             SetLayoutInputForAxis(padding.horizontal, padding.horizontal, -1f, 0);
+#endif
         }
     }
 

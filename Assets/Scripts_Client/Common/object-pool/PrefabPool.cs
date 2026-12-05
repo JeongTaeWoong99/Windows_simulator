@@ -22,11 +22,9 @@ using Object = UnityEngine.Object;
 //   collectionCheck : 에디터·개발 빌드에서만 켠다 (반납마다 스택을 훑는 비용)
 public sealed class PrefabPool<T> : IDisposable where T : Component
 {
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
-    private const bool CollectionCheck = true;
-#else
-    private const bool CollectionCheck = false;
-#endif
+    // ※ 'DEVELOPMENT_BUILD' 심볼은 유니티 6.6에서 deprecated(UAC0009)라 런타임 값으로 본다.
+    //   'Debug.isDebugBuild'는 에디터에서 늘 true, 빌드에서는 Development Build일 때만 true다 — 전 버전 공통
+    private static readonly bool CollectionCheck = Debug.isDebugBuild;
 
     private readonly T         _prefab;
     private readonly Transform _inactiveRoot;

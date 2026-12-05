@@ -86,34 +86,59 @@ internal static class SceneDirtyTracer
 			case ObjectChangeKind.ChangeGameObjectOrComponentProperties:
 				stream.GetChangeGameObjectOrComponentPropertiesEvent(index, out var properties);
 
+#if UNITY_6000_6_OR_NEWER
+				return NameOf(properties.entityId);
+#else
 				return NameOf(properties.instanceId);
+#endif
 
 			case ObjectChangeKind.ChangeGameObjectStructure:
 				stream.GetChangeGameObjectStructureEvent(index, out var structure);
 
+#if UNITY_6000_6_OR_NEWER
+				return NameOf(structure.entityId);
+#else
 				return NameOf(structure.instanceId);
+#endif
 
 			case ObjectChangeKind.ChangeGameObjectStructureHierarchy:
 				stream.GetChangeGameObjectStructureHierarchyEvent(index, out var hierarchy);
 
+#if UNITY_6000_6_OR_NEWER
+				return NameOf(hierarchy.entityId);
+#else
 				return NameOf(hierarchy.instanceId);
+#endif
 
 			case ObjectChangeKind.ChangeGameObjectParent:
 				stream.GetChangeGameObjectParentEvent(index, out var reparent);
 
+#if UNITY_6000_6_OR_NEWER
+				return $"{NameOf(reparent.entityId)} : " +
+					   $"{NameOf(reparent.previousParentEntityId)} → {NameOf(reparent.newParentEntityId)}";
+#else
 				return $"{NameOf(reparent.instanceId)} : " +
 					   $"{NameOf(reparent.previousParentInstanceId)} → {NameOf(reparent.newParentInstanceId)}";
+#endif
 
 			case ObjectChangeKind.CreateGameObjectHierarchy:
 				stream.GetCreateGameObjectHierarchyEvent(index, out var created);
 
+#if UNITY_6000_6_OR_NEWER
+				return NameOf(created.entityId);
+#else
 				return NameOf(created.instanceId);
+#endif
 
 			case ObjectChangeKind.DestroyGameObjectHierarchy:
 				stream.GetDestroyGameObjectHierarchyEvent(index, out var destroyed);
 
 				// 이미 지워진 오브젝트라 이름을 못 꺼낸다 — 부모라도 남긴다.
+#if UNITY_6000_6_OR_NEWER
+				return $"부모 {NameOf(destroyed.parentEntityId)} 아래에서 삭제";
+#else
 				return $"부모 {NameOf(destroyed.parentInstanceId)} 아래에서 삭제";
+#endif
 
 			default:
 				return "(상세 없음)";
@@ -127,7 +152,13 @@ internal static class SceneDirtyTracer
 	// ⚠️ ID로 오브젝트를 찾는 API의 이름이 유니티 6.3에서 갈렸다. 'InstanceIDToObject'는 거기서
 	//   obsolete가 되고 'EntityIdToObject'로 넘어갔는데, 그 새 이름은 6.3 **이전에는 아예 없다.**
 	//   한쪽만 쓰면 다른 버전에서 경고 아니면 컴파일 에러가 나므로 갈라 둔다.
+	// ⚠️ 유니티 6.6에서는 이벤트 인자의 int ID('instanceId' 등)와 int → EntityId 암묵 변환까지 에러가 됐다.
+	//   그래서 6.6부터는 'entityId' 계열 필드를 받아 EntityId 그대로 넘긴다.
+#if UNITY_6000_6_OR_NEWER
+	private static string NameOf(EntityId instanceId)
+#else
 	private static string NameOf(int instanceId)
+#endif
 	{
 #if UNITY_6000_3_OR_NEWER
 		var target = EditorUtility.EntityIdToObject(instanceId);
