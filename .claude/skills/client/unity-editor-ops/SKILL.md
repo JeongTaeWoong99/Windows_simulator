@@ -7,11 +7,14 @@ description: 유니티 에디터를 조작해야 할 때 연다 — 씬·프리�
 
 # 유니티 에디터 작업
 
-> 에디터 조작은 **전부터 MCP로 하고 있었다.** 바뀐 것은 **경로**다 —
-> 매번 C# 코드를 짜서 `Unity_RunCommand`로 컴파일·실행하던 것을,
-> Pipeline 패키지가 에디터 안에 띄운 경량 서버에 **사전 등록된 명령을
-> 한 줄로 호출**하는 것으로 줄였다. C# 작성은 등록된 명령에 없을 때만 한다.
+> 에디터 조작은 **MCP만 있어도 된다** — 매번 C# 코드를 짜서 실행 도구로
+> 컴파일·실행하면 된다. Unity CLI(`com.unity.pipeline`)를 붙이면 그 경로가
+> 짧아진다: 에디터 안의 경량 서버에 **사전 등록된 명령을 한 줄로 호출**하고,
+> C# 작성은 등록된 명령에 없을 때만 한다.
 > 이 문서는 **어느 경로로 실행할지**와 **어디서 멈춰 물어볼지**를 정한다.
+
+> 🔵 **Unity CLI가 없는 프로젝트라면 1·2절은 해당 없다.** 5·6절(핸드오프·에디터 동기화)만 본다.
+> 붙었는지는 `unity status`로 확인한다 — 연결된 에디터가 없으면 안 붙은 것이다.
 
 ---
 
@@ -19,10 +22,10 @@ description: 유니티 에디터를 조작해야 할 때 연다 — 씬·프리�
 
 | 순위 | 경로 | 쓸 때 |
 |------|------|-------|
-| ① | `unity cmd <명령>` | **기본.** 등록된 명령(151개)에 있으면 무조건 이것 |
+| ① | `unity cmd <명령>` | **기본.** 등록된 명령에 있으면 무조건 이것 |
 | ② | `unity cmd eval` (C#) | ①에 없는 조작일 때 |
-| ③ | `Unity_RunCommand` (C#) | ②로 안 될 때만 — 예: `eval`이 런타임 필드를 빈 값으로 읽을 때. 쓴 뒤에는 아래 "재컴파일 뒤 씬 더티"의 대처를 한다 |
-| ④ | 핸드오프 프롬프트 | ①②③으로 안 되는 것 — 4절 |
+| ③ | MCP의 C# 실행 도구 | ②로 안 될 때만 — 예: `eval`이 런타임 필드를 빈 값으로 읽을 때. 쓴 뒤에는 아래 "재컴파일 뒤 씬 더티"의 대처를 한다 |
+| ④ | 핸드오프 프롬프트 | ①②③으로 안 되는 것 — 5절 |
 
 **①을 먼저 확인하는 법** — 기억으로 넘겨짚지 말고 찾는다.
 
@@ -31,7 +34,8 @@ unity list --query prefab      # 이름·설명 검색
 unity cmd <명령> --help        # 인수 확인
 ```
 
-명령 체계 전반은 `unity-cli` 스킬(Unity 공식)에 있다.
+명령 체계 전반은 Unity 공식 `unity-cli` 스킬에 있다
+(`unity skill install claude-code`로 설치).
 
 **자주 쓰는 흐름**
 
@@ -56,7 +60,7 @@ unity cmd set_component_properties  →  save_prefab_contents / save_scene
 
 | 재컴파일 전에 한 일 | 재컴파일 후 `*` |
 |---|---|
-| `Unity_RunCommand` — 읽기만 해도. 실행 때 `Undo.SetCurrentGroupName`을 부른다 | 뜸 |
+| MCP의 C# 실행 도구(`Unity_RunCommand`) — 읽기만 해도. 실행 때 `Undo.SetCurrentGroupName`을 부른다 | 뜸 |
 | `unity cmd`의 씬 수정 명령 뒤 저장 (`create_gameobject`로 시험) | 뜸 |
 | 코드로 `Selection` 변경 · `Undo.SetCurrentGroupName` 호출 | 뜸 |
 | `unity cmd`·`eval`의 조회만 · 사람이 Hierarchy 클릭 | 안 뜸 |
@@ -71,9 +75,9 @@ unity cmd eval --code 'UnityEditor.Undo.IncrementCurrentGroup(); return "ok";'
 ```
 
 - `Undo.ClearAll`은 쓰지 않는다 — 되돌리기 기록이 사라진다.
-- 저장 경로(`save_scene` · `eval` · `RunCommand` · 에디터 저장)로는 파일 내용이 달라지지 않았다. **더티 자체가 내용 변경은 아니다.**
+- 저장 경로(`save_scene` · `eval` · C# 실행 도구 · 에디터 저장)로는 파일 내용이 달라지지 않았다. **더티 자체가 내용 변경은 아니다.**
 - ⚠️ 저장 전에는 `git diff --stat`으로 규모를 본다. 씬에 레이아웃 구동 값이 숫자로 들어 있으면 저장 때 0으로 바뀌어 diff가 크게 난다.
-- ⚠️ 꺼진 Canvas를 편집 모드에서 켰다 끄고 저장하면 프리팹 오버라이드가 대량으로 추가되고(시험에서 883줄), 다시 저장해도 빠지지 않는다. 그 저장은 되돌린다.
+- ⚠️ 프리팹 인스턴스가 든 꺼진 Canvas를 편집 모드에서 켰다 끄고 저장하면 프리팹 오버라이드가 대량으로 추가될 수 있고, 다시 저장해도 빠지지 않는다. 그 저장은 되돌린다.
 
 ---
 
@@ -84,7 +88,7 @@ unity cmd eval --code 'UnityEditor.Undo.IncrementCurrentGroup(); return "ok";'
 
 | 작업 | 명령 | 왜 |
 |------|------|-----|
-| AI 에셋 생성 | `Unity_AssetGeneration_GenerateAsset` | 쓴 크레딧이 돌아오지 않는다 ([`unity-ai-assets`](../../common/unity-ai-assets/SKILL.md)) |
+| AI 에셋 생성 | 에셋 생성 계열 도구 | 쓴 크레딧이 돌아오지 않는다 ([`unity-ai-assets`](../../common/unity-ai-assets/SKILL.md)) |
 | git이 추적하지 않는 것을 지우기 | `delete_*` · `remove_*` · `DestroyImmediate` · `AssetDatabase.Delete*` · `File`/`Directory.Delete` 등이 **미추적·미커밋 파일**이나 저장소 밖을 건드릴 때 | 복구할 사본이 없다 |
 
 알릴 때는 **무엇을·왜** 한 줄이면 된다.
@@ -95,8 +99,8 @@ unity cmd eval --code 'UnityEditor.Undo.IncrementCurrentGroup(); return "ok";'
 플레이 모드 진입·종료, 테스트, 빌드·빌드 타깃 변경, 베이크, 추적 중인 에셋 삭제,
 패키지 제거(`manifest.json`이 git에 있다). 진행했다는 사실은 결과 보고에 적는다.
 
-> 📌 2026-10-03 사용자 지시로 좁혔다 — "복구가 불가능한 작업일 때만 확인, 나머지는 다 자동".
-> 플레이·테스트·빌드·삭제까지 묻던 동안 에디터 작업마다 흐름이 끊겼다.
+> 📌 2026-10-03에 좁혔다 — 플레이·테스트·빌드·삭제까지 묻던 동안 에디터 작업마다
+> 흐름이 끊겼다. auto 모드로 맡긴 사용자에게는 복구 불가 작업만 물으면 된다.
 
 ### `eval`·`run_script`는 그 자체로는 묻지 않는다
 
@@ -115,17 +119,16 @@ unity cmd eval --code 'UnityEditor.Undo.IncrementCurrentGroup(); return "ok";'
 
 ### 이 절은 설정으로 강제되지 않는다
 
-`permissions.ask`·PreToolUse 훅의 `ask`·`autoMode.soft_deny` **세 가지 모두
-auto 모드에서는 사용자에게 도달하지 않는다**(2026-09-20 실측). 프롬프트 없이
-그대로 실행된다. 작동하는 것은 `permissions.deny` 하나뿐인데, 그건 **아예
-호출을 막는** 것이라 "물어보고 하기"가 되지 않는다.
+Claude Code의 `permissions.ask`·PreToolUse 훅의 `ask`·`autoMode.soft_deny`는
+**auto 모드에서 사용자에게 도달하지 않는다**(2026-09-20 실측, Claude Code 2.1.278).
+프롬프트 없이 그대로 실행된다. 작동하는 것은 `permissions.deny` 하나뿐인데,
+그건 **아예 호출을 막는** 것이라 "물어보고 하기"가 되지 않는다.
 
-**그래서 이 표는 순전히 이 문서를 읽은 쪽이 지키는 약속이다.** git이 안전망을
-맡고, AI 에셋 생성만 크레딧 때문에 `unity-ai-assets`에서 한 번 더 조인다.
+**그래서 이 표는 순전히 이 문서를 읽은 쪽이 지키는 약속이다.** git이 안전망을 맡는다.
 
 > ⚠️ **모델은 자기 권한 규칙을 지울 수 없다.** `deny`·`allow` 줄을 빼려 하면
 > 분류기가 `[Self-Modification]`으로 막는다. 설정 변경이 필요하면 **어느 파일의
-> 어느 줄인지 짚어 사용자에게 부탁한다.**
+> 어느 줄인지 짚어 사용자에게 부탁한다.** `deny`로 막힌 작업도 우회하지 않고 그대로 알린다.
 
 ---
 
@@ -136,7 +139,16 @@ Unity AI로 리소스를 만들거나 고치면 [`unity-ai-assets`](../../common
 
 ---
 
-## 4. 핸드오프 — CLI로도 MCP로도 안 될 때
+## 4. 손대기 전에 확인할 것
+
+- **생성물·미러는 직접 고치지 않는다.** 원본에서 고치고 파이프라인을 돌린다.
+  무엇이 생성물인지는 프로젝트 `CLAUDE.md`에 있다.
+- **새 스크립트·에셋을 만들면 `.meta`가 생겼는지 확인하고 원본과 함께 커밋한다.**
+  CLI로 만들었다면 에디터가 이미 만들어 두었다.
+
+---
+
+## 5. 핸드오프 — CLI로도 MCP로도 안 될 때
 
 아래는 여전히 사람이 해야 한다. 이때만 **복사용 프롬프트**를 만든다.
 
@@ -144,11 +156,13 @@ Unity AI로 리소스를 만들거나 고치면 [`unity-ai-assets`](../../common
 - **에디터 GUI 전용** — 일부 Project Settings, 패키지 Import 창
 - **플레이 중 인터랙션** — 직접 조작해봐야 아는 것
 - **AI 에셋 생성이 구독·크레딧 문제로 막힐 때** (`unity-ai-assets`) — 사람이 다른 수단으로 만든다
+- **사용자가 직접 하겠다고 한 작업**
 
 ### 하지 않을 것
 
 - CLI로 되는 일에 프롬프트를 만들지 않는다. **먼저 `unity list`로 찾아본다.**
 - 코드 변경만으로 끝나면 만들지 않는다.
+- 사용자가 직접 하는 게 더 빠른 클릭 한두 번은 본문 안내로 충분하다.
 
 ### 프롬프트 작성 규칙
 
@@ -162,19 +176,19 @@ Unity AI로 리소스를 만들거나 고치면 [`unity-ai-assets`](../../common
 ### 예시
 
 ```
-SkillSO.asset(Assets/Scripts/SO/SkillSO.asset)의 skills 배열을 편집해줘.
-Skill에 int 필드 buffDuration이 추가되었다 (0=영구, 1=이번 턴만, N=내 턴 N회).
+<경로>/XxxSO.asset 의 entries 배열을 편집해줘.
+Xxx에 int 필드 duration이 추가되었다 (0=영구, N=N회).
 새 필드라 기존 항목에는 기본값 0이 들어가 있으니 직접 지정해야 한다.
 
-[1] "전열 강화", "집중 강화"의 buffDuration = 1 로 설정
-[2] 모든 스킬 description을 더 자세히 다시 작성 (지속시간 명시)
-[3] 영구 버프 카드 "영구 각성"(BuffSingle, manaCost 5, value 4, buffDuration 0) 추가
-    - 아이콘은 Assets/Contents/Sprites/Skills/ 에 기존 스킬 아이콘과 같은 포맷으로 제작
+[1] "A", "B"의 duration = 1 로 설정
+[2] 모든 description을 지속시간이 드러나게 다시 작성
+[3] 새 항목 "C"(duration 0) 추가
+    - 아이콘은 <아이콘 폴더>에 기존 아이콘과 같은 포맷으로 제작
 ```
 
 ---
 
-## 5. 에디터 동기화 안내
+## 6. 에디터 동기화 안내
 
 **유니티 밖(IDE·파일 탐색기 등)에서 에셋을 옮기거나 이름을 바꿨을 때**만 답변 말미에 넣는다.
 CLI로 조작했다면 에디터가 이미 갱신했으므로 해당 없음.
