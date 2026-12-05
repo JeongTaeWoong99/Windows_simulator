@@ -5,7 +5,7 @@
     "ItemTID": 100081,
     "Count": 1,
     "ChancePerMillion": 20000,
-    "Description": "개척자의 상자 — 판정 1회당 2% (테스트값 · 옛 나무 상자 확률)"
+    "Description": "개척자의 상자 — 판정 1회당 2% (T-209 확정 · 상자 1개 = 판정 10번어치)"
   },
   {
     "CommonRewardTID": 2001,
@@ -13,7 +13,7 @@
     "ItemTID": 100082,
     "Count": 1,
     "ChancePerMillion": 20000,
-    "Description": "산골 상자 — 판정 1회당 2% (테스트값 · 옛 나무 상자 확률)"
+    "Description": "산골 상자 — 판정 1회당 2% (T-209 확정 · 상자 1개 = 판정 10번어치)"
   },
   {
     "CommonRewardTID": 4001,
@@ -21,7 +21,7 @@
     "ItemTID": 100083,
     "Count": 1,
     "ChancePerMillion": 20000,
-    "Description": "광부의 상자 — 판정 1회당 2% (테스트값 · 옛 나무 상자 확률)"
+    "Description": "광부의 상자 — 판정 1회당 2% (T-209 확정 · 상자 1개 = 판정 10번어치)"
   },
   {
     "CommonRewardTID": 6001,
@@ -29,7 +29,7 @@
     "ItemTID": 100084,
     "Count": 1,
     "ChancePerMillion": 20000,
-    "Description": "요새 보급 상자 — 판정 1회당 2% (테스트값 · 옛 나무 상자 확률)"
+    "Description": "요새 보급 상자 — 판정 1회당 2% (T-209 확정 · 상자 1개 = 판정 10번어치)"
   },
   {
     "CommonRewardTID": 8001,
@@ -37,7 +37,7 @@
     "ItemTID": 100085,
     "Count": 1,
     "ChancePerMillion": 20000,
-    "Description": "성주의 상자 — 판정 1회당 2% (테스트값 · 옛 나무 상자 확률)"
+    "Description": "성주의 상자 — 판정 1회당 2% (T-209 확정 · 상자 1개 = 판정 10번어치)"
   },
   {
     "CommonRewardTID": 10001,
@@ -45,6 +45,6 @@
     "ItemTID": 100086,
     "Count": 1,
     "ChancePerMillion": 20000,
-    "Description": "왕실 상자 — 판정 1회당 2% (테스트값 · 옛 나무 상자 확률)"
+    "Description": "왕실 상자 — 판정 1회당 2% (T-209 확정 · 상자 1개 = 판정 10번어치)"
   }
 ]

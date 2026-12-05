@@ -105,6 +105,16 @@
     "Description": "신규 유저 시작 캐릭터 — 전 산업 적성 1 이상이어야 한다"
   },
   {
+    "Name": "SecondCharacterTid",
+    "Value": 1009,
+    "Description": "신규 유저 두 번째 캐릭터 — 2번 칸 채굴에 배치 (#171)"
+  },
+  {
+    "Name": "StarterResourceCount",
+    "Value": 10,
+    "Description": "신규 유저 시작 자원 — 산업마다 첫 자원 개수 (#171)"
+  },
+  {
     "Name": "WorkSpeedScale",
     "Value": 1000,
     "Description": "작업속도 1.0배 = 이 값(천분율 단위) — 바꾸면 ‰ 데이터 전부 재해석"
@@ -128,5 +138,10 @@
     "Name": "ArtifactMaxStack",
     "Value": 1000,
     "Description": "인벤토리 아티팩트 탭 칸 하나에 쌓이는 같은 번호의 상한"
+  },
+  {
+    "Name": "AuctionMinAccountLevel",
+    "Value": 30,
+    "Description": "경매장 개방 계정 레벨"
   }
 ]

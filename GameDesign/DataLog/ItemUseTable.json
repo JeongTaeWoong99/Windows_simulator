@@ -73,26 +73,18 @@
   },
   {
     "ItemTID": 100036,
-    "UseEffect": "SlotBoxChance",
+    "UseEffect": "SlotBoxRelicChance",
     "EffectValue": 500,
-    "EffectCount": 20,
+    "EffectCount": 1,
     "SlotCount": 1,
-    "Description": "낡은 나침반 — 상자 확률 ‰ 가산 (#111)"
-  },
-  {
-    "ItemTID": 100011,
-    "UseEffect": "SlotBoxChance",
-    "EffectValue": 1000,
-    "EffectCount": 20,
-    "SlotCount": 2,
-    "Description": "은빛 나침반"
+    "Description": "낡은 나침반 — 상자·유물 확률 ‰ 가산 (#168)"
   },
   {
     "ItemTID": 100037,
     "UseEffect": "SlotBoxRelicChance",
     "EffectValue": 1000,
-    "EffectCount": 20,
+    "EffectCount": 1,
     "SlotCount": 3,
-    "Description": "황금 나침반 — 상자·유물 확률"
+    "Description": "황금 나침반 — 상자·유물 확률 (#168)"
   }
 ]

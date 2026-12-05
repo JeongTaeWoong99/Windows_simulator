@@ -292,7 +292,7 @@ public partial class User
         return adds;
     }
 
-    // 나침반이 이 산업의 공통 보상에 붙는가. 발굴은 상자 대신 유물이 나와 상자·유물 나침반(황금)만 붙는다.
+    // 나침반이 이 산업의 공통 보상에 붙는가. 발굴은 상자 대신 유물이 나와 상자·유물 나침반만 붙는다(지금 데이터는 둘 다 상자·유물 — #168).
     private static Func<ItemUseEffect, bool> BoxBuffMatcher(IndustryType industry)
     {
         if (industry == IndustryType.Excavation)

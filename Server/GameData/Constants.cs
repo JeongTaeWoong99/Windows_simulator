@@ -73,6 +73,12 @@ namespace GameData
         /// <summary>신규 유저 시작 캐릭터 — 전 산업 적성 1 이상이어야 한다</summary>
         public static long DefaultCharacterTid => GameTable.ConstantsTable["DefaultCharacterTid"].Value;
 
+        /// <summary>신규 유저 두 번째 캐릭터 — 2번 칸 채굴에 배치 (#171)</summary>
+        public static long SecondCharacterTid => GameTable.ConstantsTable["SecondCharacterTid"].Value;
+
+        /// <summary>신규 유저 시작 자원 — 산업마다 첫 자원 개수 (#171)</summary>
+        public static long StarterResourceCount => GameTable.ConstantsTable["StarterResourceCount"].Value;
+
         /// <summary>작업속도 1.0배 = 이 값(천분율 단위) — 바꾸면 ‰ 데이터 전부 재해석</summary>
         public static long WorkSpeedScale => GameTable.ConstantsTable["WorkSpeedScale"].Value;
 
@@ -87,5 +93,8 @@ namespace GameData
 
         /// <summary>인벤토리 아티팩트 탭 칸 하나에 쌓이는 같은 번호의 상한</summary>
         public static long ArtifactMaxStack => GameTable.ConstantsTable["ArtifactMaxStack"].Value;
+
+        /// <summary>경매장 개방 계정 레벨</summary>
+        public static long AuctionMinAccountLevel => GameTable.ConstantsTable["AuctionMinAccountLevel"].Value;
     }
 }
