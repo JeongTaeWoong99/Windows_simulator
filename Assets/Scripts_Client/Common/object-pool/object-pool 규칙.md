@@ -1,11 +1,11 @@
 # object-pool 규칙
 
-> 최종 업데이트: 2026-10-08 (신설) · 대상: `Common/object-pool/`
+> 최종 업데이트: 2026-12-05 (스킬 링크를 사본 위치 기준 상대 경로로) · 2026-10-08 (신설) · 대상: `Common/object-pool/`
 
 **런타임에 자주 생기고 사라지는 오브젝트를 파괴하지 않고 돌려쓴다.** 게임을 전혀 모르므로
 [Arca Unity Toolkit](https://github.com/JeongTaeWoong99/Arca_Unity_Toolkit) 사본인 `Common/` 아래에 있다.
 Common 전체에 걸리는 규칙은 상위 폴더의 `Common 규칙.md`에 있다(프로젝트에만 있는 문서다).
-언제 무엇을 쓰는지·함정은 [`object-pool` 스킬](.claude/skills/client/object-pool/SKILL.md)에 있다.
+언제 무엇을 쓰는지·함정은 [`object-pool` 스킬](../../../../.claude/skills/client/object-pool/SKILL.md)에 있다.
 
 | 파일 | 하는 일 |
 |------|---------|

@@ -30,7 +30,12 @@ public static class HierarchyStyler
     {
         // ※ 팔레트가 없어도 일단 구독한다 — 나중에 만들면 에디터를 다시 켜지 않고 바로 먹는다.
         //   (정적 생성자 시점에는 AssetDatabase 가 아직 준비되지 않을 수 있어 조회를 미룬다)
+        // ⚠️ 유니티 6.6에서 int ID 콜백이 에러가 됐다 — EntityId를 주는 콜백으로 갈라 둔다
+#if UNITY_6000_6_OR_NEWER
+        EditorApplication.hierarchyWindowItemByEntityIdOnGUI += OnHierarchyItem;
+#else
         EditorApplication.hierarchyWindowItemOnGUI += OnHierarchyItem;
+#endif
     }
 
     // 프로젝트에서 팔레트를 찾는다 (처음 그릴 때 한 번). 없으면 'null'.
@@ -57,7 +62,11 @@ public static class HierarchyStyler
     }
 
     // 하이어라키의 한 줄을 그린다 (Unity 가 줄마다 호출)
+#if UNITY_6000_6_OR_NEWER
+    private static void OnHierarchyItem(EntityId entityId, Rect rect)
+#else
     private static void OnHierarchyItem(int instanceID, Rect rect)
+#endif
     {
         var palette = Palette;
 
@@ -66,9 +75,13 @@ public static class HierarchyStyler
             return;
         }
 
+#if UNITY_6000_6_OR_NEWER
+        var go = EditorUtility.EntityIdToObject(entityId) as GameObject;
+#else
 #pragma warning disable CS0618 // hierarchyWindowItemOnGUI 가 주는 건 instanceID 뿐이라 이 조회를 대체할 수 없다
         var go = EditorUtility.InstanceIDToObject(instanceID) as GameObject;
 #pragma warning restore CS0618
+#endif
 
         if (go == null)
         {

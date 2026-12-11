@@ -50,6 +50,11 @@ public class ContentFloorLayoutElement : UIBehaviour, ILayoutElement
     public float preferredHeight => Claim(RectTransform.Axis.Vertical, _need);
     public float flexibleHeight  => Claim(RectTransform.Axis.Vertical, 0f);
 
+    // 최대 크기는 주장하지 않는다(-1 = 무시) — 'LayoutElement'의 값을 그대로 둔다.
+    // Unity 6.6 uGUI부터 ILayoutElement 멤버 — 이전 버전에서는 쓰이지 않을 뿐이다
+    public float maxWidth  => -1f;
+    public float maxHeight => -1f;
+
     // LayoutElement의 기본 우선순위(1)보다 높게 — 늘어날 때만 덮는다
     public int layoutPriority => 2;
 

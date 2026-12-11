@@ -34,6 +34,10 @@ public class SquareLayoutElement : UIBehaviour, ILayoutElement
     public float preferredHeight => -1f;
     public float flexibleHeight  => -1f;
 
+    // 최대 크기는 주장하지 않는다(-1 = 무시). Unity 6.6 uGUI부터 ILayoutElement 멤버 — 이전 버전에서는 쓰이지 않을 뿐이다
+    public float maxWidth  => -1f;
+    public float maxHeight => -1f;
+
     // LayoutElement의 기본 우선순위(1)보다 높게 둬서, 같이 붙어 있어도 이쪽이 이긴다
     public int layoutPriority => 2;
 
