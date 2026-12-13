@@ -10,14 +10,19 @@ public partial class User
     private RaidProfile? _raid;
     private bool _raidBusy;
 
-    private void InitializeRaid(DateTime now)
-    {
-        if (_raids.StartingBoss is not { } boss)
-        {
-            return;
-        }
+    private void InitializeRaid(DateTime now) => RefreshRaidUnlocks(now, notify: false);
 
-        if (!IsUnlocked(boss.UnlockTID) && !GrantUnlock(boss.UnlockTID, now, notify: false))
+    // 조건(숙소 레벨 · 계정 레벨 · 선행)이 바뀌는 곳마다 부른다 — 로그인 · 계정 레벨업 · 건물 레벨업.
+    // 레이드 자체(첫 보스)가 열린 뒤에야 티켓 프로필을 만든다(T-222).
+    private void RefreshRaidUnlocks(DateTime now, bool notify)
+    {
+        GrantReachedRaidUnlocks(now, notify);
+        EnsureRaidProfile(now);
+    }
+
+    private void EnsureRaidProfile(DateTime now)
+    {
+        if (_raids.StartingBoss is not { } boss || !IsUnlocked(boss.UnlockTID))
         {
             return;
         }
@@ -30,11 +35,9 @@ public partial class User
             _raid = profile;
             SaveRaidProfile(profile);
         }
-
-        GrantReachedRaidUnlocks(now, notify: false);
     }
 
-    // 비용 없는 레이드 보스 해금은 조건을 채우면 서버가 연다(T-223) — 목록이 해금한 보스만 보내 클라가 열 길이 없다.
+    // 비용 없는 레이드 해금은 조건을 채우면 서버가 연다(T-222 · T-223) — 목록이 해금한 보스만 보내 클라가 열 길이 없다.
     private void GrantReachedRaidUnlocks(DateTime now, bool notify)
     {
         foreach (var boss in _raids.Bosses.OrderBy(boss => boss.Level).ThenBy(boss => boss.RaidBossTID))
@@ -243,7 +246,8 @@ public partial class User
             TryGetCharacter(id, out var character);
             return BuildRaidFighterStats(character);
         }).ToArray();
-        var battle = RaidBattleSimulator.Simulate(fighterStats, new RaidFighterStats(boss.Attack, boss.Health, boss.AttackIntervalMs));
+        var battle = RaidBattleSimulator.Simulate(fighterStats, new RaidFighterStats(boss.Attack, boss.Health, boss.AttackIntervalMs),
+                                                  _raids.SkillsOf(bossTid), _raids.RollSkillFirstUseMs());
         bool won = battle.Outcome == RaidBattleOutcome.Victory;
         MailAttachment? reward = null;
         if (won)
@@ -281,7 +285,7 @@ public partial class User
             Hits = battle.Hits.Select(hit => new RaidHitInfo
             {
                 ElapsedMs = hit.ElapsedMs, AttackerIndex = hit.AttackerIndex, TargetIndex = hit.TargetIndex,
-                Damage = hit.Damage, TargetHealth = hit.TargetHealth,
+                Damage = hit.Damage, TargetHealth = hit.TargetHealth, SkillTID = hit.SkillTid,
             }).ToList(),
         };
 
@@ -324,6 +328,47 @@ public partial class User
         }
     }
 
+    // 티켓·해금·보상 없이 저장된 편성으로 계산만 한다. 스킬 TID를 주면 보스 데이터의 스킬 대신 그것만 쓴다.
+    private (EResultCode, string) CheatSimulateRaid(long bossTid, long skillTid)
+    {
+        if (!_raids.TryGetBoss((int)bossTid, out var boss))
+        {
+            return (EResultCode.InvalidRaidBossTID, $"없는 보스 {bossTid}");
+        }
+
+        IReadOnlyList<RaidBossSkill> skills = _raids.SkillsOf(boss.RaidBossTID);
+        if (skillTid != 0)
+        {
+            if (!GameTable.RaidSkillTable.Contains((int)skillTid))
+            {
+                return (EResultCode.InvalidCheatArgs, $"없는 스킬 {skillTid}");
+            }
+
+            var row = GameTable.RaidSkillTable[(int)skillTid];
+            skills = [new RaidBossSkill(row.RaidSkillTID, row.Target, row.DamagePermille, row.CooldownMs)];
+        }
+
+        var partyIds = _raid?.PartyCharacterIds ?? [];
+        var error = ValidateRaidParty(partyIds);
+        if (error != EResultCode.Ok)
+        {
+            return (error, "저장된 편성이 없거나 잘못됨");
+        }
+
+        var party = partyIds.Select(id =>
+        {
+            TryGetCharacter(id, out var character);
+            return BuildRaidFighterStats(character);
+        }).ToArray();
+        int firstUseMs = _raids.RollSkillFirstUseMs();
+        var battle = RaidBattleSimulator.Simulate(party, new RaidFighterStats(boss.Attack, boss.Health, boss.AttackIntervalMs),
+                                                  skills, firstUseMs);
+        int skillHits = battle.Hits.Count(hit => hit.SkillTid != 0);
+        return (EResultCode.Ok, $"결과={battle.Outcome} 시간={battle.DurationMs}ms 첫스킬={firstUseMs}ms " +
+                                $"타격={battle.Hits.Count} 스킬타격={skillHits} " +
+                                $"남은체력={string.Join(',', battle.RemainingPartyHealth)} 보스={battle.RemainingBossHealth}");
+    }
+
     private void SendRaidFailure(EResultCode result, int bossTid, Guid requestId)
     {
         Send(new S_RaidChallengeResponse { Result = result, BossTID = bossTid, RequestId = requestId });
@@ -333,8 +378,9 @@ public partial class User
     {
         var attackFlat = 0;
         var healthFlat = 0;
-        var attackPercent = 0;
-        var healthPercent = 0;
+        // 숙소 레이드 노드는 편성 전원의 배율 합에 같게 붙는다(T-224) — 장비 고정값에는 붙지 않는다.
+        var attackPercent = GetTraitEffect(UserTraitEffect.RaidStatAdd);
+        var healthPercent = attackPercent;
         foreach (var ((characterId, _), equip) in _worn)
         {
             if (characterId != character.Id)

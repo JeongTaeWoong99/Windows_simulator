@@ -4,8 +4,8 @@
     "Name": "돌문 수호자",
     "UnlockTID": 2001,
     "Level": 1,
-    "Attack": 8,
-    "Health": 230,
+    "Attack": 14,
+    "Health": 500,
     "AttackIntervalMs": 3200,
     "RewardBoxItemTID": 100075,
     "RewardGold": 1000,
@@ -21,7 +21,35 @@
       3,
       2
     ],
+    "SkillTIDs": [],
     "Description": "입문 레이드"
+  },
+  {
+    "RaidBossTID": 2,
+    "Name": "회색곰 우두머리",
+    "UnlockTID": 2002,
+    "Level": 20,
+    "Attack": 46,
+    "Health": 1000,
+    "AttackIntervalMs": 5000,
+    "RewardBoxItemTID": 100077,
+    "RewardGold": 3000,
+    "RewardMaterialTID": 100089,
+    "RewardMaterialCount": 1,
+    "RewardArtifactTIDs": [
+      45,
+      46,
+      38
+    ],
+    "ArtifactChancePermilles": [
+      5,
+      3,
+      2
+    ],
+    "SkillTIDs": [
+      1
+    ],
+    "Description": "산기슭 레이드 — 느린 거인형 + 포효 (임시값 · T-219)"
   },
   {
     "RaidBossTID": 3,
@@ -47,6 +75,7 @@
       2,
       1
     ],
+    "SkillTIDs": [],
     "Description": "장기전형 — 화력 시험 (T-223 · 수치 임시)"
   }
 ]

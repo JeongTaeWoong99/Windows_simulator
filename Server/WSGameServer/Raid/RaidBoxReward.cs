@@ -1,6 +1,6 @@
 namespace WSGameServer;
 
-/// <summary>보스 상자 1개 = 골드 + 보스 전용 재료(확정) + 등급별 아티팩트 중 최대 1개(T-224).</summary>
+/// <summary>보스 상자 1개 = 골드 + 보스 전용 재료(확정) + 등급별 아티팩트 중 최대 1개(T-225).</summary>
 public sealed class RaidBoxReward
 {
     public const int RollCount = 1_000;

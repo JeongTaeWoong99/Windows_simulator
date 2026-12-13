@@ -117,6 +117,9 @@ public partial class User
         PostDBTask(new SaveUserBuildingRepository(this, buildingTid, next));
         ServerLog.Info("건물", $"Lv{next} Uid={Uid} BuildingTID={buildingTid}");
         Send(new S_BuildingUpgradeResponse { Result = EResultCode.Ok, BuildingTID = buildingTid, Level = next });
+
+        // 숙소 레벨이 레이드 해금 조건이다(T-222). 시각을 받지 않는 경로라 게임 시계를 읽는다.
+        RefreshRaidUnlocks(_clock.UtcNow, notify: true);
         return;
 
         void Reject(EResultCode code, string reason)
@@ -155,6 +158,7 @@ public partial class User
         if (changed > 0)
         {
             SendBuildingList();
+            RefreshRaidUnlocks(_clock.UtcNow, notify: true);
         }
 
         return changed;

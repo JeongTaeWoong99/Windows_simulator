@@ -370,6 +370,16 @@
     "Description": "왕실 상자 전용"
   },
   {
+    "ArtifactTID": 38,
+    "Name": "회색곰의 발톱 목걸이",
+    "GlobalRarity": "Rare",
+    "EffectType": "SpeedAdd",
+    "Industry": "None",
+    "EffectValue": 4,
+    "BasePrice": 3600,
+    "Description": "회색곰 우두머리 상자 · 희귀 (T-219 · T-225)"
+  },
+  {
     "ArtifactTID": 39,
     "Name": "백년 송진 호박",
     "GlobalRarity": "Epic",
@@ -428,5 +438,25 @@
     "EffectValue": 4,
     "BasePrice": 3600,
     "Description": "백년 소나무 정령 상자 · 희귀 (T-224)"
+  },
+  {
+    "ArtifactTID": 45,
+    "Name": "곰 발자국 부적",
+    "GlobalRarity": "Common",
+    "EffectType": "SpeedAdd",
+    "Industry": "None",
+    "EffectValue": 1,
+    "BasePrice": 400,
+    "Description": "회색곰 우두머리 상자 · 일반 (T-225)"
+  },
+  {
+    "ArtifactTID": 46,
+    "Name": "회색곰의 송곳니",
+    "GlobalRarity": "Uncommon",
+    "EffectType": "SpeedAdd",
+    "Industry": "None",
+    "EffectValue": 2,
+    "BasePrice": 1200,
+    "Description": "회색곰 우두머리 상자 · 고급 (T-225)"
   }
 ]

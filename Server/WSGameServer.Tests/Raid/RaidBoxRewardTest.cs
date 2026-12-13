@@ -4,7 +4,7 @@ using MikaProtocol;
 namespace WSGameServer;
 
 /// <summary>
-/// 보스 상자 1개 = 골드 + 보스 전용 재료(확정) + 등급별 아티팩트 중 최대 1개(T-224).
+/// 보스 상자 1개 = 골드 + 보스 전용 재료(확정) + 등급별 아티팩트 중 최대 1개(T-225).
 /// 아티팩트는 한 번 굴려 칸마다 정한 ‰ 구간에 떨어지면 그 아티팩트다 — 합은 1%를 넘을 수 없다.
 /// </summary>
 public class RaidBoxRewardTest

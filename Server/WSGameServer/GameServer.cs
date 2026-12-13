@@ -1,3 +1,4 @@
+using System.Net;
 using GameData;
 using MikaNetwork;
 using MikaNetwork.Server;
@@ -29,7 +30,7 @@ public class GameServer : IDisposable
         _settings = settings;
         _logicExecutor = new LogicExecutor();
         _sessionWatchdog = new SessionWatchdog(_logicExecutor);
-        _networkManager = new NetworkManager(settings.ListenPort, _logicExecutor, _sessionWatchdog);
+        _networkManager = new NetworkManager(IPAddress.Parse(settings.ListenAddress), settings.ListenPort, _logicExecutor, _sessionWatchdog);
         _gatheringScheduler = new GatheringScheduler(_logicExecutor);
         _dbManager = new DBManager(_logicExecutor);
     }
@@ -71,7 +72,7 @@ public class GameServer : IDisposable
             _logicExecutor.Start();
 
             User.CheatAdminLevel = _settings.CheatAdminLevel;
-            ServerLog.Info("설정", $"포트 {_settings.ListenPort} · DB {_settings.DbPath} · 경매장 {_settings.Auction.Address} · 치트 레벨 {_settings.CheatAdminLevel} · 로그 {_settings.LogLevel}");
+            ServerLog.Info("설정", $"주소 {_settings.ListenAddress}:{_settings.ListenPort} · DB {_settings.DbPath} · 경매장 {_settings.Auction.Address} · 치트 레벨 {_settings.CheatAdminLevel} · 로그 {_settings.LogLevel}");
 
             ConfigureLogin();
 

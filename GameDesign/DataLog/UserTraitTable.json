@@ -12,6 +12,7 @@
     "Column": 1,
     "Row": 1,
     "RequiredTraitTIDs": [],
+    "LevelValues": [],
     "Description": "농사 산업 레벨 해금 — 특성 Lv k = k번째 단계(IndustryLevelTable.RequiredTraitLevel)"
   },
   {
@@ -27,6 +28,7 @@
     "Column": 2,
     "Row": 1,
     "RequiredTraitTIDs": [],
+    "LevelValues": [],
     "Description": "발굴 산업 레벨 해금 — 특성 Lv k = k번째 단계(IndustryLevelTable.RequiredTraitLevel)"
   },
   {
@@ -42,6 +44,7 @@
     "Column": 3,
     "Row": 1,
     "RequiredTraitTIDs": [],
+    "LevelValues": [],
     "Description": "채굴 산업 레벨 해금 — 특성 Lv k = k번째 단계(IndustryLevelTable.RequiredTraitLevel)"
   },
   {
@@ -57,6 +60,7 @@
     "Column": 4,
     "Row": 1,
     "RequiredTraitTIDs": [],
+    "LevelValues": [],
     "Description": "벌목 산업 레벨 해금 — 특성 Lv k = k번째 단계(IndustryLevelTable.RequiredTraitLevel)"
   },
   {
@@ -72,6 +76,7 @@
     "Column": 5,
     "Row": 1,
     "RequiredTraitTIDs": [],
+    "LevelValues": [],
     "Description": "사냥 산업 레벨 해금 — 특성 Lv k = k번째 단계(IndustryLevelTable.RequiredTraitLevel)"
   },
   {
@@ -89,6 +94,7 @@
     "RequiredTraitTIDs": [
       101
     ],
+    "LevelValues": [],
     "Description": "농사 작업속도 레벨당 +5% (테스트값)"
   },
   {
@@ -106,6 +112,7 @@
     "RequiredTraitTIDs": [
       102
     ],
+    "LevelValues": [],
     "Description": "발굴 작업속도 레벨당 +5% (테스트값)"
   },
   {
@@ -123,6 +130,7 @@
     "RequiredTraitTIDs": [
       103
     ],
+    "LevelValues": [],
     "Description": "채굴 작업속도 레벨당 +5% (테스트값)"
   },
   {
@@ -140,6 +148,7 @@
     "RequiredTraitTIDs": [
       104
     ],
+    "LevelValues": [],
     "Description": "벌목 작업속도 레벨당 +5% (테스트값)"
   },
   {
@@ -157,6 +166,7 @@
     "RequiredTraitTIDs": [
       105
     ],
+    "LevelValues": [],
     "Description": "사냥 작업속도 레벨당 +5% (테스트값)"
   },
   {
@@ -172,6 +182,7 @@
     "Column": 3,
     "Row": 0,
     "RequiredTraitTIDs": [],
+    "LevelValues": [],
     "Description": "전 산업 산출량 레벨당 +2% (테스트값)"
   },
   {
@@ -189,6 +200,7 @@
     "RequiredTraitTIDs": [
       201
     ],
+    "LevelValues": [],
     "Description": "농사 산출량 레벨당 +5% (테스트값)"
   },
   {
@@ -206,6 +218,7 @@
     "RequiredTraitTIDs": [
       202
     ],
+    "LevelValues": [],
     "Description": "발굴 산출량 레벨당 +5% (테스트값)"
   },
   {
@@ -223,6 +236,7 @@
     "RequiredTraitTIDs": [
       203
     ],
+    "LevelValues": [],
     "Description": "채굴 산출량 레벨당 +5% (테스트값)"
   },
   {
@@ -240,6 +254,7 @@
     "RequiredTraitTIDs": [
       204
     ],
+    "LevelValues": [],
     "Description": "벌목 산출량 레벨당 +5% (테스트값)"
   },
   {
@@ -257,6 +272,67 @@
     "RequiredTraitTIDs": [
       205
     ],
+    "LevelValues": [],
     "Description": "사냥 산출량 레벨당 +5% (테스트값)"
+  },
+  {
+    "UserTraitTID": 401,
+    "Name": "캐릭터 경험치",
+    "TraitPoint": 1,
+    "EffectType": "CharacterExpAdd",
+    "Industry": "None",
+    "EffectValue": 20,
+    "BaseLevel": 0,
+    "MaxLevel": 15,
+    "BuildingTID": 4,
+    "Column": 1,
+    "Row": 0,
+    "RequiredTraitTIDs": [],
+    "LevelValues": [],
+    "Description": "숙소 — 캐릭터 경험치 +2%/Lv · 인챈트 경험치 칸과 합산 (T-224)"
+  },
+  {
+    "UserTraitTID": 402,
+    "Name": "레이드 체력·공격력",
+    "TraitPoint": 1,
+    "EffectType": "RaidStatAdd",
+    "Industry": "None",
+    "EffectValue": 20,
+    "BaseLevel": 0,
+    "MaxLevel": 10,
+    "BuildingTID": 4,
+    "Column": 2,
+    "Row": 0,
+    "RequiredTraitTIDs": [],
+    "LevelValues": [],
+    "Description": "숙소 — 레이드 체력·공격력 +2%/Lv · 편성 전원 (T-224)"
+  },
+  {
+    "UserTraitTID": 403,
+    "Name": "물약 주머니",
+    "TraitPoint": 1,
+    "EffectType": "RaidPotionCapAdd",
+    "Industry": "None",
+    "EffectValue": 0,
+    "BaseLevel": 0,
+    "MaxLevel": 9,
+    "BuildingTID": 4,
+    "Column": 2,
+    "Row": 1,
+    "RequiredTraitTIDs": [
+      402
+    ],
+    "LevelValues": [
+      1,
+      1,
+      2,
+      2,
+      3,
+      3,
+      4,
+      4,
+      5
+    ],
+    "Description": "숙소 — 최대 물약 사용 횟수 누적 가산 · 효과는 T-221 뒤 (T-224)"
   }
 ]

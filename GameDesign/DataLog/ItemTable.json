@@ -2556,6 +2556,18 @@
     "OpenCostGold": 0
   },
   {
+    "ItemTID": 100077,
+    "Name": "회색곰 우두머리 상자",
+    "ItemType": "Box",
+    "GlobalRarity": "Rare",
+    "MaxStack": 1000,
+    "BasePrice": 0,
+    "OpenGachaId": 38,
+    "Description": "산기슭 레이드 보상 (T-219)",
+    "Tooltip": "골드와 재료를 받고 낮은 확률로 아티팩트를 얻는다.",
+    "OpenCostGold": 0
+  },
+  {
     "ItemTID": 100078,
     "Name": "백년 소나무 정령 상자",
     "ItemType": "Box",
@@ -2589,6 +2601,18 @@
     "OpenGachaId": 0,
     "Description": "백년 소나무 정령 레이드 전용 재료 · 쓰는 곳 미정 (T-224)",
     "Tooltip": "백년 소나무 정령 레이드에서만 얻는 재료.",
+    "OpenCostGold": 0
+  },
+  {
+    "ItemTID": 100089,
+    "Name": "회색곰 털가죽",
+    "ItemType": "Misc",
+    "GlobalRarity": "Rare",
+    "MaxStack": 9999,
+    "BasePrice": 300,
+    "OpenGachaId": 0,
+    "Description": "회색곰 우두머리 레이드 전용 재료 · 쓰는 곳 미정 (T-225)",
+    "Tooltip": "회색곰 우두머리 레이드에서만 얻는 재료.",
     "OpenCostGold": 0
   },
   {

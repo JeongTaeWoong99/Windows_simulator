@@ -18,13 +18,19 @@ public class RaidFlowTest
         var builder = new TestUserBuilder { Raids = raids, QueueOverride = queue, ExecutorOverride = logic };
         var user = builder.Build();
         queue.Post(new LoginRepository(user));
+        RaidTestUsers.BuildLodge(user);
 
         var starter = builder.Channel.SentOf<S_CharacterListResponse>().Last().Characters!.ShouldHaveSingleItem();
         var now = GameClock.Instance.UtcNow;
+        // 돌문 수호자는 시작 캐릭터 혼자로는 못 이긴다 — 같은 캐릭터 둘을 더 받아 셋이 도전한다.
+        user.AdminLevel = 1;
+        user.ExecuteCheat(new C_CheatRequest { Command = ECheatCommand.GiveCharacter, Arg1 = 1001, Arg2 = 2 }, now);
+        var party = builder.Channel.SentOf<S_CharacterListResponse>().Last().Characters!.Select(c => c.CharacterId).ToList();
+        party.Count.ShouldBe(3);
         user.SendRaidStatus(now);
         var opened = builder.Channel.SentOf<S_RaidStatusResponse>().ShouldHaveSingleItem();
         (opened.Unlocked, opened.TicketCount).ShouldBe((true, 3));
-        user.SaveRaidParty([starter.CharacterId], now);
+        user.SaveRaidParty(party, now);
         builder.Channel.SentOf<S_RaidSavePartyResponse>().ShouldHaveSingleItem().Result.ShouldBe(EResultCode.Ok);
 
         var requestId = Guid.Parse("6f0b2b85-a816-4f39-ba3b-164293136051");
@@ -36,7 +42,7 @@ public class RaidFlowTest
         foreach (var response in responses)
         {
             (response.Result, response.RequestId, response.Outcome, response.DurationMs, response.TicketCount, response.RewardBoxItemTID)
-                .ShouldBe((EResultCode.Ok, requestId, ERaidBattleOutcome.Victory, 36_800, 2, 100_075));
+                .ShouldBe((EResultCode.Ok, requestId, ERaidBattleOutcome.Victory, 27_200, 2, 100_075));
         }
 
         var raidMail = builder.Channel.SentOf<S_MailArrivedResponse>().ShouldHaveSingleItem().Mails!.ShouldHaveSingleItem();
@@ -65,6 +71,7 @@ public class RaidFlowTest
         builder.ItemUses.LoadAll();
         var user = builder.Build();
         queue.Post(new LoginRepository(user));
+        RaidTestUsers.BuildLodge(user);
         user.AddItem(RaidTicketItem, 2);
 
         var now = GameClock.Instance.UtcNow;

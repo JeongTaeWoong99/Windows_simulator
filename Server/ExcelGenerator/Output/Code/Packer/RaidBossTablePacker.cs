@@ -27,7 +27,8 @@ namespace GameData
             RewardMaterialCount     = PackerUtil.ParseInt(cells[10], Table, "RewardMaterialCount", 1, null),
             RewardArtifactTIDs      = PackerUtil.ParseIntArray(cells[11], Table, "RewardArtifactTIDs"),
             ArtifactChancePermilles = PackerUtil.ParseIntArray(cells[12], Table, "ArtifactChancePermilles", 0, 10),
-            Description             = cells[13].Length > 0 ? PackerUtil.RequireString(cells[13], Table, "Description") : "",
+            SkillTIDs               = cells[13].Length > 0 ? PackerUtil.ParseIntArray(cells[13], Table, "SkillTIDs") : System.Array.Empty<int>(),
+            Description             = cells[14].Length > 0 ? PackerUtil.RequireString(cells[14], Table, "Description") : "",
         };
 
         /// <summary>모든 행을 파싱해 MemoryPack 바이너리로 직렬화한다. 실패 시 행 번호를 포함해 예외를 던진다.</summary>

@@ -4,6 +4,8 @@
     "Name": "작업슬롯 2번",
     "Gold": 3000,
     "AccountLevel": 0,
+    "BuildingTID": 0,
+    "BuildingLevel": 0,
     "RequiredUnlockTIDs": [],
     "ItemTIDs": [],
     "ItemCounts": [],
@@ -14,6 +16,8 @@
     "Name": "작업슬롯 3번",
     "Gold": 30000,
     "AccountLevel": 0,
+    "BuildingTID": 0,
+    "BuildingLevel": 0,
     "RequiredUnlockTIDs": [
       1002
     ],
@@ -26,6 +30,8 @@
     "Name": "작업슬롯 4번",
     "Gold": 300000,
     "AccountLevel": 0,
+    "BuildingTID": 0,
+    "BuildingLevel": 0,
     "RequiredUnlockTIDs": [
       1003
     ],
@@ -38,6 +44,8 @@
     "Name": "작업슬롯 5번",
     "Gold": 1000000,
     "AccountLevel": 0,
+    "BuildingTID": 0,
+    "BuildingLevel": 0,
     "RequiredUnlockTIDs": [
       1004
     ],
@@ -50,6 +58,8 @@
     "Name": "작업슬롯 6번",
     "Gold": 5000000,
     "AccountLevel": 0,
+    "BuildingTID": 0,
+    "BuildingLevel": 0,
     "RequiredUnlockTIDs": [
       1005
     ],
@@ -62,6 +72,8 @@
     "Name": "작업슬롯 7번",
     "Gold": 10000000,
     "AccountLevel": 0,
+    "BuildingTID": 0,
+    "BuildingLevel": 0,
     "RequiredUnlockTIDs": [
       1006
     ],
@@ -74,6 +86,8 @@
     "Name": "작업슬롯 8번",
     "Gold": 20000000,
     "AccountLevel": 0,
+    "BuildingTID": 0,
+    "BuildingLevel": 0,
     "RequiredUnlockTIDs": [
       1007
     ],
@@ -86,6 +100,8 @@
     "Name": "작업슬롯 9번",
     "Gold": 40000000,
     "AccountLevel": 0,
+    "BuildingTID": 0,
+    "BuildingLevel": 0,
     "RequiredUnlockTIDs": [
       1008
     ],
@@ -98,16 +114,34 @@
     "Name": "레이드",
     "Gold": 0,
     "AccountLevel": 0,
+    "BuildingTID": 4,
+    "BuildingLevel": 1,
     "RequiredUnlockTIDs": [],
     "ItemTIDs": [],
     "ItemCounts": [],
-    "Description": "첫 접속 시 자동 해금"
+    "Description": "숙소 Lv1 이상이면 서버가 자동 해금 (T-222)"
+  },
+  {
+    "UnlockTID": 2002,
+    "Name": "회색곰 우두머리",
+    "Gold": 0,
+    "AccountLevel": 20,
+    "BuildingTID": 0,
+    "BuildingLevel": 0,
+    "RequiredUnlockTIDs": [
+      2001
+    ],
+    "ItemTIDs": [],
+    "ItemCounts": [],
+    "Description": "레이드 Lv20 보스 · 조건을 채우면 자동 해금 (임시값 · T-219)"
   },
   {
     "UnlockTID": 2003,
     "Name": "백년 소나무 정령",
     "Gold": 0,
     "AccountLevel": 30,
+    "BuildingTID": 0,
+    "BuildingLevel": 0,
     "RequiredUnlockTIDs": [
       2001
     ],

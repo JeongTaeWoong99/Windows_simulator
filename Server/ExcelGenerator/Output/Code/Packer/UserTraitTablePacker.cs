@@ -26,7 +26,8 @@ namespace GameData
             Column            = PackerUtil.ParseInt(cells[9], Table, "Column", 0, null),
             Row               = PackerUtil.ParseInt(cells[10], Table, "Row", 0, null),
             RequiredTraitTIDs = cells[11].Length > 0 ? PackerUtil.ParseIntArray(cells[11], Table, "RequiredTraitTIDs") : System.Array.Empty<int>(),
-            Description       = cells[12].Length > 0 ? PackerUtil.RequireString(cells[12], Table, "Description") : "",
+            LevelValues       = cells[12].Length > 0 ? PackerUtil.ParseIntArray(cells[12], Table, "LevelValues") : System.Array.Empty<int>(),
+            Description       = cells[13].Length > 0 ? PackerUtil.RequireString(cells[13], Table, "Description") : "",
         };
 
         /// <summary>모든 행을 파싱해 MemoryPack 바이너리로 직렬화한다. 실패 시 행 번호를 포함해 예외를 던진다.</summary>

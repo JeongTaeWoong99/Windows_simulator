@@ -185,6 +185,11 @@
     "EN": "Royal Scepter"
   },
   {
+    "Key": "Artifact.38.Name",
+    "KR": "회색곰의 발톱 목걸이",
+    "EN": "Grey Bear Claw Necklace"
+  },
+  {
     "Key": "Artifact.39.Name",
     "KR": "백년 송진 호박",
     "EN": "Century Pine Amber"
@@ -213,6 +218,16 @@
     "Key": "Artifact.44.Name",
     "KR": "정령의 솔잎 관",
     "EN": "Spirit's Pine Needle Crown"
+  },
+  {
+    "Key": "Artifact.45.Name",
+    "KR": "곰 발자국 부적",
+    "EN": "Bear Pawprint Charm"
+  },
+  {
+    "Key": "Artifact.46.Name",
+    "KR": "회색곰의 송곳니",
+    "EN": "Grey Bear Fang"
   },
   {
     "Key": "Building.1.Name",
@@ -7855,6 +7870,11 @@
     "EN": "Royal Chest"
   },
   {
+    "Key": "GachaInfo.38.Name",
+    "KR": "회색곰 우두머리 상자",
+    "EN": "Grey Bear Chieftain Chest"
+  },
+  {
     "Key": "GachaInfo.39.Name",
     "KR": "백년 소나무 정령 상자",
     "EN": "Century Pine Spirit Chest"
@@ -10190,6 +10210,16 @@
     "EN": "Use to gain 1 raid challenge ticket. Can stack beyond the maximum"
   },
   {
+    "Key": "Item.100077.Name",
+    "KR": "회색곰 우두머리 상자",
+    "EN": "Grey Bear Chieftain Chest"
+  },
+  {
+    "Key": "Item.100077.Tooltip",
+    "KR": "골드와 재료를 받고 낮은 확률로 아티팩트를 얻는다.",
+    "EN": "Grants gold and a material, with a small chance of an artifact."
+  },
+  {
     "Key": "Item.100078.Name",
     "KR": "백년 소나무 정령 상자",
     "EN": "Century Pine Spirit Chest"
@@ -10218,6 +10248,16 @@
     "Key": "Item.100088.Tooltip",
     "KR": "백년 소나무 정령 레이드에서만 얻는 재료.",
     "EN": "A material found only in the Century Pine Spirit raid."
+  },
+  {
+    "Key": "Item.100089.Name",
+    "KR": "회색곰 털가죽",
+    "EN": "Grey Bear Pelt"
+  },
+  {
+    "Key": "Item.100089.Tooltip",
+    "KR": "회색곰 우두머리 레이드에서만 얻는 재료.",
+    "EN": "A material found only in the Grey Bear Chieftain raid."
   },
   {
     "Key": "Item.100061.Name",
@@ -10415,9 +10455,19 @@
     "EN": "Stonegate Guardian"
   },
   {
+    "Key": "RaidBoss.2.Name",
+    "KR": "회색곰 우두머리",
+    "EN": "Grey Bear Chieftain"
+  },
+  {
     "Key": "RaidBoss.3.Name",
     "KR": "백년 소나무 정령",
     "EN": "Century Pine Spirit"
+  },
+  {
+    "Key": "RaidSkill.1.Name",
+    "KR": "포효",
+    "EN": "Roar"
   },
   {
     "Key": "Unlock.1002.Name",
@@ -10463,6 +10513,11 @@
     "Key": "Unlock.2001.Name",
     "KR": "레이드",
     "EN": "Raid"
+  },
+  {
+    "Key": "Unlock.2002.Name",
+    "KR": "회색곰 우두머리",
+    "EN": "Grey Bear Chieftain"
   },
   {
     "Key": "Unlock.2003.Name",
@@ -10548,6 +10603,21 @@
     "Key": "UserTrait.305.Name",
     "KR": "사냥 산출량",
     "EN": "Hunting Yield"
+  },
+  {
+    "Key": "UserTrait.401.Name",
+    "KR": "캐릭터 경험치",
+    "EN": "Character EXP"
+  },
+  {
+    "Key": "UserTrait.402.Name",
+    "KR": "레이드 체력·공격력",
+    "EN": "Raid HP & ATK"
+  },
+  {
+    "Key": "UserTrait.403.Name",
+    "KR": "물약 주머니",
+    "EN": "Potion Pouch"
   },
   {
     "Key": "UI.Inventory.Sell",

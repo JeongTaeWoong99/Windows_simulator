@@ -1,9 +1,9 @@
 # 03. 특성 (Trait)
 
 > 상위 문서: [`게임기획코어.md`](../게임기획코어.md)
-> 상태: **특성 = 건물 트리 노드(T-183) · 작업장 트리 16개(개척 · 속도 · 공통/산업 산출량) 서버 구현 완료 · 수치는 테스트값 · 클라 ❌ 미구현(이슈 #75) · 액티브 미착수**
+> 상태: **특성 = 건물 트리 노드(T-183) · 작업장 트리 16개(개척 · 속도 · 공통/산업 산출량) · 숙소 트리 3개(경험치 · 레이드 체력·공격력 · 물약 주머니 — T-224) 서버 구현 완료 · 수치는 테스트값 · 클라 ❌ 미구현(이슈 #75) · 액티브 미착수**
 > **바뀌면 갱신:** [`건물`](../building/README.md) · [`게임기획코어`](../게임기획코어.md) · [`기획평가`](../기획평가.md) · [`산업레벨`](../gathering/산업레벨.md) · [`아이템`](../item/README.md) · [`자원채취`](../gathering/README.md)
->   [`작업슬롯`](../workslot/README.md) · [`진행 및 성장`](../progression/README.md) · [`채굴`](../gathering/mining/README.md) · [`캐릭터`](../character/README.md) · [`퀘스트`](../quest/README.md) · [`해금`](../unlock/README.md)
+>   [`작업슬롯`](../workslot/README.md) · [`진행 및 성장`](../progression/README.md) · [`채굴`](../gathering/mining/README.md) · [`캐릭터`](../character/README.md) · [`퀘스트`](../quest/README.md) · [`해금`](../unlock/README.md) · [`숙소`](../building/숙소.md)
 
 **플레이어 계정 본인의 성장 축**이다. 캐릭터가 아니라 **플레이어 자신**이 강해지는 자리이며,
 효과는 **계정 단위로 모든 슬롯에** 적용된다 — 대상 산업을 지정한 특성은 그 산업 슬롯에만 붙는다.
@@ -51,11 +51,12 @@
 
 | 층 | 어디에 | 내용 |
 | --- | --- | --- |
-| 노드 정의 | `UserTraitTable` (`User.xlsx`) | `UserTraitTID` · `Name` · `TraitPoint`(레벨당 비용) · `EffectType` · `Industry` · `EffectValue`(레벨당 효과 ‰) · `BaseLevel` · `MaxLevel` · **`BuildingTID` · `Column` · `Row` · `RequiredTraitTIDs`** |
+| 노드 정의 | `UserTraitTable` (`User.xlsx`) | `UserTraitTID` · `Name` · `TraitPoint`(레벨당 비용) · `EffectType` · `Industry` · `EffectValue`(레벨당 효과 ‰) · `BaseLevel` · `MaxLevel` · **`BuildingTID` · `Column` · `Row` · `RequiredTraitTIDs`** · `LevelValues`(레벨별 누적값 · 비우면 레벨당 효과) |
 | 트리 배치 | 같은 행 | `Column`·`Row` = 트리 칸 · 선은 `RequiredTraitTIDs`(앞 노드)에서 그린다. 앞 노드는 같은 건물에만 둔다 |
 | 기록 | `t_user_trait` | `(user_id, user_trait_tid, level)` — 기본 레벨보다 올린 특성만 행이 있다. 영구 |
 
 **효과 = 레벨당 효과 × (지금 레벨 − 기본 레벨).** 비용과 효과는 레벨마다 같다.
+예외로 숙소 물약 주머니(403)는 **레벨마다 누적값이 다른 계단**(1 · 1 · 2 · 2 · 3 · 3 · 4 · 4 · 5)이다 — **`LevelValues`**(`int[]` · 레벨별 누적값)에 적는다. 비어 있으면 레벨당 효과 × 레벨이고, 있으면 그 레벨의 값을 그대로 쓴다. 개수는 `MaxLevel − BaseLevel`과 같아야 하며 다르면 기동이 멈춘다 ([T-224](../../../tasks/T-224-숙소트리노드.md)) → [숙소](../building/숙소.md) 2장.
 **남은 포인트 = 건물 레벨 − Σ(올린 레벨 × `TraitPoint`)** — 따로 저장하지 않는다.
 
 **올리는 순서(서버):** 없는 특성 → 최대 레벨 → 앞 노드 최대 레벨 → 그 건물의 남은 포인트 → 정산(속도·산출량이면) → 레벨 기록 → 효과.
@@ -68,6 +69,9 @@
 | `IndustryUnlock` | 산업 개척 — **특성 레벨 N이면 그 산업 Lv N까지 열린다.** 기본 레벨 1 |
 | `SpeedAdd` | 작업속도 가산(‰). `Industry`가 `None`이면 전 산업 |
 | `YieldAdd` | 산출량 가산(‰). `Industry`가 `None`이면 전 산업(공통) → 2.3 |
+| `CharacterExpAdd` | 캐릭터 경험치 가산(‰) — 인챈트 경험치 칸과 더한다 · 숙소 ([T-224](../../../tasks/T-224-숙소트리노드.md)) |
+| `RaidStatAdd` | 레이드 체력 · 공격력 배율 가산(‰) · 숙소 ([T-224](../../../tasks/T-224-숙소트리노드.md)) |
+| `RaidPotionCapAdd` | 한 전투 최대 물약 사용 횟수 가산(개) — `LevelValues` · 숙소 ([T-224](../../../tasks/T-224-숙소트리노드.md)) · 쓰는 곳은 물약([T-221](../../../tasks/T-221-레이드물약.md)) |
 
 | 패킷 · 결과 코드 | 내용 |
 | --- | --- |
