@@ -30,6 +30,25 @@ public partial class User
             _raid = profile;
             SaveRaidProfile(profile);
         }
+
+        GrantReachedRaidUnlocks(now, notify: false);
+    }
+
+    // 비용 없는 레이드 보스 해금은 조건을 채우면 서버가 연다(T-223) — 목록이 해금한 보스만 보내 클라가 열 길이 없다.
+    private void GrantReachedRaidUnlocks(DateTime now, bool notify)
+    {
+        foreach (var boss in _raids.Bosses.OrderBy(boss => boss.Level).ThenBy(boss => boss.RaidBossTID))
+        {
+            if (!_unlockCatalog.TryGetUnlock(boss.UnlockTID, out var row) || row.Gold > 0 || row.ItemTIDs.Length > 0)
+            {
+                continue;
+            }
+
+            if (CheckUnlockConditions(boss.UnlockTID, row).Code == EResultCode.Ok)
+            {
+                ApplyUnlock(boss.UnlockTID, now, notify);
+            }
+        }
     }
 
     public void SendRaidStatus(DateTime now)
