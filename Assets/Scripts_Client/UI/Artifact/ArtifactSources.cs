@@ -8,7 +8,7 @@ using MikaProtocol;
 // ■ 서버와 같은 규칙으로 표에서 계산한다 — 표가 바뀌면 따라간다
 //   유물 감정 · 상자: 'OpenGachaId' 풀에서 1회 추첨. 한 풀은 아이템 · 캐릭터 · 장비 · 골드 · 아티팩트 표의
 //                    같은 GachaId 행을 모두 섞은 것이다(서버 'GachaPoolCatalog') → 확률 = 이 행 가중치 / 풀 가중치 합
-//   레이드 상자:     'RaidBossTable.ArtifactChancePermille' (상자 1개당 ‰)
+//   레이드 상자:     'RaidBossTable.ArtifactChancePermilles' — 'RewardArtifactTIDs'와 같은 칸 (상자 1개당 ‰)
 //   채취:           'GatherArtifactTable.ChancePerMillion' (그 산업 · 레벨의 판정 1회당)
 // ■ 'GachaInfoTable'의 골드 뽑기처럼 여는 아이템이 없는 풀은 지금 얻을 길이 없어 뺀다.
 public static class ArtifactSources
@@ -43,10 +43,12 @@ public static class ArtifactSources
 
         foreach (var boss in GameTable.RaidBossTable.All)
         {
-            if (boss.RewardArtifactTID == artifactTid && boss.ArtifactChancePermille > 0
+            int slot = System.Array.IndexOf(boss.RewardArtifactTIDs, artifactTid);
+
+            if (slot >= 0 && boss.ArtifactChancePermilles[slot] > 0
                 && GameTable.ItemTable.TryGet(boss.RewardBoxItemTID, out var box))
             {
-                AppendLine(text, Loc.Get(box.NameLocKey), boss.ArtifactChancePermille / 1000.0);
+                AppendLine(text, Loc.Get(box.NameLocKey), boss.ArtifactChancePermilles[slot] / 1000.0);
             }
         }
 

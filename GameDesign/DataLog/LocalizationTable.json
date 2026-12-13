@@ -195,6 +195,41 @@
     "EN": "Century Pine Amber"
   },
   {
+    "Key": "Artifact.40.Name",
+    "KR": "돌문 문고리",
+    "EN": "Stone Gate Knocker"
+  },
+  {
+    "Key": "Artifact.41.Name",
+    "KR": "수호자의 돌눈",
+    "EN": "Guardian's Stone Eye"
+  },
+  {
+    "Key": "Artifact.42.Name",
+    "KR": "솔방울 부적",
+    "EN": "Pinecone Charm"
+  },
+  {
+    "Key": "Artifact.43.Name",
+    "KR": "이끼 낀 나무껍질",
+    "EN": "Mossy Bark"
+  },
+  {
+    "Key": "Artifact.44.Name",
+    "KR": "정령의 솔잎 관",
+    "EN": "Spirit's Pine Needle Crown"
+  },
+  {
+    "Key": "Artifact.45.Name",
+    "KR": "곰 발자국 부적",
+    "EN": "Bear Pawprint Charm"
+  },
+  {
+    "Key": "Artifact.46.Name",
+    "KR": "회색곰의 송곳니",
+    "EN": "Grey Bear Fang"
+  },
+  {
     "Key": "Building.1.Name",
     "KR": "관리소",
     "EN": "Office"
@@ -10161,8 +10196,8 @@
   },
   {
     "Key": "Item.100075.Tooltip",
-    "KR": "골드를 받고 낮은 확률로 아티팩트를 얻는다.",
-    "EN": "Contains gold and a small chance of an artifact."
+    "KR": "골드와 보스 재료를 받고 낮은 확률로 아티팩트를 얻는다.",
+    "EN": "Contains gold and a boss material, with a small chance of an artifact."
   },
   {
     "Key": "Item.100076.Name",
@@ -10181,8 +10216,8 @@
   },
   {
     "Key": "Item.100077.Tooltip",
-    "KR": "골드를 받고 낮은 확률로 아티팩트를 얻는다.",
-    "EN": "Grants gold and a small chance of an artifact."
+    "KR": "골드와 재료를 받고 낮은 확률로 아티팩트를 얻는다.",
+    "EN": "Grants gold and a material, with a small chance of an artifact."
   },
   {
     "Key": "Item.100078.Name",
@@ -10191,8 +10226,38 @@
   },
   {
     "Key": "Item.100078.Tooltip",
-    "KR": "골드를 받고 낮은 확률로 아티팩트를 얻는다.",
-    "EN": "Contains gold and a small chance of an artifact."
+    "KR": "골드와 보스 재료를 받고 낮은 확률로 아티팩트를 얻는다.",
+    "EN": "Contains gold and a boss material, with a small chance of an artifact."
+  },
+  {
+    "Key": "Item.100087.Name",
+    "KR": "수호자의 돌조각",
+    "EN": "Guardian's Stone Shard"
+  },
+  {
+    "Key": "Item.100087.Tooltip",
+    "KR": "돌문 수호자 레이드에서만 얻는 재료.",
+    "EN": "A material found only in the Stone Gate Guardian raid."
+  },
+  {
+    "Key": "Item.100088.Name",
+    "KR": "백년 송진",
+    "EN": "Century Pine Resin"
+  },
+  {
+    "Key": "Item.100088.Tooltip",
+    "KR": "백년 소나무 정령 레이드에서만 얻는 재료.",
+    "EN": "A material found only in the Century Pine Spirit raid."
+  },
+  {
+    "Key": "Item.100089.Name",
+    "KR": "회색곰 털가죽",
+    "EN": "Grey Bear Pelt"
+  },
+  {
+    "Key": "Item.100089.Tooltip",
+    "KR": "회색곰 우두머리 레이드에서만 얻는 재료.",
+    "EN": "A material found only in the Grey Bear Chieftain raid."
   },
   {
     "Key": "Item.100061.Name",

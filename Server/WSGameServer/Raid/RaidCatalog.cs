@@ -30,8 +30,9 @@ public sealed class RaidCatalog : Singleton<RaidCatalog>
                 throw new InvalidOperationException($"레이드 보스의 공격 주기가 너무 짧습니다. RaidBossTID={boss.RaidBossTID}");
             }
 
-            boxRewards.Add(boss.RewardBoxItemTID, new RaidBoxReward(boss.RewardGold, boss.RewardArtifactTID,
-                                                                    boss.ArtifactChancePermille));
+            boxRewards.Add(boss.RewardBoxItemTID, new RaidBoxReward(boss.RewardGold, boss.RewardMaterialTID,
+                                                                    boss.RewardMaterialCount, boss.RewardArtifactTIDs,
+                                                                    boss.ArtifactChancePermilles));
         }
 
         ValidateSkillFirstUseRange(Constants.RaidSkillFirstUseMinMs, Constants.RaidSkillFirstUseMaxMs);

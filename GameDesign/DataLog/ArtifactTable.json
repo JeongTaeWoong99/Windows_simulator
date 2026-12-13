@@ -222,12 +222,12 @@
   {
     "ArtifactTID": 23,
     "Name": "돌문 수호자의 인장",
-    "GlobalRarity": "Special",
+    "GlobalRarity": "Rare",
     "EffectType": "SpeedAdd",
     "Industry": "None",
-    "EffectValue": 3,
-    "BasePrice": 2000,
-    "Description": "돌문 수호자 상자 전용"
+    "EffectValue": 4,
+    "BasePrice": 3600,
+    "Description": "돌문 수호자 상자 · 희귀 (T-224)"
   },
   {
     "ArtifactTID": 24,
@@ -372,21 +372,91 @@
   {
     "ArtifactTID": 38,
     "Name": "회색곰의 발톱 목걸이",
-    "GlobalRarity": "Special",
+    "GlobalRarity": "Rare",
     "EffectType": "SpeedAdd",
     "Industry": "None",
     "EffectValue": 4,
-    "BasePrice": 6000,
-    "Description": "회색곰 우두머리 상자 전용"
+    "BasePrice": 3600,
+    "Description": "회색곰 우두머리 상자 · 희귀 (T-219 · T-225)"
   },
   {
     "ArtifactTID": 39,
     "Name": "백년 송진 호박",
-    "GlobalRarity": "Special",
+    "GlobalRarity": "Epic",
     "EffectType": "YieldAdd",
     "Industry": "None",
-    "EffectValue": 3,
+    "EffectValue": 6,
+    "BasePrice": 10800,
+    "Description": "백년 소나무 정령 상자 · 영웅 (T-224)"
+  },
+  {
+    "ArtifactTID": 40,
+    "Name": "돌문 문고리",
+    "GlobalRarity": "Common",
+    "EffectType": "SpeedAdd",
+    "Industry": "None",
+    "EffectValue": 1,
+    "BasePrice": 400,
+    "Description": "돌문 수호자 상자 · 일반 (T-224)"
+  },
+  {
+    "ArtifactTID": 41,
+    "Name": "수호자의 돌눈",
+    "GlobalRarity": "Uncommon",
+    "EffectType": "SpeedAdd",
+    "Industry": "None",
+    "EffectValue": 2,
+    "BasePrice": 1200,
+    "Description": "돌문 수호자 상자 · 고급 (T-224)"
+  },
+  {
+    "ArtifactTID": 42,
+    "Name": "솔방울 부적",
+    "GlobalRarity": "Common",
+    "EffectType": "YieldAdd",
+    "Industry": "None",
+    "EffectValue": 1,
+    "BasePrice": 400,
+    "Description": "백년 소나무 정령 상자 · 일반 (T-224)"
+  },
+  {
+    "ArtifactTID": 43,
+    "Name": "이끼 낀 나무껍질",
+    "GlobalRarity": "Uncommon",
+    "EffectType": "YieldAdd",
+    "Industry": "None",
+    "EffectValue": 2,
+    "BasePrice": 1200,
+    "Description": "백년 소나무 정령 상자 · 고급 (T-224)"
+  },
+  {
+    "ArtifactTID": 44,
+    "Name": "정령의 솔잎 관",
+    "GlobalRarity": "Rare",
+    "EffectType": "YieldAdd",
+    "Industry": "None",
+    "EffectValue": 4,
     "BasePrice": 3600,
-    "Description": "백년 소나무 정령 상자 전용 (T-223)"
+    "Description": "백년 소나무 정령 상자 · 희귀 (T-224)"
+  },
+  {
+    "ArtifactTID": 45,
+    "Name": "곰 발자국 부적",
+    "GlobalRarity": "Common",
+    "EffectType": "SpeedAdd",
+    "Industry": "None",
+    "EffectValue": 1,
+    "BasePrice": 400,
+    "Description": "회색곰 우두머리 상자 · 일반 (T-225)"
+  },
+  {
+    "ArtifactTID": 46,
+    "Name": "회색곰의 송곳니",
+    "GlobalRarity": "Uncommon",
+    "EffectType": "SpeedAdd",
+    "Industry": "None",
+    "EffectValue": 2,
+    "BasePrice": 1200,
+    "Description": "회색곰 우두머리 상자 · 고급 (T-225)"
   }
 ]

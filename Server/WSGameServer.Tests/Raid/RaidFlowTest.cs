@@ -54,7 +54,7 @@ public class RaidFlowTest
         var claim = builder.Channel.SentOf<S_MailClaimResponse>().ShouldHaveSingleItem();
         (claim.Result, claim.RemainingCount).ShouldBe((EResultCode.Ok, 0));
         var box = builder.Channel.SentOf<S_ItemUseResponse>().ShouldHaveSingleItem();
-        (box.Result, user.Gold, user.GetItemCount(100_075)).ShouldBe((EResultCode.Ok, 250L, 0));
+        (box.Result, user.Gold, user.GetItemCount(100_075)).ShouldBe((EResultCode.Ok, 1000L, 0));
     }
 
     [Fact]
