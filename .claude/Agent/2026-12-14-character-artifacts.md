@@ -10,7 +10,7 @@ tags: [server, data, design]
 - 아티팩트 획득처를 캐릭터로 넓힌다. 규칙·목록 → `유물감정.md` 3.4 「캐릭터 아티팩트」 · `tasks/T-233-캐릭터아티팩트.md`
 
 ## 변경 내용
-- `Artifact.xlsx` — `ArtifactTable` 050~064 · 새 시트 `CharacterArtifactTable`(첫 컬럼 `CharacterArtifactTID` = **CharacterTID 값 그대로**, `Ref CharacterTable.CharacterTID`)
+- `Artifact.xlsx` — `ArtifactTable` 058~072 (T-231이 050~057을 먼저 써서 머지 때 옮겼다) · 새 시트 `CharacterArtifactTable`(첫 컬럼 `CharacterArtifactTID` = **CharacterTID 값 그대로**, `Ref CharacterTable.CharacterTID`)
 - `GachaService.OpenBox` — `ItemType.Box`일 때만 `RollCharacterArtifacts`로 결과에 아티팩트를 얹은 뒤 칸 검사 · `SimulateBoxOpen`도 같은 판정(★ 조건 없음)
 - `User.HasMaxStarCharacter(tid)` — 인벤토리 + 창고 개체 중 최고 ★
 
@@ -22,5 +22,5 @@ tags: [server, data, design]
 - 테스트용으로 `GachaService` 생성자에 `rollPermille`(0~999) 주입을 열었다.
 
 ## 후속 작업 / 주의사항
-- **생성물(.bytes·GameData·DataLog·미러)은 커밋하지 않았다**(T-232 봇 규칙). T-232 봇이 main에 들어오기 전에 이 PR이 머지되면 `GameTable.CharacterArtifactTable`이 없어 서버 빌드가 깨진다 — 봇 다음에 머지하거나 머지 직후 파이프라인을 돌린다.
+- **생성물(.bytes·GameData·DataLog·미러)은 커밋하지 않았다** — main의 생성 봇(T-232)이 머지 뒤에 만든다.
 - 클라 아이콘 15장 → 이슈 #192

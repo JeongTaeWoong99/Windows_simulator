@@ -12,7 +12,21 @@ public sealed class RaidCatalog : Singleton<RaidCatalog>
     private Dictionary<int, RaidBossTableRow> _bosses = new();
     private Dictionary<int, RaidBoxReward> _boxRewards = new();
     private Dictionary<(RaidStatSource Source, int SourceTid, RaidStatType StatType), int> _stats = new();
-    private Dictionary<int, IReadOnlyList<RaidBossSkill>> _skillsByBoss = new();
+    private readonly SkillCatalog _skills;
+    private readonly bool _ownsSkills;
+
+    public RaidCatalog() : this(null)
+    {
+    }
+
+    /// <summary>스킬 카탈로그를 생략하면 새로 만들어 <see cref="LoadAll"/> 때 함께 적재한다. 넘기면 적재는 넘긴 쪽 몫이다.</summary>
+    public RaidCatalog(SkillCatalog? skills)
+    {
+        _ownsSkills = skills is null;
+        _skills = skills ?? new SkillCatalog();
+    }
+
+    public SkillCatalog Skills => _skills;
 
     public IReadOnlyCollection<RaidBossTableRow> Bosses => _bosses.Values;
 
@@ -36,10 +50,10 @@ public sealed class RaidCatalog : Singleton<RaidCatalog>
         }
 
         ValidateSkillFirstUseRange(Constants.RaidSkillFirstUseMinMs, Constants.RaidSkillFirstUseMaxMs);
-        var skillsByBoss = bosses.Values.ToDictionary(boss => boss.RaidBossTID, boss => (IReadOnlyList<RaidBossSkill>)boss.SkillTIDs
-            .Select(tid => GameTable.RaidSkillTable[tid])
-            .Select(row => new RaidBossSkill(row.RaidSkillTID, row.Target, row.DamagePermille, row.CooldownMs))
-            .ToArray());
+        if (_ownsSkills)
+        {
+            _skills.LoadAll();
+        }
 
         var stats = GameTable.RaidStatTable.All.ToDictionary(row => (row.Source, row.SourceTID, row.StatType),
                                                             row => row.Value);
@@ -56,13 +70,17 @@ public sealed class RaidCatalog : Singleton<RaidCatalog>
         _bosses = bosses;
         _boxRewards = boxRewards;
         _stats = stats;
-        _skillsByBoss = skillsByBoss;
         StartingBoss = bosses.Values.OrderBy(row => row.Level).ThenBy(row => row.RaidBossTID).FirstOrDefault();
     }
 
     public bool TryGetBoss(int tid, out RaidBossTableRow boss) => _bosses.TryGetValue(tid, out boss!);
 
-    public IReadOnlyList<RaidBossSkill> SkillsOf(int bossTid) => _skillsByBoss.GetValueOrDefault(bossTid, []);
+    /// <summary>보스 전투원 — 표의 고정 수치 + 보유자 표의 스킬(T-228).</summary>
+    public RaidFighter BossFighter(RaidBossTableRow boss) => new(boss.Attack, boss.Health, boss.AttackIntervalMs)
+    {
+        Skills = _skills.ActiveSkillsOf(SkillOwnerType.RaidBoss, boss.RaidBossTID),
+        LifeStealPermille = _skills.LifeStealOf(SkillOwnerType.RaidBoss, boss.RaidBossTID),
+    };
 
     /// <summary>전투마다 하나를 뽑아 그 전투의 모든 스킬이 같이 쓴다.</summary>
     public int RollSkillFirstUseMs(Random? random = null)

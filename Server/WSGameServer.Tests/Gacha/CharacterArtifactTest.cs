@@ -16,9 +16,9 @@ public class CharacterArtifactTest
     private const int TicketPool   = 32;
 
     private const int HornRat         = 1003;   // 뿔쥐 — 무작위 매핑 · 1%
-    private const int HornRatArtifact = 51;
+    private const int HornRatArtifact = 59;
     private const int Swordmaster     = 1030;   // 질풍 검호(신화) — ★4 보유 시 100%
-    private const int SwordmasterArtifact = 61;
+    private const int SwordmasterArtifact = 69;
     private const int Unmapped        = 1001;   // 매핑 없음
 
     private const int MaxStarCondense = 76;     // ★4에 닿는 누적 응축(8+14+22+32)

@@ -21,7 +21,6 @@
       3,
       2
     ],
-    "SkillTIDs": [],
     "Description": "입문 레이드"
   },
   {
@@ -45,9 +44,6 @@
       5,
       3,
       2
-    ],
-    "SkillTIDs": [
-      1
     ],
     "Description": "산기슭 레이드 — 느린 거인형 + 포효 (임시값 · T-219)"
   },
@@ -75,7 +71,58 @@
       2,
       1
     ],
-    "SkillTIDs": [],
     "Description": "장기전형 — 화력 시험 (T-223 · 수치 임시)"
+  },
+  {
+    "RaidBossTID": 4,
+    "Name": "갱도 박쥐 군주",
+    "UnlockTID": 2004,
+    "Level": 40,
+    "Attack": 20,
+    "Health": 950,
+    "AttackIntervalMs": 800,
+    "RewardBoxItemTID": 100093,
+    "RewardGold": 7000,
+    "RewardMaterialTID": 100094,
+    "RewardMaterialCount": 1,
+    "RewardArtifactTIDs": [
+      50,
+      51,
+      52,
+      53
+    ],
+    "ArtifactChancePermilles": [
+      4,
+      3,
+      2,
+      1
+    ],
+    "Description": "갱도 레이드 — 빠른 흡혈형 (임시값 · T-229)"
+  },
+  {
+    "RaidBossTID": 5,
+    "Name": "황금 탐욕의 두더지 군주",
+    "UnlockTID": 2005,
+    "Level": 50,
+    "Attack": 32,
+    "Health": 2100,
+    "AttackIntervalMs": 2500,
+    "RewardBoxItemTID": 100095,
+    "RewardGold": 9000,
+    "RewardMaterialTID": 100096,
+    "RewardMaterialCount": 1,
+    "RewardArtifactTIDs": [
+      54,
+      55,
+      56,
+      57
+    ],
+    "ArtifactChancePermilles": [
+      4,
+      3,
+      2,
+      1
+    ],
+    "Description": "갱도 아래 레이드 — 뒷줄 기습형 (임시값 · T-231)"
   }
 ]

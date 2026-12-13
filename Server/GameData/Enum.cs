@@ -178,14 +178,46 @@ namespace GameData
         Max   ,
     };
 
-    public enum RaidSkillTarget : byte
+    public enum SkillTarget : byte
     {
         None  = 0,
 
-        All   = 1,  // 전체
-        Front = 2,  // 맨 앞 생존자
-        Back  = 3,  // 맨 뒤 생존자
+        All   = 1,  // 상대 편 생존자 전원
+        Front = 2,  // 상대 편 맨 앞 생존자
+        Back  = 3,  // 상대 편 맨 뒤 생존자
 
         Max  ,
+    };
+
+    public enum SkillKind : byte
+    {
+        None    = 0,
+
+        Active  = 1,  // 쿨타임마다 쓰는 스킬
+        Passive = 2,  // 항상 켜진 스킬
+
+        Max    ,
+    };
+
+    public enum SkillEffect : byte
+    {
+        None      = 0,
+
+        Damage    = 1,  // 피해 — 쓰는 쪽 공격력 × ValuePermille
+        LifeSteal = 2,  // 흡혈 — 평타로 깎은 체력 × ValuePermille 회복
+
+        Max      ,
+    };
+
+    public enum SkillOwnerType : byte
+    {
+        None      = 0,
+
+        RaidBoss  = 1,  // 레이드 보스 — OwnerTID = RaidBossTID
+        Character = 2,  // 캐릭터 — OwnerTID = CharacterTID
+        Star      = 3,  // 캐릭터 응축 별 — OwnerTID = 별 개수
+        Equip     = 4,  // 착용 장비 — OwnerTID = EquipTID
+
+        Max      ,
     };
 }

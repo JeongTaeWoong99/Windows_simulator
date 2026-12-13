@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-> 최종 업데이트: 2026-12-13 (`unity-editor-ops` §7 창을 올리지 않는 플레이 시험) · 2026-12-13 (작업 흐름은 확인 없이 진행 · 이름 확인 폐지 · 진우의 작업은 기획도 워크트리에서 구현과 함께) · 2026-11-24 (`docs/스팀 로그인 시험.md`) · 2026-11-14 (`codixel` 스킬 — 정지 그림을 뼈로 움직이기 · PixelOE 경량판) · 2026-11-11 (`pixel-fx` 발동 조건 — 연출 이펙트 한 장은 `claude-fx/make_fx.py`) · 2026-11-08 (`pixel-fx` 스킬 — Claude가 코드로 그리는 픽셀 이펙트 · `unity-ai-assets`에 리소스 길 고르기) · 2026-11-07 (`asset-compression` 스킬 — 저장소·빌드·메모리 용량) · 2026-11-02 (`unity-ai-assets` 스킬 — AI 리소스 크레딧 보고) · 2026-10-25 (서버 작업은 main 머지 대신 PR) · 2026-10-17 (규빈 이탈 — 담당은 태웅·진우 둘) · 2026-10-10 (`ugui-layout` 발동 조건에 UI 프레임 튐) · 2026-10-08 (클라 비동기·풀링 스킬 — `unitask` · `dotween` · `object-pool`)
+> 최종 업데이트: 2026-12-14 (일감 번호는 `--next-id` · INDEX 빠진 줄은 봇이 채운다 — T-234) · 2026-12-14 (엑셀 생성물은 커밋하지 않는다 — main 봇이 생성 · T-232) · 2026-12-13 (`unity-editor-ops` §7 창을 올리지 않는 플레이 시험) · 2026-12-13 (작업 흐름은 확인 없이 진행 · 이름 확인 폐지 · 진우의 작업은 기획도 워크트리에서 구현과 함께) · 2026-11-24 (`docs/스팀 로그인 시험.md`) · 2026-11-14 (`codixel` 스킬 — 정지 그림을 뼈로 움직이기 · PixelOE 경량판) · 2026-11-11 (`pixel-fx` 발동 조건 — 연출 이펙트 한 장은 `claude-fx/make_fx.py`) · 2026-11-08 (`pixel-fx` 스킬 — Claude가 코드로 그리는 픽셀 이펙트 · `unity-ai-assets`에 리소스 길 고르기) · 2026-11-07 (`asset-compression` 스킬 — 저장소·빌드·메모리 용량) · 2026-11-02 (`unity-ai-assets` 스킬 — AI 리소스 크레딧 보고) · 2026-10-25 (서버 작업은 main 머지 대신 PR) · 2026-10-17 (규빈 이탈 — 담당은 태웅·진우 둘) · 2026-10-10 (`ugui-layout` 발동 조건에 UI 프레임 튐) · 2026-10-08 (클라 비동기·풀링 스킬 — `unitask` · `dotween` · `object-pool`)
 
 이 문서는 Claude Code로 작업할 때 공통으로 유의·협의해야 할 내용을 정리한 가이드다.
 데스크톱 위에서 동작하는 투명 창(데스크톱 윈도우 제어)과 네트워크 기능을 결합하는 프로젝트로,
@@ -63,6 +63,11 @@
 - **미러·생성물은 직접 수정하지 않는다** — `Assets/Scripts_Server/Protocol`·`GameData`,
   `Server/GameData`, `Server/Shared/Data`, `Assets/StreamingAssets/Data`, `GameDesign/DataLog`.
   원본(`Server/MikaProtocol`, `GameDesign/Excel`)에서 고치고 파이프라인을 돌린다.
+- **엑셀 생성물은 커밋하지 않는다 (2026-12-14 사용자 지시 · T-232).** 로컬에서는 파이프라인을 돌려 빌드·테스트에 쓰되,
+  커밋에서 뺀다(방법은 [`GameDesign/CLAUDE.md`](GameDesign/CLAUDE.md#작업-규칙)) — `Server/GameData` · `Server/Shared/Data` · `Server/ExcelGenerator/Output` · `GameDesign/DataLog` · `Assets/Scripts_Server/GameData` · `Assets/StreamingAssets/Data`.
+  main에 엑셀 변경이 들어오면(PR 머지 · 직접 푸시) 봇(`.github/workflows/generate-data.yml`)이 생성해 main에 커밋한다.
+  PR에 섞이면 `data-guard.yml`이 실패시킨다.
+  **번역 파일 `GameDesign/Excel/Localization/Loc_*.xlsx`는 원본이다** — 생성기가 행을 늘려도 EN을 채워 커밋한다.
 - 커밋은 `commit-convention` 규칙을 따른다.
 - **워크트리는 기본적으로 만들지 않는다.** 사용자가 "워크트리"를 명시했을 때만 만든다.
   **예외 — 진우의 일감 작업은 워크트리를 기본으로 만든다 (2026-10-06).** 같은 트리에서 세션 여럿이
@@ -88,7 +93,8 @@
   INDEX 표는 모든 일감이 한 곳에 모이는 파일이라, 워크트리마다 인접한 줄을 고쳐
   **머지할 때마다 충돌한다.**
   워크트리에서는 **일감 파일(`tasks/T-0XX-*.md`)만** 고치고 — 이건 워크트리끼리 겹치지 않는다 —
-  INDEX 갱신은 **main으로 머지한 뒤 한 번에** 한다.
+  INDEX 갱신은 **main으로 머지한 뒤 한 번에** 한다 — 손을 놓쳐도 main push 때 봇(`check-tasks.mjs --sync-index`)이
+  빠진 줄을 ▶ 표 끝에 넣고 끊긴 링크를 정리한다. **새 일감 번호는 `check-tasks.mjs --next-id`로 받는다** (2026-12-14 · T-234).
   머지 중 이 파일에서 충돌이 났다면 표를 손으로 깁지 말고 main 쪽을 남긴 뒤
   일감 파일의 프론트매터를 보고 다시 맞춘다:
   `git checkout --ours tasks/README.md && git add tasks/README.md`
