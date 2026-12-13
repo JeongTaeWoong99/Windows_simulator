@@ -142,6 +142,11 @@ public partial class User
             return (EResultCode.AuctionInvalidRequest, null, 0);
         }
 
+        if (!row.Tradable)
+        {
+            return (EResultCode.AuctionNotTradable, null, 0);
+        }
+
         if (IsArtifactLocked(artifactTid))
         {
             return (EResultCode.EntityLocked, null, 0);

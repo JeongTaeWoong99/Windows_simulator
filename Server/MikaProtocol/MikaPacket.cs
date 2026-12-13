@@ -1116,6 +1116,7 @@ namespace MikaProtocol
     {
         public int  BossTID   { get; set; }
         public Guid RequestId { get; set; }  // 같은 도전의 재전송에는 같은 ID를 쓴다
+        public List<RaidPotionInfo> Potions { get; set; } = new();  // 가져갈 물약 — 마신 만큼만 승패와 무관하게 빠진다 (T-221)
     }
 
     /// <summary>처리 성공과 전투 승패는 별개다. 성공 결과에는 서버가 확정한 로그와 상자 지급 정보가 담긴다.</summary>
@@ -1134,5 +1135,6 @@ namespace MikaProtocol
         public int                      TicketCount         { get; set; }
         public int                      RewardBoxItemTID    { get; set; }  // 0이면 상자 지급 없음
         public bool                     StoredInMail        { get; set; }
+        public List<RaidPotionUseInfo>  PotionUses          { get; set; } = new();  // 물약 사용 기록 (T-221)
     }
 }

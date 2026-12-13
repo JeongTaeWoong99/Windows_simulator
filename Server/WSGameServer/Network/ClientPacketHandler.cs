@@ -67,7 +67,7 @@ public static class ClientPacketHandler
             return;
         }
 
-        user.ChallengeRaid(req.BossTID, req.RequestId, GameClock.Instance.UtcNow);
+        user.ChallengeRaid(req.BossTID, req.RequestId, GameClock.Instance.UtcNow, req.Potions);
     }
 
 

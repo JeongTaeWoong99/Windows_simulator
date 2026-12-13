@@ -230,6 +230,21 @@
     "EN": "Grey Bear Fang"
   },
   {
+    "Key": "Artifact.47.Name",
+    "KR": "약초꾼의 물약 허리띠",
+    "EN": "Herbalist's Potion Belt"
+  },
+  {
+    "Key": "Artifact.48.Name",
+    "KR": "요새 군의관의 가방",
+    "EN": "Fort Medic's Satchel"
+  },
+  {
+    "Key": "Artifact.49.Name",
+    "KR": "비밀 레시피 쪽지",
+    "EN": "Secret Recipe Note"
+  },
+  {
     "Key": "Building.1.Name",
     "KR": "관리소",
     "EN": "Office"
@@ -10260,6 +10275,36 @@
     "EN": "A material found only in the Grey Bear Chieftain raid."
   },
   {
+    "Key": "Item.100090.Name",
+    "KR": "작은 회복 물약",
+    "EN": "Small Healing Potion"
+  },
+  {
+    "Key": "Item.100090.Tooltip",
+    "KR": "레이드에서 체력이 기준 아래로 떨어지면 자동으로 마셔 최대 체력의 15%를 회복한다.",
+    "EN": "In a raid, drunk automatically when HP falls below the threshold. Restores 15% of max HP."
+  },
+  {
+    "Key": "Item.100091.Name",
+    "KR": "회복 물약",
+    "EN": "Healing Potion"
+  },
+  {
+    "Key": "Item.100091.Tooltip",
+    "KR": "레이드에서 체력이 기준 아래로 떨어지면 자동으로 마셔 최대 체력의 30%를 회복한다.",
+    "EN": "In a raid, drunk automatically when HP falls below the threshold. Restores 30% of max HP."
+  },
+  {
+    "Key": "Item.100092.Name",
+    "KR": "큰 회복 물약",
+    "EN": "Large Healing Potion"
+  },
+  {
+    "Key": "Item.100092.Tooltip",
+    "KR": "레이드에서 체력이 기준 아래로 떨어지면 자동으로 마셔 최대 체력의 50%를 회복한다.",
+    "EN": "In a raid, drunk automatically when HP falls below the threshold. Restores 50% of max HP."
+  },
+  {
     "Key": "Item.100061.Name",
     "KR": "흙 묻은 유물",
     "EN": "Muddy Relic"
@@ -10618,6 +10663,11 @@
     "Key": "UserTrait.403.Name",
     "KR": "물약 주머니",
     "EN": "Potion Pouch"
+  },
+  {
+    "Key": "UserTrait.404.Name",
+    "KR": "물약 사용 기준",
+    "EN": "Potion Threshold"
   },
   {
     "Key": "UI.Inventory.Sell",

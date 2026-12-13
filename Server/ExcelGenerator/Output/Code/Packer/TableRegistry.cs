@@ -17,6 +17,7 @@ namespace GameData
         public static readonly IReadOnlyDictionary<string, Entry> Tables = new Dictionary<string, Entry>
         {
             ["ArtifactTable"] = new(ArtifactTablePacker.Pack, ArtifactTablePacker.Verify, ArtifactTablePacker.Preview, ArtifactTablePacker.Dump),
+            ["ArtifactRarityTable"] = new(ArtifactRarityTablePacker.Pack, ArtifactRarityTablePacker.Verify, ArtifactRarityTablePacker.Preview, ArtifactRarityTablePacker.Dump),
             ["BuildingTable"] = new(BuildingTablePacker.Pack, BuildingTablePacker.Verify, BuildingTablePacker.Preview, BuildingTablePacker.Dump),
             ["BuildingLevelTable"] = new(BuildingLevelTablePacker.Pack, BuildingLevelTablePacker.Verify, BuildingLevelTablePacker.Preview, BuildingLevelTablePacker.Dump),
             ["CharacterTable"] = new(CharacterTablePacker.Pack, CharacterTablePacker.Verify, CharacterTablePacker.Preview, CharacterTablePacker.Dump),

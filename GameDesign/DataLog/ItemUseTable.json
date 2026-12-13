@@ -94,5 +94,29 @@
     "EffectCount": 0,
     "SlotCount": 0,
     "Description": "레이드권 — 레이드 티켓 +1 (T-217)"
+  },
+  {
+    "ItemTID": 100090,
+    "UseEffect": "RaidHeal",
+    "EffectValue": 150,
+    "EffectCount": 0,
+    "SlotCount": 0,
+    "Description": "작은 회복 물약 — 최대 체력 ‰ 회복 (T-221)"
+  },
+  {
+    "ItemTID": 100091,
+    "UseEffect": "RaidHeal",
+    "EffectValue": 300,
+    "EffectCount": 0,
+    "SlotCount": 0,
+    "Description": "회복 물약 (T-221)"
+  },
+  {
+    "ItemTID": 100092,
+    "UseEffect": "RaidHeal",
+    "EffectValue": 500,
+    "EffectCount": 0,
+    "SlotCount": 0,
+    "Description": "큰 회복 물약 (T-221)"
   }
 ]

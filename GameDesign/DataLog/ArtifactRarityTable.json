@@ -1,0 +1,37 @@
+[
+  {
+    "ArtifactRarityTID": 1,
+    "SlotWeight": 8,
+    "Description": "일반"
+  },
+  {
+    "ArtifactRarityTID": 2,
+    "SlotWeight": 8,
+    "Description": "고급"
+  },
+  {
+    "ArtifactRarityTID": 3,
+    "SlotWeight": 2,
+    "Description": "희귀"
+  },
+  {
+    "ArtifactRarityTID": 4,
+    "SlotWeight": 1,
+    "Description": "영웅"
+  },
+  {
+    "ArtifactRarityTID": 5,
+    "SlotWeight": 1,
+    "Description": "전설"
+  },
+  {
+    "ArtifactRarityTID": 6,
+    "SlotWeight": 1,
+    "Description": "신화"
+  },
+  {
+    "ArtifactRarityTID": 7,
+    "SlotWeight": 8,
+    "Description": "Special — 테마 상자 전용 아티팩트"
+  }
+]
