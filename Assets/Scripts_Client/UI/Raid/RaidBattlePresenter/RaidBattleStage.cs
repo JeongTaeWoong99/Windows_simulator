@@ -274,7 +274,7 @@ public class RaidBattleStage : MonoBehaviour
 
             bool isNamed = _namedAct > 0 && Mathf.Approximately(_timeline.Acts[_namedAct - 1].AtMs, act.AtMs);
 
-            if (isNamed || act.Hit.SkillTID == 0 || !GameTable.RaidSkillTable.TryGet(act.Hit.SkillTID, out RaidSkillTableRow skill))
+            if (isNamed || act.Hit.SkillTID == 0 || !GameTable.SkillTable.TryGet(act.Hit.SkillTID, out SkillTableRow skill))
             {
                 continue;
             }
