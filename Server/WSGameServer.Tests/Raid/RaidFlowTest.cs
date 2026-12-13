@@ -18,6 +18,7 @@ public class RaidFlowTest
         var builder = new TestUserBuilder { Raids = raids, QueueOverride = queue, ExecutorOverride = logic };
         var user = builder.Build();
         queue.Post(new LoginRepository(user));
+        RaidTestUsers.BuildLodge(user);
 
         var starter = builder.Channel.SentOf<S_CharacterListResponse>().Last().Characters!.ShouldHaveSingleItem();
         var now = GameClock.Instance.UtcNow;
@@ -65,6 +66,7 @@ public class RaidFlowTest
         builder.ItemUses.LoadAll();
         var user = builder.Build();
         queue.Post(new LoginRepository(user));
+        RaidTestUsers.BuildLodge(user);
         user.AddItem(RaidTicketItem, 2);
 
         var now = GameClock.Instance.UtcNow;

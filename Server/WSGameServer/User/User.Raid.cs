@@ -10,14 +10,19 @@ public partial class User
     private RaidProfile? _raid;
     private bool _raidBusy;
 
-    private void InitializeRaid(DateTime now)
-    {
-        if (_raids.StartingBoss is not { } boss)
-        {
-            return;
-        }
+    private void InitializeRaid(DateTime now) => RefreshRaidUnlocks(now, notify: false);
 
-        if (!IsUnlocked(boss.UnlockTID) && !GrantUnlock(boss.UnlockTID, now, notify: false))
+    // 조건(숙소 레벨 · 계정 레벨 · 선행)이 바뀌는 곳마다 부른다 — 로그인 · 계정 레벨업 · 건물 레벨업.
+    // 레이드 자체(첫 보스)가 열린 뒤에야 티켓 프로필을 만든다(T-222).
+    private void RefreshRaidUnlocks(DateTime now, bool notify)
+    {
+        GrantReachedRaidUnlocks(now, notify);
+        EnsureRaidProfile(now);
+    }
+
+    private void EnsureRaidProfile(DateTime now)
+    {
+        if (_raids.StartingBoss is not { } boss || !IsUnlocked(boss.UnlockTID))
         {
             return;
         }
@@ -30,11 +35,9 @@ public partial class User
             _raid = profile;
             SaveRaidProfile(profile);
         }
-
-        GrantReachedRaidUnlocks(now, notify: false);
     }
 
-    // 비용 없는 레이드 보스 해금은 조건을 채우면 서버가 연다(T-223) — 목록이 해금한 보스만 보내 클라가 열 길이 없다.
+    // 비용 없는 레이드 해금은 조건을 채우면 서버가 연다(T-222 · T-223) — 목록이 해금한 보스만 보내 클라가 열 길이 없다.
     private void GrantReachedRaidUnlocks(DateTime now, bool notify)
     {
         foreach (var boss in _raids.Bosses.OrderBy(boss => boss.Level).ThenBy(boss => boss.RaidBossTID))

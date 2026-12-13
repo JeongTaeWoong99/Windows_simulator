@@ -26,6 +26,7 @@ public class RaidBossUnlockTest
         var builder = new TestUserBuilder { Raids = raids, QueueOverride = queue, ExecutorOverride = logic };
         var user = builder.Build();
         queue.Post(new LoginRepository(user));
+        RaidTestUsers.BuildLodge(user);
         builder.Channel.Sent.Clear();
         return (user, builder, db);
     }

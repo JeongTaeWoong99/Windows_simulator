@@ -14,6 +14,8 @@ namespace GameData
         public string Name               { get; set; } = "";                         // lstring
         public int    Gold               { get; set; }                               // int [0..-]
         public int    AccountLevel       { get; set; }                               // int [0..-]
+        public int    BuildingTID        { get; set; }                               // int [0..-]
+        public int    BuildingLevel      { get; set; }                               // int [0..-]
         public int[]  RequiredUnlockTIDs { get; set; } = System.Array.Empty<int>();  // int[] 기본=""
         public int[]  ItemTIDs           { get; set; } = System.Array.Empty<int>();  // int[] 기본=""
         public int[]  ItemCounts         { get; set; } = System.Array.Empty<int>();  // int[] 기본=""
