@@ -4,9 +4,11 @@
 //   node GameDesign/web/scripts/check-tasks.mjs --no-issues  닫힌 이슈 검사를 건너뛴다 (gh 없이·오프라인)
 //   node GameDesign/web/scripts/check-tasks.mjs --pr         PR 검사 — INDEX 쪽 2·3번을 건너뛴다 (INDEX는 머지 뒤에 맞춘다 — 루트 CLAUDE.md)
 //
-//   node GameDesign/web/scripts/check-tasks.mjs --sync-index  INDEX의 상태와 보관 건수 갱신
+//   node GameDesign/web/scripts/check-tasks.mjs --sync-index  INDEX 갱신 — 상태 · 보관 건수 · 빠진 줄 추가 · 끊긴 줄 정리
+//   node GameDesign/web/scripts/check-tasks.mjs --next-id     새 일감 번호 — 모든 브랜치·워크트리·열린 PR 중 가장 큰 번호 +1 (T-234)
 //
 // 검사 항목:
+//   0. ID 중복      같은 번호의 일감 파일이 둘 이상인가 · (PR) 다른 열린 PR이 같은 번호를 다른 파일로 쓰는가
 //   1. 목록 → 파일   INDEX·art·later·archive 목록의 일감 링크가 그 폴더의 파일을 가리키는가 (보관된 일감이 INDEX에 남았나)
 //   2. 파일 → 목록   폴더의 일감 파일이 목록에 다 있는가 · 프론트매터 `상태`와 목록의 `상태` 칸이 같은가
 //   3. 보관 건수     INDEX의 `끝난 일감 N건`이 archive/ 파일 수와 같은가
@@ -55,7 +57,82 @@ const taskFilesIn = (dir) => fs.readdirSync(path.join(TASKS_DIR, dir)).filter((f
 function frontMatter(text) {
   const head = text.match(/^---\r?\n([\s\S]*?)\r?\n---/);
   const field = (key) => head?.[1].match(new RegExp(`^${key}:\\s*(.*?)\\s*$`, 'm'))?.[1] ?? '';
-  return { id: field('id'), status: field('상태') };
+  return {
+    id: field('id'),
+    status: field('상태'),
+    title: field('제목'),
+    owner: field('담당'),
+    priority: field('우선순위'),
+    target: field('목표'),
+  };
+}
+
+const TASK_PATH = /(?:^|\/)tasks\/(?:(?:art|later|archive)\/)?(T-\d{3})-[^/]*\.md$/;
+const git = (...a) => execFileSync('git', a, { cwd: REPO_ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], maxBuffer: 64 << 20 });
+
+/// 열린 PR마다 건드린 일감 파일 — [{ number, ids: Map(ID → 파일 이름) }]. gh가 없으면 null
+function openPrTasks() {
+  try {
+    const out = execFileSync('gh', ['pr', 'list', '--state', 'open', '--limit', '200', '--json', 'number,files'], {
+      cwd: REPO_ROOT,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'pipe'],
+    });
+    return JSON.parse(out).map((pr) => {
+      const ids = new Map();
+      for (const { path: p, additions } of pr.files ?? []) {
+        const m = p.match(TASK_PATH);
+        // 더한 줄이 없으면 지운 파일이다 — 그 번호를 쓰는 것이 아니다
+        if (m && additions > 0) {
+          ids.set(m[1], path.basename(p));
+        }
+      }
+      return { number: pr.number, ids };
+    });
+  } catch (e) {
+    console.warn(`⚠️ 열린 PR을 못 읽어 PR 사이 번호 검사를 건너뛴다 — ${e.message.split('\n')[0]}`);
+    return null;
+  }
+}
+
+// ── 새 일감 번호 — 번호 충돌의 원인은 "내 트리만 보고 다음 번호를 정한 것"이었다 (T-234) ──────────
+
+if (args.has('--next-id')) {
+  const used = new Set();
+  const add = (p) => {
+    const m = p.replaceAll('\\', '/').match(TASK_PATH) ?? `tasks/${p}`.match(TASK_PATH);
+    if (m) {
+      used.add(Number(m[1].slice(2)));
+    }
+  };
+  try {
+    git('fetch', '--quiet', '--prune', 'origin');
+  } catch {
+    console.warn('⚠️ origin을 못 받아 왔다 — 마지막으로 받은 원격 브랜치로 계산한다');
+  }
+  // 커밋된 것 — 로컬·원격 브랜치 전부
+  for (const ref of git('for-each-ref', '--format=%(refname)', 'refs/heads', 'refs/remotes').split('\n').filter(Boolean)) {
+    git('-c', 'core.quotepath=off', 'ls-tree', '-r', '--name-only', ref, '--', 'tasks').split('\n').forEach(add);
+  }
+  // 아직 커밋 안 된 것 — 이 머신의 워크트리 폴더
+  const worktrees = git('worktree', 'list', '--porcelain').split('\n').filter((l) => l.startsWith('worktree ')).map((l) => l.slice(9));
+  for (const wt of worktrees) {
+    for (const dir of ['', 'art', 'later', 'archive']) {
+      const full = path.join(wt, 'tasks', dir);
+      if (fs.existsSync(full)) {
+        fs.readdirSync(full).forEach((f) => add(path.posix.join(dir, f)));
+      }
+    }
+  }
+  // 열린 PR — 포크·다른 머신에서 올린 것
+  for (const pr of openPrTasks() ?? []) {
+    for (const id of pr.ids.keys()) {
+      used.add(Number(id.slice(2)));
+    }
+  }
+  const next = Math.max(0, ...used) + 1;
+  console.log(`T-${String(next).padStart(3, '0')}`);
+  process.exit(0);
 }
 
 // ── 일감 위치표 — 파일 경로 → { id, dir, file, status } · ID → [일감] ─────────────
@@ -79,6 +156,27 @@ const folderOf = (task) => `tasks/${task.dir ? task.dir + '/' : ''}`;
 for (const [id, list] of byId) {
   if (list.length > 1 && !KNOWN_DUPLICATES.has(id)) {
     report('0 ID 중복', list[1].file, 1, `${id}가 ${list.length}개다 — ${list.map((t) => folderOf(t) + path.basename(t.file)).join(' · ')}`);
+  }
+}
+
+// 다른 열린 PR이 같은 번호를 다른 파일로 쓰는가 — PR은 머지 커밋으로 검사하니 main과의 충돌은 위에서 잡힌다.
+// PR에서는 실패, main에서는 경고만 낸다 (열린 PR 탓에 main이 빨개지지 않게).
+const selfPr = Number(process.env.PR_NUMBER) || null;
+for (const pr of args.has('--no-issues') || args.has('--sync-index') ? [] : (openPrTasks() ?? [])) {
+  if (pr.number === selfPr) {
+    continue;
+  }
+  for (const [id, name] of pr.ids) {
+    const mine = (byId.get(id) ?? []).filter((t) => path.basename(t.file) !== name);
+    if (!mine.length) {
+      continue;
+    }
+    const message = `${id}를 PR #${pr.number}도 쓴다 (${name}) — 나중에 머지하는 쪽이 \`--next-id\`로 번호를 바꾼다`;
+    if (PR_MODE) {
+      report('0 ID 중복', mine[0].file, 1, message);
+    } else {
+      console.warn(`⚠️ ${path.relative(REPO_ROOT, mine[0].file).replaceAll('\\', '/')}  ${message}`);
+    }
   }
 }
 
@@ -130,10 +228,25 @@ const indexFile = path.join(TASKS_DIR, 'README.md');
 
 if (args.has('--sync-index')) {
   const original = read(indexFile);
-  const lines = original.split('\n');
+  let lines = original.split('\n');
+  const rows = parseRows(original);
+  const drop = new Set();
+  const listed = new Set();
 
-  for (const row of parseRows(original)) {
-    const task = tasks.get(path.resolve(TASKS_DIR, row.target));
+  for (const row of rows) {
+    let task = tasks.get(path.resolve(TASKS_DIR, row.target));
+    // 끊긴 줄 — 번호가 같은 루트 일감이 하나면 다시 잇고, 아니면(보관·이동·삭제) 지운다
+    if (task?.dir !== '') {
+      const roots = (byId.get(row.id) ?? []).filter((t) => t.dir === '');
+      if (roots.length !== 1 || listed.has(roots[0].file)) {
+        drop.add(row.line - 1);
+        continue;
+      }
+      task = roots[0];
+      const name = path.basename(task.file);
+      lines[row.line - 1] = lines[row.line - 1].replace(/^\|\s*\[T-\d+\]\([^)]+\)/, `| [${task.id}](${name})`);
+    }
+    listed.add(task.file);
     const status = row.cells['상태'];
     if (task?.dir !== '' || !task.status || status === undefined || clean(status) === task.status) {
       continue;
@@ -143,6 +256,31 @@ if (args.has('--sync-index')) {
     const statusColumn = Object.keys(row.cells).indexOf('상태');
     cells[statusColumn + 1] = ' ' + task.status + ' ';
     lines[row.line - 1] = cells.join('|');
+  }
+
+  lines = lines.filter((_, k) => !drop.has(k));
+
+  // 빠진 줄 — 루트 일감인데 어느 표에도 없으면 ▶ 표 끝에 프론트매터로 한 줄을 넣는다
+  const missing = [...tasks.values()].filter((t) => t.dir === '' && !listed.has(t.file));
+  if (missing.length) {
+    const heading = lines.findIndex((l) => l.startsWith('### ▶'));
+    const header = lines.findIndex((l, k) => k > heading && l.startsWith('|'));
+    let end = header;
+    while (lines[end + 1]?.startsWith('|')) {
+      end++;
+    }
+    if (heading < 0 || header < 0) {
+      console.error('::error::INDEX에서 ▶ 표를 못 찾아 빠진 줄을 넣지 못했다');
+      process.exit(1);
+    }
+    const columns = lines[header].trim().replace(/^\||\|$/g, '').split('|').map((c) => c.replace(/\*/g, '').trim());
+    const eol = lines[header].endsWith('\r') ? '\r' : '';
+    const added = missing.map((t) => {
+      const fm = frontMatter(read(t.file));
+      const value = { ID: `[${t.id}](${path.basename(t.file)})`, 제목: fm.title, 담당: fm.owner, 상태: fm.status, 우선순위: fm.priority, 목표: fm.target };
+      return `| ${columns.map((c) => (value[c] ?? '').replaceAll('|', '\\|')).join(' | ')} |${eol}`;
+    });
+    lines.splice(end + 1, 0, ...added);
   }
 
   const updated = lines.join('\n').replace(

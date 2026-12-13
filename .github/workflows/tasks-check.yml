@@ -26,6 +26,8 @@ on:
 permissions:
   contents: read
   issues: read
+  # 열린 PR끼리 일감 번호가 겹치는지 본다 (T-234)
+  pull-requests: read
 
 jobs:
   sync-index:
@@ -89,6 +91,8 @@ jobs:
       - name: 일감 정합성 검사
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # 열린 PR 번호 충돌 검사에서 자기 PR은 뺀다
+          PR_NUMBER: ${{ github.event.pull_request.number }}
         # PR에서는 INDEX를 고치지 않는다(머지 뒤에 맞춘다) — INDEX 쪽 검사를 건너뛴다
         run: node GameDesign/web/scripts/check-tasks.mjs ${{ github.event_name == 'pull_request' && '--pr' || '' }}
 
