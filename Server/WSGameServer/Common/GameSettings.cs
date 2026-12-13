@@ -8,6 +8,10 @@ public sealed class GameSettings
 {
     public int ListenPort { get; set; } = 10050;
 
+    // 개발은 이 PC(127.0.0.1)에서만 받는다 — 모든 인터페이스로 열면 빌드 경로마다 Windows 방화벽 창이 뜬다.
+    // 원격(Docker)은 컨테이너 밖에서 받아야 하므로 환경 변수 Game__ListenAddress=0.0.0.0으로 덮는다.
+    public string ListenAddress { get; set; } = "127.0.0.1";
+
     /// <summary>파일명이면 저장소의 <c>Server/Shared/</c>에서 찾고, 절대 경로면 그대로 쓴다(Docker 볼륨).</summary>
     public string DbPath { get; set; } = "game.sqlite3";
 

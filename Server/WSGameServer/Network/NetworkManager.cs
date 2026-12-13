@@ -1,3 +1,4 @@
+using System.Net;
 using MikaUtils;
 using MikaNetwork.Server;
 
@@ -9,9 +10,9 @@ public class NetworkManager
     private readonly ClientPacketManager _packetManager = new();
     private readonly ILogicExecutor _logicExecutor;
     private readonly SessionWatchdog _sessionWatchdog;
-    public NetworkManager(int listenPort, ILogicExecutor logicExecutor, SessionWatchdog sessionWatchdog)
+    public NetworkManager(IPAddress listenAddress, int listenPort, ILogicExecutor logicExecutor, SessionWatchdog sessionWatchdog)
     {
-        _server = new MikaServer(listenPort);
+        _server = new MikaServer(listenAddress, listenPort);
         _logicExecutor = logicExecutor;
         _sessionWatchdog = sessionWatchdog;
     }
