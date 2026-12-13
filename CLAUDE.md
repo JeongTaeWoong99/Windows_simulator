@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-> 최종 업데이트: 2026-11-24 (`docs/스팀 로그인 시험.md`) · 2026-11-14 (`codixel` 스킬 — 정지 그림을 뼈로 움직이기 · PixelOE 경량판) · 2026-11-11 (`pixel-fx` 발동 조건 — 연출 이펙트 한 장은 `claude-fx/make_fx.py`) · 2026-11-08 (`pixel-fx` 스킬 — Claude가 코드로 그리는 픽셀 이펙트 · `unity-ai-assets`에 리소스 길 고르기) · 2026-11-07 (`asset-compression` 스킬 — 저장소·빌드·메모리 용량) · 2026-11-02 (`unity-ai-assets` 스킬 — AI 리소스 크레딧 보고) · 2026-10-25 (서버 작업은 main 머지 대신 PR) · 2026-10-17 (규빈 이탈 — 담당은 태웅·진우 둘) · 2026-10-10 (`ugui-layout` 발동 조건에 UI 프레임 튐) · 2026-10-08 (클라 비동기·풀링 스킬 — `unitask` · `dotween` · `object-pool`)
+> 최종 업데이트: 2026-12-13 (작업 흐름은 확인 없이 진행 · 이름 확인 폐지 · 진우의 작업은 기획도 워크트리에서 구현과 함께) · 2026-11-24 (`docs/스팀 로그인 시험.md`) · 2026-11-14 (`codixel` 스킬 — 정지 그림을 뼈로 움직이기 · PixelOE 경량판) · 2026-11-11 (`pixel-fx` 발동 조건 — 연출 이펙트 한 장은 `claude-fx/make_fx.py`) · 2026-11-08 (`pixel-fx` 스킬 — Claude가 코드로 그리는 픽셀 이펙트 · `unity-ai-assets`에 리소스 길 고르기) · 2026-11-07 (`asset-compression` 스킬 — 저장소·빌드·메모리 용량) · 2026-11-02 (`unity-ai-assets` 스킬 — AI 리소스 크레딧 보고) · 2026-10-25 (서버 작업은 main 머지 대신 PR) · 2026-10-17 (규빈 이탈 — 담당은 태웅·진우 둘) · 2026-10-10 (`ugui-layout` 발동 조건에 UI 프레임 튐) · 2026-10-08 (클라 비동기·풀링 스킬 — `unitask` · `dotween` · `object-pool`)
 
 이 문서는 Claude Code로 작업할 때 공통으로 유의·협의해야 할 내용을 정리한 가이드다.
 데스크톱 위에서 동작하는 투명 창(데스크톱 윈도우 제어)과 네트워크 기능을 결합하는 프로젝트로,
@@ -58,8 +58,8 @@
 
 - 각자 자기 담당 폴더(`Scripts_Client` / `Scripts_Server`·`Server`)만 수정한다. 상대 폴더 변경은 합의 후.
 - **엑셀(`GameDesign/Excel/*.xlsx`)을 고칠 때는 매번 [`excel-table-creator`](.claude/skills/common/excel-table-creator/SKILL.md) 스킬을 열고 그 절차대로 한다.**
-  한 번 읽은 기억으로 진행하면 절차가 빠진다 — 2026-09-19 시트·파일 이름을 확인받기 전에 만든 일이 있었다.
-  특히 **파일명·시트명·컬럼명은 만들기 전에 사용자에게 확인받는다.** 엑셀을 읽기만 할 때는 열지 않아도 된다.
+  한 번 읽은 기억으로 진행하면 절차가 빠진다. 엑셀을 읽기만 할 때는 열지 않아도 된다.
+  **파일명·시트명·컬럼명·enum 이름은 확인받지 않고 정한다**(2026-12-13 사용자 지시) — 기존 이름 규칙(영문 PascalCase · `<접두>TID` · 같은 시트의 컬럼 이름 꼴)을 따르고, 정한 이름은 작업 보고에 적는다.
 - **미러·생성물은 직접 수정하지 않는다** — `Assets/Scripts_Server/Protocol`·`GameData`,
   `Server/GameData`, `Server/Shared/Data`, `Assets/StreamingAssets/Data`, `GameDesign/DataLog`.
   원본(`Server/MikaProtocol`, `GameDesign/Excel`)에서 고치고 파이프라인을 돌린다.
@@ -67,6 +67,8 @@
 - **워크트리는 기본적으로 만들지 않는다.** 사용자가 "워크트리"를 명시했을 때만 만든다.
   **예외 — 진우의 일감 작업은 워크트리를 기본으로 만든다 (2026-10-06).** 같은 트리에서 세션 여럿이
   동시에 작업하다 작업 트리가 통째로 되돌아간 일이 있었다. 질문 답변·이슈 코멘트처럼 파일을 거의 안 고치는 일은 해당 없음.
+  **진우의 작업은 기획 문서만 고쳐도 워크트리에서 하고, main 트리에서는 파일을 고치지 않는다 (2026-12-13).**
+  기획을 정하면 엑셀·서버 구현·테스트까지 **같은 일감 · 같은 워크트리**에서 이어서 한다 — 기획만 먼저 커밋하고 구현을 미루지 않는다.
   만들 때 이름은 **`worktree-T-0XX-<영문-kebab-슬러그>`** 로 고정한다 (예: `worktree-T-028-baseprice-shop`).
   `git worktree list`에서 일감 ID가 보여야 어느 작업의 것인지 알 수 있다 —
   해당 일감이 없으면 `tasks/`에 먼저 등록하고 그 ID를 쓴다.
@@ -109,6 +111,8 @@
   조건이 있으면 조건을 적고, **읽지 않아도 되는 경우를 함께 명시한다.**
   강한 단어 한 줄이 "필요할 때만"이라는 완화 문장을 덮어써서, 매 작업이 문서를 통째로
   읽는 비용을 물게 된다. 특히 스킬 `description`은 발동 조건 자체이므로 더 엄격히 본다.
+- **작업 흐름 안의 단계는 확인받지 않고 진행한다 (2026-12-13 사용자 지시).** 새 이슈 생성 · 이름 짓기 · 커밋 · 푸시 · PR · 다음 일감 착수를
+  "~할까요?"로 묻지 않고 하고, 끝난 뒤 한 일만 보고한다. 데이터 삭제 · 강제 푸시처럼 되돌리기 어려운 작업만 묻는다.
 - **사용자가 특별한 요구를 하지 않는 한, 간단하고 명료하게 설명한다.**
   물은 것에 답하고 끝낸다. 배경·대안·파생 논점을 묻지 않았는데 늘어놓지 않는다.
   중요한 위험이나 결정 사항이 있으면 **한두 줄로 짚고** 넘어간다.
@@ -129,7 +133,7 @@
 | [`agent-log-writer`](.claude/skills/common/agent-log-writer/SKILL.md) | **코드 작업 종료 후 — 조건 없이 항상** | `.claude/Agent/`에 로그 기록 |
 | [`agent-log-reader`](.claude/skills/common/agent-log-reader/SKILL.md) | 기존 결정을 뒤집을 때 · 원인 불명 버그 · "예전에 왜?" 의문이 생겼을 때 · 미완 작업을 이어받을 때 — **일반 작업엔 열지 않는다** | `.claude/Agent/`에서 과거 경위 확인 |
 | [`game-design-reference`](.claude/skills/common/game-design-reference/SKILL.md) | 게임 **규칙·수치가 바뀔 때** — 화면 배치·배선만 바꾸면 해당 없음 | `게임기획코어.md` + 상세 기획안 |
-| [`excel-table-creator`](.claude/skills/common/excel-table-creator/SKILL.md) | `GameDesign/Excel/*.xlsx`를 **고칠 때마다 — 기억으로 대신하지 않고 매번 연다** (행 추가·수정·시트·컬럼·시트 이동). 엑셀을 읽기만 하면 해당 없음 | 행 추가 절차·서식 기준·TID·`Ref` 규칙 · 이름 확인 · 열린 엑셀 닫기 |
+| [`excel-table-creator`](.claude/skills/common/excel-table-creator/SKILL.md) | `GameDesign/Excel/*.xlsx`를 **고칠 때마다 — 기억으로 대신하지 않고 매번 연다** (행 추가·수정·시트·컬럼·시트 이동). 엑셀을 읽기만 하면 해당 없음 | 행 추가 절차·서식 기준·TID·`Ref` 규칙 · 이름 짓기 · 열린 엑셀 닫기 |
 | [`commit-convention`](.claude/skills/common/commit-convention/SKILL.md) | 커밋할 때 | Git 커밋 메시지 규칙 |
 | [`unity-ai-assets`](.claude/skills/common/unity-ai-assets/SKILL.md) | Unity AI로 리소스(이미지·사운드 등)를 **만들거나 고칠 때** · 리소스를 무엇으로 만들지(AI 크레딧·Claude 코드 그리기·구매) 고를 때 — 있는 그림을 쓰거나 파일만 고치면 해당 없음 | 실행 전 동의 · 구독·크레딧 상태 진단과 안내 · 리소스별 사용 크레딧과 전후 잔액 보고 |
 | [`task-reader`](.claude/skills/common/task-reader/SKILL.md) | 사용자가 할 일을 묻거나 `T-0XX`를 언급할 때 · 일감 상태 갱신 전 | `tasks/` 현황 확인 |
