@@ -24,18 +24,22 @@ public sealed class GachaService : Singleton<GachaService>
 
     private const int MaxSimulatedBoxCount = 10_000;
 
+    private const int PermilleScale = 1000;
+
     private readonly GachaPoolCatalog _pools;
     private readonly RaidCatalog _raids;
+    private readonly Func<int> _rollPermille;
 
     public GachaService() : this(null)
     {
     }
 
-    /// <summary>풀 보관소를 생략하면 전역 인스턴스를 쓴다 — <see cref="User"/>의 카탈로그 규약과 같다.</summary>
-    public GachaService(GachaPoolCatalog? pools, RaidCatalog? raids = null)
+    /// <summary>풀 보관소를 생략하면 전역 인스턴스를 쓴다 — <see cref="User"/>의 카탈로그 규약과 같다. <paramref name="rollPermille"/>은 0~999 굴림(테스트 주입용).</summary>
+    public GachaService(GachaPoolCatalog? pools, RaidCatalog? raids = null, Func<int>? rollPermille = null)
     {
-        _pools = pools ?? GachaPoolCatalog.Instance;
-        _raids = raids ?? RaidCatalog.Instance;
+        _pools        = pools ?? GachaPoolCatalog.Instance;
+        _raids        = raids ?? RaidCatalog.Instance;
+        _rollPermille = rollPermille ?? (() => Random.Shared.Next(PermilleScale));
     }
 
     public void Draw(User user, int gachaId, int drawCount)
@@ -127,6 +131,11 @@ public sealed class GachaService : Singleton<GachaService>
 
         // 연 상자가 먼저 빠진다 — 그 칸이 비면 빈 칸까지 보고 판정한다.
         var rolled = RollBox(raidReward, pool, count);
+        if (item.ItemType == ItemType.Box)
+        {
+            rolled.AddRange(RollCharacterArtifacts(user.HasMaxStarCharacter, rolled));
+        }
+
         var fits   = HasStorageFor(user, rolled, new Dictionary<int, int> { [itemTid] = count }) && user.HasArtifactRoomFor(ArtifactsOf(rolled));
 
         // 창고에 안 들어가면 우편에 맡긴다(T-082). 우편함도 가득하면 원래대로 거절 — 우편함이 두 번째 창고가 되지 않게 한다.
@@ -259,6 +268,35 @@ public sealed class GachaService : Singleton<GachaService>
         }
     }
 
+    // 테마 상자에서 나온 캐릭터마다 CharacterArtifactTable로 아티팩트를 굴린다(T-233). ★4 개체가 있으면 ★4 확률을 쓴다.
+    private List<(GachaEntry Entry, int Count)> RollCharacterArtifacts(Func<int, bool> hasMaxStar, IReadOnlyList<(GachaEntry Entry, int Count)> rolled)
+    {
+        var artifacts = new List<(GachaEntry Entry, int Count)>();
+        foreach (var (entry, count) in rolled)
+        {
+            if (entry.RewardType != GachaRewardType.Character || !GameTable.CharacterArtifactTable.TryGet(entry.RewardTID, out var row))
+            {
+                continue;
+            }
+
+            var chance = row.ChancePermille;
+            if (row.MaxStarChancePermille > chance && hasMaxStar(entry.RewardTID))
+            {
+                chance = row.MaxStarChancePermille;
+            }
+
+            for (var i = 0; i < count; i++)
+            {
+                if (_rollPermille() < chance)
+                {
+                    artifacts.Add((new GachaEntry(entry.GachaId, GachaRewardType.Artifact, row.ArtifactTID, 1, 0), 1));
+                }
+            }
+        }
+
+        return artifacts;
+    }
+
     // 같은 번호는 한 번에 모은다.
     private static List<(int ArtifactTid, int Count)> ArtifactsOf(IReadOnlyList<(GachaEntry Entry, int Count)> rolled)
         => rolled.Where(r => r.Entry.RewardType == GachaRewardType.Artifact)
@@ -291,7 +329,14 @@ public sealed class GachaService : Singleton<GachaService>
             return (EResultCode.ItemNotUsable, $"개봉 가능한 상자가 아님 ({itemTid})");
         }
 
-        var results = RollBox(raidReward, pool, (int)count)
+        // 캐릭터 아티팩트는 ★ 조건 없이 기본 확률만 본다 — 시뮬에는 유저가 없다(T-233).
+        var rolled = RollBox(raidReward, pool, (int)count);
+        if (item.ItemType == ItemType.Box)
+        {
+            rolled.AddRange(RollCharacterArtifacts(_ => false, rolled));
+        }
+
+        var results = rolled
             .GroupBy(roll => (roll.Entry.RewardType, roll.Entry.RewardTID))
             .OrderBy(group => group.Key.RewardType)
             .ThenBy(group => group.Key.RewardTID)

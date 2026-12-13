@@ -163,6 +163,18 @@ public partial class User
 
     public int StarOf(Character character) => _characterStars.StarAt(character.CondenseCount);
 
+    /// <summary>그 캐릭터의 최고 ★ 개체를 인벤토리·창고 어디든 하나라도 가졌는가 — 캐릭터 아티팩트(T-233).</summary>
+    public bool HasMaxStarCharacter(int characterTid)
+    {
+        if (_characterStars.MaxStar == 0)
+        {
+            return false;
+        }
+
+        return _characters.Values.Concat(_warehouseCharacters.Values)
+            .Any(c => c.Tid == characterTid && StarOf(c) >= _characterStars.MaxStar);
+    }
+
     /// <summary>
     /// 응축 — 같은 캐릭터 재료를 녹여 대상의 누적 재료 수를 올린다(기획 5.5). 전부 검증한 뒤에만 지운다.
     /// 대상은 배치·착용 중이어도 된다 — ★이 오르면 정산 뒤 슬롯 속도를 다시 매긴다.
