@@ -58,9 +58,9 @@ public class RaidPotionSimulatorTest
     {
         // 보스 전체 공격 스킬 85 — 두 명이 같은 시각에 맞고 편성 순서대로 마신다. 물약은 1개뿐.
         var plan = new RaidPotionPlan([Small with { Count = 1 }], 200);
-        var skill = new RaidBossSkill(1, GameData.RaidSkillTarget.All, 1000, 60_000);
-        var result = RaidBattleSimulator.Simulate([new(1, 100, 10_000), new(1, 100, 10_000)], new(85, 1_000, 60_000),
-                                                  [skill], 1_000, plan);
+        var skill = new ActiveSkill(1, GameData.SkillTarget.All, 1000, 60_000);
+        var result = RaidBattleSimulator.Simulate([new(1, 100, 10_000), new(1, 100, 10_000)],
+                                                  new RaidFighter(85, 1_000, 60_000) { Skills = [skill] }, 1_000, plan);
 
         result.PotionUses.ShouldHaveSingleItem().TargetIndex.ShouldBe(0);
         result.UsedPotions.ShouldBe(new Dictionary<int, int> { [100090] = 1 });

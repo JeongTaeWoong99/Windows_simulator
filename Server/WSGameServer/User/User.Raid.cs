@@ -251,10 +251,9 @@ public partial class User
         var fighterStats = raid.PartyCharacterIds.Select(id =>
         {
             TryGetCharacter(id, out var character);
-            return BuildRaidFighterStats(character);
+            return BuildRaidFighter(character);
         }).ToArray();
-        var battle = RaidBattleSimulator.Simulate(fighterStats, new RaidFighterStats(boss.Attack, boss.Health, boss.AttackIntervalMs),
-                                                  _raids.SkillsOf(bossTid), _raids.RollSkillFirstUseMs(), plan);
+        var battle = RaidBattleSimulator.Simulate(fighterStats, _raids.BossFighter(boss), _raids.RollSkillFirstUseMs(), plan);
         bool won = battle.Outcome == RaidBattleOutcome.Victory;
         if (won && !HasMailboxRoom)
         {
@@ -301,7 +300,7 @@ public partial class User
             Hits = battle.Hits.Select(hit => new RaidHitInfo
             {
                 ElapsedMs = hit.ElapsedMs, AttackerIndex = hit.AttackerIndex, TargetIndex = hit.TargetIndex,
-                Damage = hit.Damage, TargetHealth = hit.TargetHealth, SkillTID = hit.SkillTid,
+                Damage = hit.Damage, TargetHealth = hit.TargetHealth, SkillTID = hit.SkillTid, AttackerHeal = hit.AttackerHeal,
             }).ToList(),
             PotionUses = battle.PotionUses.Select(use => new RaidPotionUseInfo
             {
@@ -363,16 +362,15 @@ public partial class User
             return (EResultCode.InvalidRaidBossTID, $"없는 보스 {bossTid}");
         }
 
-        IReadOnlyList<RaidBossSkill> skills = _raids.SkillsOf(boss.RaidBossTID);
+        var bossFighter = _raids.BossFighter(boss);
         if (skillTid != 0)
         {
-            if (!GameTable.RaidSkillTable.Contains((int)skillTid))
+            if (!GameTable.SkillTable.TryGet((int)skillTid, out var row) || row.Kind != SkillKind.Active)
             {
-                return (EResultCode.InvalidCheatArgs, $"없는 스킬 {skillTid}");
+                return (EResultCode.InvalidCheatArgs, $"없는 액티브 스킬 {skillTid}");
             }
 
-            var row = GameTable.RaidSkillTable[(int)skillTid];
-            skills = [new RaidBossSkill(row.RaidSkillTID, row.Target, row.DamagePermille, row.CooldownMs)];
+            bossFighter = bossFighter with { Skills = [new ActiveSkill(row.SkillTID, row.Target, row.ValuePermille, row.CooldownMs)] };
         }
 
         var partyIds = _raid?.PartyCharacterIds ?? [];
@@ -385,11 +383,10 @@ public partial class User
         var party = partyIds.Select(id =>
         {
             TryGetCharacter(id, out var character);
-            return BuildRaidFighterStats(character);
+            return BuildRaidFighter(character);
         }).ToArray();
         int firstUseMs = _raids.RollSkillFirstUseMs();
-        var battle = RaidBattleSimulator.Simulate(party, new RaidFighterStats(boss.Attack, boss.Health, boss.AttackIntervalMs),
-                                                  skills, firstUseMs);
+        var battle = RaidBattleSimulator.Simulate(party, bossFighter, firstUseMs);
         int skillHits = battle.Hits.Count(hit => hit.SkillTid != 0);
         return (EResultCode.Ok, $"결과={battle.Outcome} 시간={battle.DurationMs}ms 첫스킬={firstUseMs}ms " +
                                 $"타격={battle.Hits.Count} 스킬타격={skillHits} " +
@@ -456,19 +453,28 @@ public partial class User
         Send(new S_RaidChallengeResponse { Result = result, BossTID = bossTid, RequestId = requestId });
     }
 
-    private RaidFighterStats BuildRaidFighterStats(Character character)
+    // 캐릭터 전투원 — 스탯 + 캐릭터 · 별 · 착용 장비가 가진 스킬(T-228). 스킬 순서는 캐릭터 → 별 → 장비(착용 순).
+    private RaidFighter BuildRaidFighter(Character character)
     {
         var attackFlat = 0;
         var healthFlat = 0;
         // 숙소 레이드 노드는 편성 전원의 배율 합에 같게 붙는다(T-224) — 장비 고정값에는 붙지 않는다.
         var attackPercent = GetTraitEffect(UserTraitEffect.RaidStatAdd);
         var healthPercent = attackPercent;
+        int stars = StarOf(character);
+        var skills = new List<ActiveSkill>(_raids.Skills.ActiveSkillsOf(SkillOwnerType.Character, character.Tid));
+        skills.AddRange(_raids.Skills.ActiveSkillsOf(SkillOwnerType.Star, stars));
+        int lifeSteal = _raids.Skills.LifeStealOf(SkillOwnerType.Character, character.Tid) +
+                        _raids.Skills.LifeStealOf(SkillOwnerType.Star, stars);
         foreach (var ((characterId, _), equip) in _worn)
         {
             if (characterId != character.Id)
             {
                 continue;
             }
+
+            skills.AddRange(_raids.Skills.ActiveSkillsOf(SkillOwnerType.Equip, equip.Tid));
+            lifeSteal += _raids.Skills.LifeStealOf(SkillOwnerType.Equip, equip.Tid);
 
             attackFlat += _raids.StatOf(RaidStatSource.Equip, equip.Tid, RaidStatType.Attack);
             healthFlat += _raids.StatOf(RaidStatSource.Equip, equip.Tid, RaidStatType.Health);
@@ -484,10 +490,13 @@ public partial class User
             }
         }
 
-        int stars = StarOf(character);
-        return new RaidFighterStats(CalculateStat(RaidStatType.Attack, attackPercent, attackFlat),
-                                    CalculateStat(RaidStatType.Health, healthPercent, healthFlat),
-                                    character.Row.AttackIntervalMs);
+        return new RaidFighter(CalculateStat(RaidStatType.Attack, attackPercent, attackFlat),
+                               CalculateStat(RaidStatType.Health, healthPercent, healthFlat),
+                               character.Row.AttackIntervalMs)
+        {
+            Skills = skills,
+            LifeStealPermille = lifeSteal,
+        };
 
         int CalculateStat(RaidStatType statType, int percent, int flat)
         {
