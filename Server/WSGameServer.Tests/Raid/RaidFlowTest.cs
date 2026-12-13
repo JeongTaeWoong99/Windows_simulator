@@ -50,4 +50,33 @@ public class RaidFlowTest
         var box = builder.Channel.SentOf<S_ItemUseResponse>().ShouldHaveSingleItem();
         (box.Result, user.Gold, user.GetItemCount(100_075)).ShouldBe((EResultCode.Ok, 250L, 0));
     }
+
+    [Fact]
+    public async Task 레이드권을_쓰면_세_장을_넘겨_티켓이_쌓이고_DB에도_남는다()
+    {
+        using var db = new SqliteFixture();
+        db.CreateSchema();
+        GameTableFixture.EnsureLoaded();
+        var raids = new RaidCatalog();
+        raids.LoadAll();
+        var logic = new FakeLogicExecutor { RunImmediately = true };
+        var queue = new SqliteDBQueue(db, logic);
+        var builder = new TestUserBuilder { Raids = raids, QueueOverride = queue, ExecutorOverride = logic };
+        builder.ItemUses.LoadAll();
+        var user = builder.Build();
+        queue.Post(new LoginRepository(user));
+        user.AddItem(RaidTicketItem, 2);
+
+        var now = GameClock.Instance.UtcNow;
+        user.TryUseConsumable(RaidTicketItem, 2, 0, null, now).ShouldBeTrue();
+
+        // 첫 해금 3장 + 레이드권 2장 = 5장
+        var used = builder.Channel.SentOf<S_ItemUseResponse>().ShouldHaveSingleItem();
+        var status = builder.Channel.SentOf<S_RaidStatusResponse>().Last();
+        var stored = (await RaidDb.LoadAsync(new DbConnection(db.Connection), user.Uid)).ShouldNotBeNull();
+        (used.Result, used.UsedCount, user.GetItemCount(RaidTicketItem), status.TicketCount, stored.Tickets.Count)
+            .ShouldBe((EResultCode.Ok, 2, 0, 5, 5));
+    }
+
+    private const int RaidTicketItem = 100_076;
 }

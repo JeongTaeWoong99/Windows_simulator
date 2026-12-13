@@ -32,6 +32,16 @@ public class RaidDbTest : IDisposable
     }
 
     [Fact]
+    public async Task 레이드권으로_세_장을_넘긴_티켓도_저장된다()
+    {
+        var db = new DbConnection(_db.Connection);
+        var tickets = new RaidTicketState(5, new DateOnly(2026, 11, 19));
+        await RaidDb.SaveAsync(db, UserId, new RaidProfile(tickets, [41]));
+
+        (await RaidDb.LoadAsync(db, UserId)).ShouldNotBeNull().Tickets.ShouldBe(tickets);
+    }
+
+    [Fact]
     public async Task 같은_도전으로는_상자를_한_번만_보내고_정산_결과를_다시_읽는다()
     {
         var db = new DbConnection(_db.Connection);

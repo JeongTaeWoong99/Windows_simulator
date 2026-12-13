@@ -20,6 +20,7 @@ public class UserConsumableTest
     private const int  Compass    = 100036;   // 낡은 나침반 — 상자 +1000‰ · 3회 · 슬롯 1개
     private const int  GoldCompass = 100037;  // 황금 나침반 — 상자·유물 +1000‰ · 3회 · 슬롯 1개
     private const int  BoxTid     = 100081;   // 공통 보상으로 나오는 상자
+    private const int  RaidTicket = 100076;   // 레이드권 — 티켓 +1
     private const long CharacterId = 500;
     private const int  WorkingSlot = 0;
     private const int  IdleSlot    = 1;
@@ -101,6 +102,20 @@ public class UserConsumableTest
         Use(user, b, Potion, 11, CharacterId).Result.ShouldBe(EResultCode.NotEnoughItem);
 
         user.GetItemCount(Potion).ShouldBe(10);
+    }
+
+    // ───────────────────────── 레이드권 ─────────────────────────
+
+    [Fact]
+    public void 레이드가_열리지_않았으면_레이드권을_거절하고_빼지_않는다()
+    {
+        var (user, b) = NewUser();
+        b.ItemUses.Load(Uses.Append(new ItemUseTableRow { ItemTID = RaidTicket, UseEffect = ItemUseEffect.RaidTicket, EffectValue = 1 }));
+        user.AddItem(RaidTicket, 1);
+
+        Use(user, b, RaidTicket).Result.ShouldBe(EResultCode.UnlockLocked);
+
+        user.GetItemCount(RaidTicket).ShouldBe(1);
     }
 
     // ───────────────────────── 성장의 비약 ─────────────────────────

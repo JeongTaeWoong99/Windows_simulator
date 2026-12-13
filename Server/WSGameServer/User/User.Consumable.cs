@@ -44,6 +44,9 @@ public partial class User
             case ItemUseEffect.InstantJudge:
                 UseInstantJudge(use, count, targetSlots, now);
                 break;
+            case ItemUseEffect.RaidTicket:
+                UseRaidTicket(use, count, now);
+                break;
             default:
                 UseSlotBuff(use, count, targetSlots, now);
                 break;

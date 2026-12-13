@@ -38,6 +38,23 @@ public class RaidTicketStateTest
     }
 
     [Fact]
+    public void 레이드권으로_얻은_티켓은_세_장을_넘겨_쌓인다()
+    {
+        var state = new RaidTicketState(3, new DateOnly(2026, 11, 18));
+
+        state.AddFromItem(2).ShouldBe(new RaidTicketState(5, new DateOnly(2026, 11, 18)));
+    }
+
+    [Fact]
+    public void 세_장을_넘긴_티켓은_자정_충전에도_줄지_않는다()
+    {
+        // 충전은 3장까지만 채운다 — 넘긴 몫을 3장으로 깎으면 레이드권이 사라진다.
+        var state = new RaidTicketState(5, new DateOnly(2026, 11, 16));
+
+        state.Recharge(BeforeMidnight).ShouldBe(new RaidTicketState(5, new DateOnly(2026, 11, 18)));
+    }
+
+    [Fact]
     public void 빈_티켓은_소모할_수_없다()
     {
         var state = new RaidTicketState(0, new DateOnly(2026, 11, 18));
