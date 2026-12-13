@@ -43,8 +43,12 @@ public static class ItemUseLabel
         ItemUseEffect.InstantJudge       => Lang.Format("UI.ItemUse.EffectJudge", row.EffectValue),
         ItemUseEffect.SlotBoxChance      => Lang.Format("UI.ItemUse.EffectBox", Percent(row.EffectValue), row.EffectCount),
         ItemUseEffect.SlotBoxRelicChance => Lang.Format("UI.ItemUse.EffectBoxRelic", Percent(row.EffectValue), row.EffectCount),
+        ItemUseEffect.RaidTicket         => RaidTicketGain(row, 1),
         _                                => "",
     };
+
+    // 레이드권으로 얻는 도전권 — '레이드 도전권 +3'. 사용 창의 효과 칸(1개 기준)과 사용 뒤 알림(쓴 개수만큼)이 함께 쓴다
+    public static string RaidTicketGain(ItemUseTableRow row, int usedCount) => Lang.Format("UI.ItemUse.EffectRaidTicket", row.EffectValue * usedCount);
 
     // 이 아이템의 효과 한 줄. 소모품이 아니면 빈 문자열
     public static string Effect(int itemTid) => TryGet(itemTid, out var row) ? Effect(row) : "";

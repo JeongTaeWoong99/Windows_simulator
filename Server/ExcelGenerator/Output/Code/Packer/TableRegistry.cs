@@ -17,6 +17,7 @@ namespace GameData
         public static readonly IReadOnlyDictionary<string, Entry> Tables = new Dictionary<string, Entry>
         {
             ["ArtifactTable"] = new(ArtifactTablePacker.Pack, ArtifactTablePacker.Verify, ArtifactTablePacker.Preview, ArtifactTablePacker.Dump),
+            ["ArtifactRarityTable"] = new(ArtifactRarityTablePacker.Pack, ArtifactRarityTablePacker.Verify, ArtifactRarityTablePacker.Preview, ArtifactRarityTablePacker.Dump),
             ["BuildingTable"] = new(BuildingTablePacker.Pack, BuildingTablePacker.Verify, BuildingTablePacker.Preview, BuildingTablePacker.Dump),
             ["BuildingLevelTable"] = new(BuildingLevelTablePacker.Pack, BuildingLevelTablePacker.Verify, BuildingLevelTablePacker.Preview, BuildingLevelTablePacker.Dump),
             ["CharacterTable"] = new(CharacterTablePacker.Pack, CharacterTablePacker.Verify, CharacterTablePacker.Preview, CharacterTablePacker.Dump),
@@ -50,9 +51,8 @@ namespace GameData
             ["MailTemplateTable"] = new(MailTemplateTablePacker.Pack, MailTemplateTablePacker.Verify, MailTemplateTablePacker.Preview, MailTemplateTablePacker.Dump),
             ["RaidBossTable"] = new(RaidBossTablePacker.Pack, RaidBossTablePacker.Verify, RaidBossTablePacker.Preview, RaidBossTablePacker.Dump),
             ["RaidStatTable"] = new(RaidStatTablePacker.Pack, RaidStatTablePacker.Verify, RaidStatTablePacker.Preview, RaidStatTablePacker.Dump),
+            ["RaidSkillTable"] = new(RaidSkillTablePacker.Pack, RaidSkillTablePacker.Verify, RaidSkillTablePacker.Preview, RaidSkillTablePacker.Dump),
             ["ShopTable"] = new(ShopTablePacker.Pack, ShopTablePacker.Verify, ShopTablePacker.Preview, ShopTablePacker.Dump),
-            ["SkillTable"] = new(SkillTablePacker.Pack, SkillTablePacker.Verify, SkillTablePacker.Preview, SkillTablePacker.Dump),
-            ["SkillOwnerTable"] = new(SkillOwnerTablePacker.Pack, SkillOwnerTablePacker.Verify, SkillOwnerTablePacker.Preview, SkillOwnerTablePacker.Dump),
             ["UnlockTable"] = new(UnlockTablePacker.Pack, UnlockTablePacker.Verify, UnlockTablePacker.Preview, UnlockTablePacker.Dump),
             ["AccountLevelTable"] = new(AccountLevelTablePacker.Pack, AccountLevelTablePacker.Verify, AccountLevelTablePacker.Preview, AccountLevelTablePacker.Dump),
             ["UserTraitTable"] = new(UserTraitTablePacker.Pack, UserTraitTablePacker.Verify, UserTraitTablePacker.Preview, UserTraitTablePacker.Dump),

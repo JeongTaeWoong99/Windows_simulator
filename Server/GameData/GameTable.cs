@@ -12,6 +12,7 @@ namespace GameData
     public static class GameTable
     {
         public static TableSet<int, ArtifactTableRow> ArtifactTable { get; private set; } = null!;
+        public static TableSet<int, ArtifactRarityTableRow> ArtifactRarityTable { get; private set; } = null!;
         public static TableSet<int, BuildingTableRow> BuildingTable { get; private set; } = null!;
         public static TableSet<int, BuildingLevelTableRow> BuildingLevelTable { get; private set; } = null!;
         public static TableSet<int, CharacterTableRow> CharacterTable { get; private set; } = null!;
@@ -45,9 +46,8 @@ namespace GameData
         public static TableSet<int, MailTemplateTableRow> MailTemplateTable { get; private set; } = null!;
         public static TableSet<int, RaidBossTableRow> RaidBossTable { get; private set; } = null!;
         public static TableSet<int, RaidStatTableRow> RaidStatTable { get; private set; } = null!;
+        public static TableSet<int, RaidSkillTableRow> RaidSkillTable { get; private set; } = null!;
         public static TableSet<int, ShopTableRow> ShopTable { get; private set; } = null!;
-        public static TableSet<int, SkillTableRow> SkillTable { get; private set; } = null!;
-        public static TableSet<int, SkillOwnerTableRow> SkillOwnerTable { get; private set; } = null!;
         public static TableSet<int, UnlockTableRow> UnlockTable { get; private set; } = null!;
         public static TableSet<int, AccountLevelTableRow> AccountLevelTable { get; private set; } = null!;
         public static TableSet<int, UserTraitTableRow> UserTraitTable { get; private set; } = null!;
@@ -58,6 +58,7 @@ namespace GameData
         public static void LoadAll(Func<string, byte[]> read)
         {
             ArtifactTable = TableSet<int, ArtifactTableRow>.From(read("ArtifactTable.bytes"), r => r.ArtifactTID);
+            ArtifactRarityTable = TableSet<int, ArtifactRarityTableRow>.From(read("ArtifactRarityTable.bytes"), r => r.ArtifactRarityTID);
             BuildingTable = TableSet<int, BuildingTableRow>.From(read("BuildingTable.bytes"), r => r.BuildingTID);
             BuildingLevelTable = TableSet<int, BuildingLevelTableRow>.From(read("BuildingLevelTable.bytes"), r => r.BuildingLevelTID);
             CharacterTable = TableSet<int, CharacterTableRow>.From(read("CharacterTable.bytes"), r => r.CharacterTID);
@@ -91,9 +92,8 @@ namespace GameData
             MailTemplateTable = TableSet<int, MailTemplateTableRow>.From(read("MailTemplateTable.bytes"), r => r.MailTemplateTID);
             RaidBossTable = TableSet<int, RaidBossTableRow>.From(read("RaidBossTable.bytes"), r => r.RaidBossTID);
             RaidStatTable = TableSet<int, RaidStatTableRow>.From(read("RaidStatTable.bytes"), r => r.RaidStatTID);
+            RaidSkillTable = TableSet<int, RaidSkillTableRow>.From(read("RaidSkillTable.bytes"), r => r.RaidSkillTID);
             ShopTable = TableSet<int, ShopTableRow>.From(read("ShopTable.bytes"), r => r.ShopTID);
-            SkillTable = TableSet<int, SkillTableRow>.From(read("SkillTable.bytes"), r => r.SkillTID);
-            SkillOwnerTable = TableSet<int, SkillOwnerTableRow>.From(read("SkillOwnerTable.bytes"), r => r.SkillOwnerTID);
             UnlockTable = TableSet<int, UnlockTableRow>.From(read("UnlockTable.bytes"), r => r.UnlockTID);
             AccountLevelTable = TableSet<int, AccountLevelTableRow>.From(read("AccountLevelTable.bytes"), r => r.AccountLevelTID);
             UserTraitTable = TableSet<int, UserTraitTableRow>.From(read("UserTraitTable.bytes"), r => r.UserTraitTID);

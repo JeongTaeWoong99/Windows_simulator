@@ -66,6 +66,18 @@ public class ArtifactAuctionTest : IDisposable
     }
 
     [Fact]
+    public void 거래_불가_아티팩트는_올릴_수_없고_칸이_그대로다()
+    {
+        // 비밀 레시피 쪽지(49) — 이스터에그 · Tradable = false (T-221)
+        var (user, b) = NewUser(charms: 0);
+        user.LoadArtifacts([], [new UserArtifactStackRow { slot = 0, artifact_tid = 49, count = 1 }]);
+
+        user.TryRegisterAuction(EAuctionKind.Artifact, 49, 1, 0, 400, Now);
+
+        (Last<S_AuctionRegisterResponse>(b).Result, user.GetArtifactCount(49)).ShouldBe((EResultCode.AuctionNotTradable, 1));
+    }
+
+    [Fact]
     public void 도감에_장착한_것은_올릴_수_없다()
     {
         var (user, b) = NewUser(charms: 0, equipped: true);

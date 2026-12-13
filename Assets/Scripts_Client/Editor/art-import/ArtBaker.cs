@@ -103,7 +103,7 @@ namespace DesktopWindowControl.EditorTools
             // 기준 프레임의 발을 칸 아래 가운데에 놓는 이동량 — 모든 프레임에 같은 값을 쓴다(원본의 움직임을 지킨다)
             ArtImage   anchorImage = Prepare(anchor, recipe);
             Vector2Int feet        = anchorImage.FeetPoint();
-            Vector2Int cell        = ArtSpec.CharacterCell;
+            Vector2Int cell        = recipe.CellSize;
             var        offset      = new Vector2Int(cell.x / 2 - feet.x, -feet.y);
 
             ArtImage[]   runCells    = run.Select(s => Place(s, recipe, anchorImage, offset, warnings)).ToArray();
@@ -133,7 +133,7 @@ namespace DesktopWindowControl.EditorTools
             Upscale(anchorCell.Crop(portraitRect), PortraitMaxSize).SavePng(portraitPath);
             Upscale(anchorCell.Crop(headRect), HeadMaxSize).SavePng(headPath);
 
-            Sprite[] runSprites    = ImportStrip(runPath,    $"{key}{ArtSpec.RunSuffix}",    runCells.Length);
+            Sprite[] runSprites    = ImportStrip(runPath,    $"{key}{ArtSpec.RunSuffix}",    runCells.Length, cell);
             Sprite[] idleSprites   = BakeStrip(folder, $"{key}{ArtSpec.IdleSuffix}", idleCells);
             Sprite   portrait      = ImportSingle(portraitPath);
             Sprite   head          = ImportSingle(headPath);
@@ -147,7 +147,7 @@ namespace DesktopWindowControl.EditorTools
                 string attackName = $"{key}{ArtSpec.AttackSuffix}_{i + 1}";
                 string attackPath = $"{folder}/{attackName}.png";
                 Strip(attackCells[i]).SavePng(attackPath);
-                attackSprites[i] = ImportStrip(attackPath, attackName, attackCells[i].Length);
+                attackSprites[i] = ImportStrip(attackPath, attackName, attackCells[i].Length, cell);
                 effectSprites[i] = BakeStrip(folder, $"{attackName}{ArtSpec.EffectSuffix}", effectCells[i]);
             }
 
@@ -213,7 +213,7 @@ namespace DesktopWindowControl.EditorTools
 
             Strip(cells).SavePng(path);
 
-            return ImportStrip(path, name, cells.Length);
+            return ImportStrip(path, name, cells.Length, new Vector2Int(cells[0].Width, cells[0].Height));
         }
 
         // 공격 앞뒤 프레임을 잘라 낸다 — 다 잘려 나가면 빈 배열(굽기가 실패로 알린다)
@@ -269,7 +269,7 @@ namespace DesktopWindowControl.EditorTools
                 warnings.Add($"{sprite.name}: 프레임 크기가 기준과 다르다 ({frame.Width}×{frame.Height})");
             }
 
-            Vector2Int cellSize = ArtSpec.CharacterCell;
+            Vector2Int cellSize = recipe.CellSize;
             var        cell     = new ArtImage(cellSize.x, cellSize.y);
             cell.AlphaOver(frame, offset.x, offset.y);
 
@@ -415,13 +415,13 @@ namespace DesktopWindowControl.EditorTools
         // 템플릿 값 계산 — 'CharacterSizeTemplate' 머리 주석.
         //   body       : 대기 첫 프레임의 몸(불투명 테두리, 칸 좌표)
         //   hitReaches : 공격마다 타격 프레임의 가장 왼쪽 픽셀 x(칸 좌표)
-        private static SizeValues ComputeSize(CharacterSizeTemplate template, RectInt body, IEnumerable<int> hitXMins)
+        private static SizeValues ComputeSize(CharacterSizeTemplate template, RectInt body, IEnumerable<int> hitXMins, int cellWidth)
         {
             float ratio = Mathf.Min((float)template.TargetHeight / body.height, (float)template.MaxWidth / body.width);
             float size  = Mathf.Clamp(Mathf.Round(ratio * 20f) / 20f, 0.25f, 4f);   // 0.05 단위
 
             // 사거리 — 발에서 타격 프레임 앞끝까지 거리의 평균. 몸 앞끝보다는 멀리 멈춘다
-            int    feetX  = ArtSpec.CharacterCell.x / 2;
+            int    feetX  = cellWidth / 2;
             int[]  xMins  = hitXMins.ToArray();
             double reach  = xMins.Length > 0 ? xMins.Average(x => feetX - x) : feetX - body.xMin;
             int    front  = feetX - body.xMin;
@@ -450,7 +450,7 @@ namespace DesktopWindowControl.EditorTools
                 .Where(a => a.frames != null && a.frames.Length > 0)
                 .Select(a => ArtImage.FromSprite(a.frames[Mathf.Clamp(a.hitFrame, 0, a.frames.Length - 1)]).OpaqueBounds().xMin);
 
-            return ComputeSize(template, body, hits);
+            return ComputeSize(template, body, hits, (int)idle.rect.width);
         }
 
         // SO의 개인 조정 세 칸과 등급을 템플릿 값으로 쓴다 (굽기 · 인스펙터 드롭다운 · [전부 다시 적용]에서 호출)
@@ -479,7 +479,8 @@ namespace DesktopWindowControl.EditorTools
             }
 
             SizeValues values = ComputeSize(template, body,
-                attackCells.Select((cells, i) => cells[Mathf.Clamp(hitFrames[i], 0, cells.Length - 1)].OpaqueBounds().xMin));
+                attackCells.Select((cells, i) => cells[Mathf.Clamp(hitFrames[i], 0, cells.Length - 1)].OpaqueBounds().xMin),
+                attackCells[0][0].Width);
 
             WriteSize(so, template, values);
 
@@ -563,7 +564,7 @@ namespace DesktopWindowControl.EditorTools
 
         // ── 크롭 편집 미리보기 ('CharacterVisualEditor') ────────────
 
-        // 크롭을 고르는 바탕 — 굽기와 같은 기준 칸(대기 첫 프레임을 발 기준으로 놓은 224×96)과 자동 크롭
+        // 크롭을 고르는 바탕 — 굽기와 같은 기준 칸(대기 첫 프레임을 발 기준으로 놓은 칸)과 자동 크롭
         public readonly struct CropSource
         {
             public readonly ArtImage Cell;
@@ -602,7 +603,7 @@ namespace DesktopWindowControl.EditorTools
             Sprite     anchor      = idle.Length > 0 ? idle[0] : run[0];
             ArtImage   anchorImage = Prepare(anchor, recipe);
             Vector2Int feet        = anchorImage.FeetPoint();
-            var        offset      = new Vector2Int(ArtSpec.CharacterCell.x / 2 - feet.x, -feet.y);
+            var        offset      = new Vector2Int(recipe.CellSize.x / 2 - feet.x, -feet.y);
             ArtImage   cell        = Place(anchor, recipe, anchorImage, offset, new List<string>());
 
             RectInt                body      = BodyOf(recipe, cell);
@@ -944,7 +945,7 @@ namespace DesktopWindowControl.EditorTools
         }
 
         // 가로 띠를 같은 크기 칸으로 자른다. 스프라이트 ID는 이름으로 이어 받는다
-        private static Sprite[] ImportStrip(string path, string baseName, int count)
+        private static Sprite[] ImportStrip(string path, string baseName, int count, Vector2Int cell)
         {
             AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceUpdate);
 
@@ -956,7 +957,6 @@ namespace DesktopWindowControl.EditorTools
             provider.InitSpriteEditorDataProvider();
 
             Dictionary<string, GUID> oldIds = provider.GetSpriteRects().ToDictionary(r => r.name, r => r.spriteID);
-            Vector2Int cell = ArtSpec.CharacterCell;
             var rects = new SpriteRect[count];
 
             for (int i = 0; i < count; i++)

@@ -21,7 +21,8 @@ namespace GameData
             Industry     = PackerUtil.ParseEnum<IndustryType>(cells[4], Table, "Industry"),
             EffectValue  = PackerUtil.ParseInt(cells[5], Table, "EffectValue", 1, null),
             BasePrice    = PackerUtil.ParseInt(cells[6], Table, "BasePrice", 0, null),
-            Description  = cells[7].Length > 0 ? PackerUtil.RequireString(cells[7], Table, "Description") : "",
+            Tradable     = cells[7].Length > 0 ? PackerUtil.ParseBool(cells[7], Table, "Tradable") : true,
+            Description  = cells[8].Length > 0 ? PackerUtil.RequireString(cells[8], Table, "Description") : "",
         };
 
         /// <summary>모든 행을 파싱해 MemoryPack 바이너리로 직렬화한다. 실패 시 행 번호를 포함해 예외를 던진다.</summary>

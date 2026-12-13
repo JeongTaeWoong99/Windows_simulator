@@ -8,7 +8,7 @@ using UnityEngine.UI;
 // 어느 건물 · 어느 탭인지만 정하고, 내용은 탭 화면이 그린다 — 탭 화면은 이 Presenter의 자식이 아니라 형제다('UI 규칙.md').
 //
 // ■ 특성 탭은 트리 노드가 있는 건물에서만 열린다
-// 1차는 작업장 트리뿐이다(T-183). 다른 건물은 업그레이드 탭에 "특성은 준비 중"을 적고, 특성 탭 대신 그 안내로 데려간다.
+// 작업장과 숙소에 있다. 다른 건물은 업그레이드 탭에 "특성은 준비 중"을 적고, 특성 탭 대신 그 안내로 데려간다.
 public class OutpostBuildingPresenter : MonoBehaviour
 {
     public enum Tab

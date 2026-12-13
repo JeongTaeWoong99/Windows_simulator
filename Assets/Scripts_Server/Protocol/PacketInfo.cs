@@ -317,4 +317,23 @@ namespace MikaProtocol
         public int SkillTID      { get; set; }  // 0이면 평타, 아니면 SkillTable의 스킬
         public int AttackerHeal  { get; set; }  // 때린 쪽이 흡혈로 회복한 양 — 0이면 회복 없음 (T-228)
     }
+
+    /// <summary>레이드에 가져갈 물약 한 종류(T-221). 편성 전체가 같이 쓴다.</summary>
+    [MemoryPackable]
+    public partial class RaidPotionInfo
+    {
+        public int ItemTID { get; set; }
+        public int Count   { get; set; }
+    }
+
+    /// <summary>물약 사용 기록 — 같은 시각의 타격 바로 뒤에 재생한다. TargetIndex는 편성 순서다.</summary>
+    [MemoryPackable]
+    public partial class RaidPotionUseInfo
+    {
+        public int ElapsedMs    { get; set; }
+        public int TargetIndex  { get; set; }
+        public int ItemTID      { get; set; }
+        public int Heal         { get; set; }
+        public int TargetHealth { get; set; }
+    }
 }

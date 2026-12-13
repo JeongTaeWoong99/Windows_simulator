@@ -174,7 +174,7 @@ public partial class User
         }, _ => afterSave?.Invoke()));
     }
 
-    public void ChallengeRaid(int bossTid, Guid requestId, DateTime now)
+    public void ChallengeRaid(int bossTid, Guid requestId, DateTime now, IReadOnlyList<RaidPotionInfo>? potions = null)
     {
         if (requestId == Guid.Empty)
         {
@@ -196,7 +196,7 @@ public partial class User
             {
                 if (json is null)
                 {
-                    ResolveRaidChallenge(bossTid, requestId, requestKey, now);
+                    ResolveRaidChallenge(bossTid, requestId, requestKey, potions ?? [], now);
                     return;
                 }
 
@@ -213,7 +213,7 @@ public partial class User
             }));
     }
 
-    private void ResolveRaidChallenge(int bossTid, Guid requestId, string requestKey, DateTime now)
+    private void ResolveRaidChallenge(int bossTid, Guid requestId, string requestKey, IReadOnlyList<RaidPotionInfo> potions, DateTime now)
     {
         if (!_raids.TryGetBoss(bossTid, out var boss))
         {
@@ -241,21 +241,37 @@ public partial class User
             return;
         }
 
+        var (potionError, plan) = BuildRaidPotionPlan(potions);
+        if (potionError != EResultCode.Ok)
+        {
+            Reject(potionError);
+            return;
+        }
+
         var fighterStats = raid.PartyCharacterIds.Select(id =>
         {
             TryGetCharacter(id, out var character);
             return BuildRaidFighter(character);
         }).ToArray();
-        var battle = RaidBattleSimulator.Simulate(fighterStats, _raids.BossFighter(boss), _raids.RollSkillFirstUseMs());
+        var battle = RaidBattleSimulator.Simulate(fighterStats, _raids.BossFighter(boss), _raids.RollSkillFirstUseMs(), plan);
         bool won = battle.Outcome == RaidBattleOutcome.Victory;
+        if (won && !HasMailboxRoom)
+        {
+            Reject(EResultCode.StorageFull);
+            return;
+        }
+
+        // 마신 물약은 승패와 무관하게 빠진다. 저장이 실패하면 아래에서 돌려준다.
+        var consumed = new List<ItemChangeInfo>();
+        if (battle.UsedPotions.Count > 0 && !TryConsumeItems(battle.UsedPotions, out consumed))
+        {
+            Reject(EResultCode.NotEnoughItem);
+            return;
+        }
+
         MailAttachment? reward = null;
         if (won)
         {
-            if (!HasMailboxRoom)
-            {
-                Reject(EResultCode.StorageFull);
-                return;
-            }
 
             tickets = tickets.ConsumeAfterVictory();
             reward = new MailAttachment(0, [(boss.RewardBoxItemTID, 1)], [], []);
@@ -286,6 +302,11 @@ public partial class User
                 ElapsedMs = hit.ElapsedMs, AttackerIndex = hit.AttackerIndex, TargetIndex = hit.TargetIndex,
                 Damage = hit.Damage, TargetHealth = hit.TargetHealth, SkillTID = hit.SkillTid, AttackerHeal = hit.AttackerHeal,
             }).ToList(),
+            PotionUses = battle.PotionUses.Select(use => new RaidPotionUseInfo
+            {
+                ElapsedMs = use.ElapsedMs, TargetIndex = use.TargetIndex, ItemTID = use.ItemTid,
+                Heal = use.Heal, TargetHealth = use.TargetHealth,
+            }).ToList(),
         };
 
         string json = JsonSerializer.Serialize(response);
@@ -308,11 +329,17 @@ public partial class User
                 if (stored.Full)
                 {
                     _pendingOverflowMails--;
+                    RefundRaidPotions(battle.UsedPotions, consumed);
                     SendRaidFailure(EResultCode.StorageFull, bossTid, requestId);
                     return;
                 }
 
                 _raid = updated;
+                if (consumed.Count > 0)
+                {
+                    Send(new S_UpdateItemResponse { Result = EResultCode.Ok, ItemChangeInfos = consumed });
+                }
+
                 if (stored.Mail is not null)
                 {
                     OnOverflowMailStored(stored.Mail);
@@ -364,6 +391,61 @@ public partial class User
         return (EResultCode.Ok, $"결과={battle.Outcome} 시간={battle.DurationMs}ms 첫스킬={firstUseMs}ms " +
                                 $"타격={battle.Hits.Count} 스킬타격={skillHits} " +
                                 $"남은체력={string.Join(',', battle.RemainingPartyHealth)} 보스={battle.RemainingBossHealth}");
+    }
+
+    /// <summary>물약 자동 사용 기준(‰) — 기본 + 숙소 「물약 사용 기준」 + 도감 아티팩트(T-221).</summary>
+    public int RaidPotionThresholdPermille =>
+        (int)Constants.RaidPotionThresholdPermille + GetTraitEffect(UserTraitEffect.RaidPotionThresholdAdd)
+        + GetArtifactEffect(UserTraitEffect.RaidPotionThresholdAdd, IndustryType.None);
+
+    /// <summary>한 전투에 가져갈 수 있는 물약 합계 — 기본 + 숙소 물약 주머니(T-221 · T-224).</summary>
+    public int RaidPotionCap => (int)Constants.RaidPotionBaseCap + RaidPotionCapBonus;
+
+    // 가져갈 물약을 검사해 주머니를 만든다. 아무것도 빼지 않는다 — 마신 만큼은 전투 뒤에 뺀다.
+    private (EResultCode Error, RaidPotionPlan? Plan) BuildRaidPotionPlan(IReadOnlyList<RaidPotionInfo> potions)
+    {
+        var pouch = new List<RaidPotion>();
+        var total = 0;
+        foreach (var potion in potions)
+        {
+            bool isPotion = _itemUses.TryGet(potion.ItemTID, out var use) && use.UseEffect == ItemUseEffect.RaidHeal;
+            if (!isPotion || potion.Count < 1 || pouch.Any(p => p.ItemTid == potion.ItemTID))
+            {
+                return (EResultCode.InvalidRaidPotion, null);
+            }
+
+            if (GetItemCount(potion.ItemTID) < potion.Count)
+            {
+                return (EResultCode.NotEnoughItem, null);
+            }
+
+            total += potion.Count;
+            pouch.Add(new RaidPotion(potion.ItemTID, use.EffectValue, potion.Count));
+        }
+
+        if (total > RaidPotionCap)
+        {
+            return (EResultCode.RaidPotionOverCap, null);
+        }
+
+        return (EResultCode.Ok, new RaidPotionPlan(pouch, RaidPotionThresholdPermille));
+    }
+
+    // 우편함이 막혀 도전이 취소됐다 — 뺀 물약을 돌려주고 칸 상태를 함께 알린다.
+    private void RefundRaidPotions(IReadOnlyDictionary<int, int> used, List<ItemChangeInfo> consumed)
+    {
+        if (used.Count == 0)
+        {
+            return;
+        }
+
+        var changes = new List<ItemChangeInfo>(consumed);
+        foreach (var (itemTid, count) in used)
+        {
+            changes.AddRange(GainItem(itemTid, count));
+        }
+
+        Send(new S_UpdateItemResponse { Result = EResultCode.Ok, ItemChangeInfos = changes });
     }
 
     private void SendRaidFailure(EResultCode result, int bossTid, Guid requestId)

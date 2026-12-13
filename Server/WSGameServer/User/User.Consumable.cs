@@ -20,6 +20,13 @@ public partial class User
             return false;
         }
 
+        // 레이드 물약은 도전에 가져가 전투 안에서만 마신다(T-221).
+        if (use.UseEffect == ItemUseEffect.RaidHeal)
+        {
+            RejectUse(itemTid, EResultCode.RaidOnlyItem, "레이드 전용");
+            return true;
+        }
+
         var maxCount = use.UseEffect == ItemUseEffect.TraitReset ? 1 : GachaService.MaxOpenCount;
         if (count < 1 || count > maxCount)
         {
