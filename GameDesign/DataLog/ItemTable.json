@@ -2652,6 +2652,30 @@
     "OpenCostGold": 0
   },
   {
+    "ItemTID": 100093,
+    "Name": "갱도 박쥐 군주 상자",
+    "ItemType": "Box",
+    "GlobalRarity": "Rare",
+    "MaxStack": 1000,
+    "BasePrice": 0,
+    "OpenGachaId": 40,
+    "Description": "레이드 Lv40 보상 (T-229)",
+    "Tooltip": "골드와 보스 재료를 받고 낮은 확률로 아티팩트를 얻는다.",
+    "OpenCostGold": 0
+  },
+  {
+    "ItemTID": 100094,
+    "Name": "박쥐 날개막",
+    "ItemType": "Misc",
+    "GlobalRarity": "Rare",
+    "MaxStack": 9999,
+    "BasePrice": 700,
+    "OpenGachaId": 0,
+    "Description": "갱도 박쥐 군주 레이드 전용 재료 · 쓰는 곳 미정 (T-229)",
+    "Tooltip": "갱도 박쥐 군주 레이드에서만 얻는 재료.",
+    "OpenCostGold": 0
+  },
+  {
     "ItemTID": 100061,
     "Name": "흙 묻은 유물",
     "ItemType": "Relic",
