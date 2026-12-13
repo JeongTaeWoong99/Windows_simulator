@@ -368,5 +368,15 @@
     "EffectValue": 6,
     "BasePrice": 96000,
     "Description": "왕실 상자 전용"
+  },
+  {
+    "ArtifactTID": 38,
+    "Name": "회색곰의 발톱 목걸이",
+    "GlobalRarity": "Special",
+    "EffectType": "SpeedAdd",
+    "Industry": "None",
+    "EffectValue": 4,
+    "BasePrice": 6000,
+    "Description": "회색곰 우두머리 상자 전용"
   }
 ]

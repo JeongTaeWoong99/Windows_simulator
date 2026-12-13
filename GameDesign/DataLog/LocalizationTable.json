@@ -185,6 +185,11 @@
     "EN": "Royal Scepter"
   },
   {
+    "Key": "Artifact.38.Name",
+    "KR": "회색곰의 발톱 목걸이",
+    "EN": "Grey Bear Claw Necklace"
+  },
+  {
     "Key": "Building.1.Name",
     "KR": "관리소",
     "EN": "Office"
@@ -7825,6 +7830,11 @@
     "EN": "Royal Chest"
   },
   {
+    "Key": "GachaInfo.38.Name",
+    "KR": "회색곰 우두머리 상자",
+    "EN": "Grey Bear Chieftain Chest"
+  },
+  {
     "Key": "Industry.Farming.Name",
     "KR": "농사",
     "EN": "Farming"
@@ -10145,6 +10155,16 @@
     "EN": "Contains gold and a small chance of an artifact."
   },
   {
+    "Key": "Item.100077.Name",
+    "KR": "회색곰 우두머리 상자",
+    "EN": "Grey Bear Chieftain Chest"
+  },
+  {
+    "Key": "Item.100077.Tooltip",
+    "KR": "골드를 받고 낮은 확률로 아티팩트를 얻는다.",
+    "EN": "Grants gold and a small chance of an artifact."
+  },
+  {
     "Key": "Item.100061.Name",
     "KR": "흙 묻은 유물",
     "EN": "Muddy Relic"
@@ -10340,6 +10360,11 @@
     "EN": "Stonegate Guardian"
   },
   {
+    "Key": "RaidBoss.2.Name",
+    "KR": "회색곰 우두머리",
+    "EN": "Grey Bear Chieftain"
+  },
+  {
     "Key": "RaidSkill.1.Name",
     "KR": "포효",
     "EN": "Roar"
@@ -10388,6 +10413,11 @@
     "Key": "Unlock.2001.Name",
     "KR": "레이드",
     "EN": "Raid"
+  },
+  {
+    "Key": "Unlock.2002.Name",
+    "KR": "회색곰 우두머리",
+    "EN": "Grey Bear Chieftain"
   },
   {
     "Key": "UserTrait.101.Name",

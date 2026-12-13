@@ -123,9 +123,10 @@ public class UnlockCatalogTest
         var catalog = new UnlockCatalog();
         catalog.LoadAll();
 
-        // 작업슬롯 해금 8개와 레이드 해금 1개다.
-        catalog.Count.ShouldBe(9);
+        // 작업슬롯 해금 8개와 레이드 해금 2개(레이드 · 회색곰 우두머리)다.
+        catalog.Count.ShouldBe(10);
         catalog.TryGetUnlock(2001, out _).ShouldBeTrue();
+        catalog.TryGetUnlock(2002, out _).ShouldBeTrue();
         catalog.WorkSlots.Select(s => s.WorkSlotTID).ShouldBe(Enumerable.Range(0, 10));
 
         // 상한 칸(9번)은 1009가 연다. 시작 2칸(0·1번)은 해금 0이다.
