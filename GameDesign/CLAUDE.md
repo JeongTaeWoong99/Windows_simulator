@@ -1,6 +1,6 @@
 # CLAUDE.md — 게임 기획 · 데이터
 
-> 최종 업데이트: 2026-11-21 (`generate-tables.sh` — macOS·Linux용 파이프라인 사본 · T-150) · 2026-10-16 (번역을 `Excel/Localization/Loc_<테이블>.xlsx` 파일로 분리 · EN 전부 채움) · 2026-10-16 (다국어 — `lstring` · `Localization.xlsx` — T-135) · 2026-10-12 (예시의 낚시 → 유적 발굴 · 폴더 `fishing/` → `excavation/` — T-142) · 2026-10-08 (문서 사이트가 `DataLog/`도 읽는다 — `/data` · T-132) · 2026-10-07 (검사기 `-Fix`가 한글 문서 이름을 지킨다 — T-090) · 2026-10-07 (플레이어용 설명 `Tooltip` · `{컬럼}` 보간 — T-093) · 2026-10-06 (생성물 줄바꿈 LF 고정 — 생성기 `WriteText` · `.gitattributes`) · 2026-10-01 (창고 → 인벤토리 용어 정리 — T-101) · 2026-09-26 (공용 상수 시트 `Constants.xlsx` — T-085 · 속도 스케일·기준 주기도 시트로)
+> 최종 업데이트: 2026-12-14 (엑셀 생성물은 커밋하지 않는다 — main 봇이 생성 · T-232) · 2026-11-21 (`generate-tables.sh` — macOS·Linux용 파이프라인 사본 · T-150) · 2026-10-16 (번역을 `Excel/Localization/Loc_<테이블>.xlsx` 파일로 분리 · EN 전부 채움) · 2026-10-16 (다국어 — `lstring` · `Localization.xlsx` — T-135) · 2026-10-12 (예시의 낚시 → 유적 발굴 · 폴더 `fishing/` → `excavation/` — T-142) · 2026-10-08 (문서 사이트가 `DataLog/`도 읽는다 — `/data` · T-132) · 2026-10-07 (검사기 `-Fix`가 한글 문서 이름을 지킨다 — T-090) · 2026-10-07 (플레이어용 설명 `Tooltip` · `{컬럼}` 보간 — T-093) · 2026-10-06 (생성물 줄바꿈 LF 고정 — 생성기 `WriteText` · `.gitattributes`) · 2026-10-01 (창고 → 인벤토리 용어 정리 — T-101) · 2026-09-26 (공용 상수 시트 `Constants.xlsx` — T-085 · 속도 스케일·기준 주기도 시트로)
 
 게임 시스템·콘텐츠·데이터에 닿는 작업에서 참고하는 문서다.
 공통 규칙(환경·협업·스킬)은 저장소 루트의 [`CLAUDE.md`](../CLAUDE.md)를 함께 본다.
@@ -191,10 +191,15 @@ GameDesign/Excel/*.xlsx            ← 사람이 편집하는 유일한 원본
   **`문서관계도.md`의 역참조를 따라 재귀적으로 전파한 뒤 `check-doc-graph.ps1 -Changed`로 검사한다.**
 - 게임 데이터는 `GameDesign/Excel`의 엑셀에서만 수정한다. 여긴 **공용**이라 서버·클라 모두 편집해도 된다.
   생성물(`Server/GameData`, `Server/Shared/Data`, `GameDesign/DataLog`, Unity 미러)은 직접 고치지 않는다.
-- 엑셀을 수정했으면 `GameDesign/generate-tables.ps1`(또는 `.sh`)를 돌려 **엑셀과 생성물을 같은 커밋에** 담는다.
-  **새 미러 파일(`.cs`·`.bytes`)에는 `.meta`가 따라붙어야 한다** — 윈도우에서 Unity를 열면 생기고,
-  Unity 없는 머신에서는 형제 파일 형식을 따라 손으로 만든 뒤 GUID 중복을 확인한다.
-  `GameDesign/DataLog/*.json`의 diff가 데이터 변경 내역 리뷰 수단이므로 함께 커밋한다.
+- 엑셀을 수정했으면 `GameDesign/generate-tables.ps1`(또는 `.sh`)를 돌려 빌드·테스트하되, **생성물은 커밋하지 않는다** (2026-12-14 · T-232).
+  커밋하는 것은 엑셀(`Excel/*.xlsx`)과 번역 파일(`Excel/Localization/Loc_*.xlsx` — 원본이다)뿐이다.
+  생성물(`Server/GameData` · `Server/Shared/Data` · `Server/ExcelGenerator/Output` · `GameDesign/DataLog` · `Assets/Scripts_Server/GameData` · `Assets/StreamingAssets/Data`)은
+  **작업 트리에 둔 채 커밋에서만 뺀다** — 새 컬럼을 읽는 코드가 로컬에서 컴파일돼야 한다:
+  `git add -A -- . ':!Server/GameData' ':!Server/Shared/Data' ':!Server/ExcelGenerator/Output' ':!GameDesign/DataLog' ':!Assets/Scripts_Server/GameData' ':!Assets/StreamingAssets/Data'`
+  - main을 머지·pull하기 전에는 생성물 변경을 되돌린다(`git restore -- <위 경로>`) — 봇이 올린 생성물과 겹쳐 git이 멈춘다. 머지한 뒤 파이프라인을 다시 돌린다.
+  - main에 엑셀 변경이 들어오면 봇(`.github/workflows/generate-data.yml`)이 생성 → 새 미러 파일의 `.meta`(`make-mirror-meta.sh`) → main에 커밋한다.
+  - PR에 생성물이 섞이면 `data-guard.yml`이 실패시킨다. PR의 서버·클라 CI는 빌드 전에 PR의 엑셀로 생성한다.
+  - 데이터 변경 리뷰는 PR의 엑셀 diff 대신 로컬 `DataLog/*.json` diff로 확인하고, 바뀐 행을 작업 보고에 적는다.
 
 ---
 
