@@ -13486,8 +13486,8 @@
   },
   {
     "Key": "UI.Trait.DescRaidPotion",
-    "KR": "레이드 한 전투에서 쓸 수 있는 물약이 늘어납니다. 물약은 아직 준비 중이라, 나올 때까지는 효과가 없습니다.",
-    "EN": "Lets you use more potions per raid battle. Potions are not out yet, so this has no effect for now."
+    "KR": "레이드 한 전투에 가져갈 수 있는 물약이 늘어납니다.",
+    "EN": "Lets you bring more potions to each raid battle."
   },
   {
     "Key": "UI.Enchant.Base",
@@ -15823,5 +15823,75 @@
     "Key": "UI.ItemUse.EffectRaidTicket",
     "KR": "레이드 도전권 +{0}",
     "EN": "Raid tickets +{0}"
+  },
+  {
+    "Key": "UI.Raid.NeedAccountLevel",
+    "KR": "계정 Lv{0}부터 열립니다",
+    "EN": "Unlocks at Account Lv{0}"
+  },
+  {
+    "Key": "UI.Raid.PotionTitle",
+    "KR": "물약 {0} / {1}",
+    "EN": "Potions {0} / {1}"
+  },
+  {
+    "Key": "UI.Raid.PotionNotice",
+    "KR": "체력이 {0}% 이하가 되면 저절로 마십니다",
+    "EN": "Used automatically when HP drops to {0}% or less"
+  },
+  {
+    "Key": "UI.Raid.PotionHeal",
+    "KR": "물약 +{0}",
+    "EN": "Potion +{0}"
+  },
+  {
+    "Key": "UI.ItemUse.EffectRaidHeal",
+    "KR": "레이드 체력 +{0}%",
+    "EN": "Raid HP +{0}%"
+  },
+  {
+    "Key": "UI.ItemUse.BringToRaid",
+    "KR": "레이드 화면의 물약 칸에서 가져갈 수를 골라 주세요",
+    "EN": "Choose how many to bring in the raid screen"
+  },
+  {
+    "Key": "UI.Trait.RaidPotionThreshold",
+    "KR": "물약 사용 기준",
+    "EN": "Potion threshold"
+  },
+  {
+    "Key": "UI.Trait.DescRaidPotionThreshold",
+    "KR": "레이드에서 물약을 더 일찍 마십니다. 체력이 기준 이하로 떨어지면 저절로 마십니다.",
+    "EN": "Potions are used earlier in raids. They are used automatically when HP drops to the threshold."
+  },
+  {
+    "Key": "UI.Artifact.EffectPotionThreshold",
+    "KR": "레이드 물약 사용 기준 +{0}",
+    "EN": "Raid potion threshold +{0}"
+  },
+  {
+    "Key": "UI.Artifact.NotTradable",
+    "KR": "경매장에 올릴 수 없습니다",
+    "EN": "Can't be listed at auction"
+  },
+  {
+    "Key": "UI.Result.AuctionNotTradable",
+    "KR": "경매장에 올릴 수 없는 아티팩트입니다.",
+    "EN": "This artifact can't be listed at auction."
+  },
+  {
+    "Key": "UI.Result.RaidOnlyItem",
+    "KR": "레이드에서만 쓸 수 있는 아이템입니다.",
+    "EN": "This item can only be used in raids."
+  },
+  {
+    "Key": "UI.Result.InvalidRaidPotion",
+    "KR": "가져갈 물약이 올바르지 않습니다. 물약 칸을 확인해 주세요.",
+    "EN": "Invalid potion selection. Check the potion slots."
+  },
+  {
+    "Key": "UI.Result.RaidPotionOverCap",
+    "KR": "가져갈 수 있는 물약 수를 넘었습니다.",
+    "EN": "You are bringing too many potions."
   }
 ]
