@@ -458,5 +458,45 @@
     "EffectValue": 2,
     "BasePrice": 1200,
     "Description": "회색곰 우두머리 상자 · 고급 (T-225)"
+  },
+  {
+    "ArtifactTID": 47,
+    "Name": "박쥐 이빨 목걸이",
+    "GlobalRarity": "Common",
+    "EffectType": "YieldAdd",
+    "Industry": "Mining",
+    "EffectValue": 2,
+    "BasePrice": 400,
+    "Description": "갱도 박쥐 군주 상자 · 일반 · 채굴 산출량 0.2% (T-229)"
+  },
+  {
+    "ArtifactTID": 48,
+    "Name": "갱도 등불 갓",
+    "GlobalRarity": "Uncommon",
+    "EffectType": "YieldAdd",
+    "Industry": "Mining",
+    "EffectValue": 4,
+    "BasePrice": 1200,
+    "Description": "갱도 박쥐 군주 상자 · 고급 · 채굴 산출량 0.4% (T-229)"
+  },
+  {
+    "ArtifactTID": 49,
+    "Name": "군주의 날개 뼈",
+    "GlobalRarity": "Rare",
+    "EffectType": "YieldAdd",
+    "Industry": "Mining",
+    "EffectValue": 8,
+    "BasePrice": 3600,
+    "Description": "갱도 박쥐 군주 상자 · 희귀 · 채굴 산출량 0.8% (T-229)"
+  },
+  {
+    "ArtifactTID": 50,
+    "Name": "박쥐 날개 등잔",
+    "GlobalRarity": "Epic",
+    "EffectType": "YieldAdd",
+    "Industry": "Mining",
+    "EffectValue": 12,
+    "BasePrice": 10800,
+    "Description": "갱도 박쥐 군주 상자 · 영웅 · 채굴 산출량 1.2% (T-229)"
   }
 ]

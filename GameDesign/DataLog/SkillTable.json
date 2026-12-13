@@ -8,5 +8,15 @@
     "Target": "All",
     "CooldownMs": 12000,
     "Description": "회색곰 우두머리 전체 공격 (임시값)"
+  },
+  {
+    "SkillTID": 2,
+    "Name": "흡혈",
+    "Kind": "Passive",
+    "Effect": "LifeSteal",
+    "ValuePermille": 300,
+    "Target": "None",
+    "CooldownMs": 0,
+    "Description": "갱도 박쥐 군주 — 평타 피해의 30% 회복 (T-229)"
   }
 ]
