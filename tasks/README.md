@@ -54,7 +54,6 @@
 | [T-219](T-219-회색곰우두머리추가.md) | 데이터 — **회색곰 우두머리 추가**(Lv20 · 산기슭) · 포효 · 전용 상자 · 아티팩트 038 · 해금 계정 레벨 + 2001 · 돌문 수호자 상향 · 선행 [T-220](T-220-레이드보스스킬.md) | 진우 | Resolve | 보통 | 261219 |
 | [T-225](T-225-레이드보스상자구성.md) | 데이터·서버 — **레이드 보스 상자 구성** · 골드 + 전용 재료 확정 + 등급별 아티팩트(일반~희귀 · Lv30 영웅) 합 1% · 023·039·038 Special → 등급 · [PR #181](https://github.com/JeongTaeWoong99/Windows_simulator/pull/181) | 진우 | Resolve | 보통 | 261219 |
 | [T-227](T-227-레이드보스밸런스.md) | 데이터 — **레이드 보스 밸런스** · 보수적 기준 ★2 +4 · 회색곰 62/950 · 소나무 정령 체력 2,925 · [PR #184](https://github.com/JeongTaeWoong99/Windows_simulator/pull/184) · [PR #185](https://github.com/JeongTaeWoong99/Windows_simulator/pull/185) 머지 ✅ | 진우 | Resolve | 보통 | 261219 |
-| [T-234](T-234-일감번호충돌막기.md) | 도구 — **일감 번호 충돌 막기** · 다음 번호를 모든 브랜치·워크트리·열린 PR에서 계산(`--next-id`) · PR 검사가 열린 PR끼리 번호 충돌을 잡는다 · INDEX 봇이 빠진 줄을 채운다 | 진우 | Resolve | 높음 | 261219 |
 | [T-076](T-076-성장재료소비처.md) | 기획 — 자원·캐릭터·장비를 성장 재료로 쓸지 (중복 개체의 출구) — ✅ 캐릭터 = **응축 ★** · 장비 = **분해 → 재료** (2026-10-07) · 남은 것: 자원 먹이기 · A안(산업 자원 → 장비 강화) 판단 — [T-125](archive/T-125-산업특성화.md) ✅ 끝남 · [이슈 #42](https://github.com/JeongTaeWoong99/Windows_simulator/issues/42) | 진우 | In Progress | 보통 | 261219 |
 | [T-150](T-150-발굴유물감정기획.md) | 기획 — **유적 발굴 고유 콘텐츠** · 미감정 유물 → 골드로 감정 → 보상 · 낮은 확률로 아티팩트(보유 = 계정 영구 효과) · 서버 구현까지 끝 | 진우 | In Progress | 보통 | 261219 |
 | [T-216](T-216-나침반2종정리.md) | 데이터·서버 — **나침반 2종 정리** · 1개 = 판정 1번 · 은빛 나침반 삭제 → 황금으로(마이그레이션 0018) · [PR #172](https://github.com/JeongTaeWoong99/Windows_simulator/pull/172) · 클라 실측 ✅ 2026-12-13(T-212) · [이슈 #168](https://github.com/JeongTaeWoong99/Windows_simulator/issues/168) | 진우 | Resolve | 보통 | 261219 |
@@ -85,7 +84,7 @@
 > 지금은 비어 있다. 🎨만 남은 **클라** 일감(T-031·T-015·T-052·T-039)은 [`art/`](art/README.md)로, T-051은 [`later/`](later/README.md)로 옮겼다(2026-09-28).
 > 나머지 🎨는 항목 하나로 다른 일감 안에 산다 — 지금은 없다(T-033 연출 2026-10-09 끝).
 
-> 끝난 일감 194건은 [`archive/README.md`](archive/README.md)에 있다.
+> 끝난 일감 195건은 [`archive/README.md`](archive/README.md)에 있다.
 
 ---
 
