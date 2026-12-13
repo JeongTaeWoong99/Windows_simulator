@@ -162,5 +162,19 @@
     "ItemTIDs": [],
     "ItemCounts": [],
     "Description": "레이드 Lv40 보스 · 조건을 채우면 자동 해금 (T-229)"
+  },
+  {
+    "UnlockTID": 2005,
+    "Name": "황금 탐욕의 두더지 군주",
+    "Gold": 0,
+    "AccountLevel": 50,
+    "BuildingTID": 0,
+    "BuildingLevel": 0,
+    "RequiredUnlockTIDs": [
+      2001
+    ],
+    "ItemTIDs": [],
+    "ItemCounts": [],
+    "Description": "레이드 Lv50 보스 · 조건을 채우면 자동 해금 (T-231)"
   }
 ]

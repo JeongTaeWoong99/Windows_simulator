@@ -265,6 +265,26 @@
     "EN": "Bat Wing Oil Lamp"
   },
   {
+    "Key": "Artifact.54.Name",
+    "KR": "흙 묻은 금 조각",
+    "EN": "Dirt-Caked Gold Nugget"
+  },
+  {
+    "Key": "Artifact.55.Name",
+    "KR": "두더지 발톱 곡괭이",
+    "EN": "Mole Claw Pickaxe"
+  },
+  {
+    "Key": "Artifact.56.Name",
+    "KR": "군주의 금 이빨",
+    "EN": "Lord's Gold Tooth"
+  },
+  {
+    "Key": "Artifact.57.Name",
+    "KR": "탐욕의 금 왕관",
+    "EN": "Crown of Greed"
+  },
+  {
     "Key": "Building.1.Name",
     "KR": "관리소",
     "EN": "Office"
@@ -7920,6 +7940,11 @@
     "EN": "Mine Bat Lord Chest"
   },
   {
+    "Key": "GachaInfo.41.Name",
+    "KR": "황금 탐욕의 두더지 군주 상자",
+    "EN": "Golden Greed Mole Lord Chest"
+  },
+  {
     "Key": "Industry.Farming.Name",
     "KR": "농사",
     "EN": "Farming"
@@ -10350,6 +10375,26 @@
     "EN": "A material obtained only from the Mine Bat Lord raid."
   },
   {
+    "Key": "Item.100095.Name",
+    "KR": "황금 탐욕의 두더지 군주 상자",
+    "EN": "Golden Greed Mole Lord Chest"
+  },
+  {
+    "Key": "Item.100095.Tooltip",
+    "KR": "골드와 보스 재료를 받고 낮은 확률로 아티팩트를 얻는다.",
+    "EN": "Grants gold and a boss material, with a small chance of an artifact."
+  },
+  {
+    "Key": "Item.100096.Name",
+    "KR": "두더지 금니 조각",
+    "EN": "Mole Gold Tooth Shard"
+  },
+  {
+    "Key": "Item.100096.Tooltip",
+    "KR": "황금 탐욕의 두더지 군주 레이드에서만 얻는 재료.",
+    "EN": "A material obtained only from the Golden Greed Mole Lord raid."
+  },
+  {
     "Key": "Item.100061.Name",
     "KR": "흙 묻은 유물",
     "EN": "Muddy Relic"
@@ -10560,6 +10605,11 @@
     "EN": "Mine Bat Lord"
   },
   {
+    "Key": "RaidBoss.5.Name",
+    "KR": "황금 탐욕의 두더지 군주",
+    "EN": "Golden Greed Mole Lord"
+  },
+  {
     "Key": "Skill.1.Name",
     "KR": "포효",
     "EN": "Roar"
@@ -10568,6 +10618,11 @@
     "Key": "Skill.2.Name",
     "KR": "흡혈",
     "EN": "Life Steal"
+  },
+  {
+    "Key": "Skill.3.Name",
+    "KR": "땅굴 기습",
+    "EN": "Burrow Ambush"
   },
   {
     "Key": "Unlock.1002.Name",
@@ -10628,6 +10683,11 @@
     "Key": "Unlock.2004.Name",
     "KR": "갱도 박쥐 군주",
     "EN": "Mine Bat Lord"
+  },
+  {
+    "Key": "Unlock.2005.Name",
+    "KR": "황금 탐욕의 두더지 군주",
+    "EN": "Golden Greed Mole Lord"
   },
   {
     "Key": "UserTrait.101.Name",
