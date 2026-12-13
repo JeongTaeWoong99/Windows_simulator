@@ -148,5 +148,19 @@
     "ItemTIDs": [],
     "ItemCounts": [],
     "Description": "레이드 Lv30 보스 · 조건을 채우면 자동 해금 (T-223)"
+  },
+  {
+    "UnlockTID": 2004,
+    "Name": "갱도 박쥐 군주",
+    "Gold": 0,
+    "AccountLevel": 40,
+    "BuildingTID": 0,
+    "BuildingLevel": 0,
+    "RequiredUnlockTIDs": [
+      2001
+    ],
+    "ItemTIDs": [],
+    "ItemCounts": [],
+    "Description": "레이드 Lv40 보스 · 조건을 채우면 자동 해금 (T-229)"
   }
 ]

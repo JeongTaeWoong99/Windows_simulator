@@ -55,7 +55,7 @@ public class RaidBattleSimulatorTest
     [InlineData(4)]
     public void 편성은_한_명부터_세_명까지만_허용한다(int size)
     {
-        RaidFighterStats[] party = Enumerable.Repeat(new RaidFighterStats(1, 1, 1_000), size).ToArray();
+        RaidFighter[] party = Enumerable.Repeat(new RaidFighter(1, 1, 1_000), size).ToArray();
 
         Should.Throw<ArgumentOutOfRangeException>(() => RaidBattleSimulator.Simulate(party, new(1, 1, 1_000)));
     }
