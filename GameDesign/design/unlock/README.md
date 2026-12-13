@@ -3,7 +3,7 @@
 > 상위 문서: [`게임기획코어.md`](../게임기획코어.md)
 > 상태: **골격·데이터 확정 · 작업슬롯(T-038) 서버 완료 · 계정 레벨 서버 완료 · 특성·건물은 해금을 쓰지 않는다(T-108 · T-183)**
 > **바뀌면 갱신:** [`거래`](../trade/README.md) · [`건물`](../building/README.md) · [`게임UI`](../ui/README.md) · [`게임기획코어`](../게임기획코어.md) · [`산업레벨`](../gathering/산업레벨.md) · [`자원채취`](../gathering/README.md)
->   [`작업슬롯`](../workslot/README.md) · [`특성`](../trait/README.md)
+>   [`작업슬롯`](../workslot/README.md) · [`특성`](../trait/README.md) · [`레이드`](../raid/README.md) · [`숙소`](../building/숙소.md)
 
 **"아직 못 하는 것"을 여는 규칙 하나.** 작업슬롯·특성 액티브처럼 콘텐츠마다 따로 있던
 해금을 **한 표(`UnlockTable`)와 한 행동(해금 요청)** 으로 모은다. 콘텐츠는 늘어나도 해금 규칙은 늘지 않는다.
@@ -129,6 +129,7 @@ UnlockTable (엑셀)                     콘텐츠 테이블 (엑셀)
 | `AccountLevel` | int | 계정 레벨이 **이 이상**이다 (차감 없음) | `0` |
 | `RequiredUnlockTIDs` | int[] | 이 해금들이 **전부 열려 있다** — 선행. 쉼표 구분 | 빈 셀 |
 | `ItemTIDs` · `ItemCounts` | int[] · int[] | 이 자원을 이 수량만큼 **낸다** (차감). 두 배열이 짝이고 **적힌 종을 전부** 낸다 — 지불 수단이 아니라 함께 내는 조건이다 (2026-10-16 · T-166) | 빈 셀 |
+| `BuildingTID` · `BuildingLevel` (가칭) | int · int | 이 건물의 레벨이 **이 이상**이다 (차감 없음). 첫 사용 = 레이드 해금(숙소) (2026-12-13) — ❌ 미구현 ([T-222](../../../tasks/T-222-레이드해금숙소레벨.md)) | `0` |
 
 - **지불 컬럼끼리는 OR, 나머지와는 AND (2026-09-16).** 지불 컬럼이 둘 이상 적혀 있으면 유저가 **하나를 골라** 낸다(지금은 `Gold` 하나뿐 — 다이아는 2026-09-28 폐지).
   그래서 요청에 재화 선택이 실린다: `C_UnlockRequest{UnlockTID, Currency}`. 지불 컬럼이 하나뿐이면 그것만 유효하고, 값이 0인 재화를 고르면 거절한다.
@@ -152,7 +153,7 @@ UnlockTable (엑셀)                     콘텐츠 테이블 (엑셀)
 | **특성 (건물 트리 노드)** | — (`UserTraitTable.RequiredTraitTIDs`) | 해금을 쓰지 않는다 — 앞 노드 최대 레벨 + 건물 포인트 | ✅ 서버 (2026-10-28, T-183) · ❌ 클라 UI (#75) |
 | **특성 액티브** | `UserTraitTable` (미작성) | 계정 레벨 | ❌ 미착수 |
 | **건물 레벨** | — (`BuildingLevelTable`) | 해금을 쓰지 않는다 — 골드 + 자원 · 계정 레벨 상한 | ✅ 서버 (2026-10-28, T-183) · ❌ 클라 UI (#75) → [건물](../building/README.md) 3장 |
-| **레이드** | `RaidBossTable.UnlockTID` | 첫 보스(2001)는 첫 접속 시 자동 해금 · 후속 보스는 보스마다 행(계정 레벨 · 선행 2001) — 비용 없는 레이드 해금은 조건을 채우면 서버가 자동으로 연다(로그인 · 계정 레벨업 · T-223) | 서버 구현 · 클라 대기 → [레이드](../raid/README.md) |
+| **레이드** | `RaidBossTable.UnlockTID` | 레이드 해금(2001) = **숙소 Lv N**(N 미정) · 후속 보스는 보스마다 행(계정 레벨 · 선행 2001) — 비용 없는 레이드 해금은 조건을 채우면 서버가 자동으로 연다(로그인 · 계정 레벨업 · [T-223](../../../tasks/T-223-백년소나무정령추가.md) ✅) | ❌ 미구현 ([T-222](../../../tasks/T-222-레이드해금숙소레벨.md)) — 지금은 레이드에 들어올 때 자동 해금 → [레이드](../raid/README.md) |
 | 거래소 · 상점 개방 | — | 미정 | ❌ 기획 없음 |
 
 ### 4.1 작업슬롯 — 첫 구현
@@ -205,6 +206,7 @@ UnlockTable (엑셀)                     콘텐츠 테이블 (엑셀)
 | `RequiredUnlockTIDs` | int[] (`Ref UnlockTable.UnlockTID?`) | 선행 해금. 빈 셀 = 없음 |
 | `ItemTIDs` | int[] (`Ref ItemTable.ItemTID?`) | 자원 비용 — 낼 아이템. 빈 셀 = 없음 |
 | `ItemCounts` | int[] | `ItemTIDs`와 같은 순서의 수량. 개수가 다르면 기동 실패 |
+| `BuildingTID` · `BuildingLevel` (가칭) | int (`Ref BuildingTable.BuildingTID?`) · int (Min 0) | 건물 레벨 조건. `0` = 없음 — ❌ 미구현 ([T-222](../../../tasks/T-222-레이드해금숙소레벨.md)) |
 | `Description` | string | 기획 메모 (로직 미사용) |
 
 ### 5.2 `WorkSlotTable` (`WorkSlot.xlsx`)
