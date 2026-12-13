@@ -1,6 +1,6 @@
 # Raid 폴더 규칙
 
-> 최종 업데이트: 2026-12-14 (잠긴 보스 미리 보기 · 물약 칸과 마심 연출 · 흡혈 · 땅굴 기습 · 재생 배수 `Pace` · 보스 5종) · 2026-12-13 (보상 2열 · 스킬 이름 · 이름표 높이 · 잠금 조건 문구 · 보스 3종 그림) · 2026-12-13 (전체 공격 묶기 · 승리 창 보스 줄 뺌 · 그림 없는 보스는 실루엣) · 2026-12-13 (전투 재생 — 아군은 다 같이 · 남은 시간은 한 속도로) · 2026-12-13 (처음 만듦 — 보스 선택 · 편성 · 전투 재생 · 결과 · 이슈 #136 · T-218)
+> 최종 업데이트: 2026-12-14 (전투 물약 칸 · 회복 이펙트 · 보스전 소리 · 겹침 순서 · 파티 능력치 3칸) · 2026-12-14 (잠긴 보스 미리 보기 · 물약 칸과 마심 연출 · 흡혈 · 땅굴 기습 · 재생 배수 `Pace` · 보스 5종) · 2026-12-13 (보상 2열 · 스킬 이름 · 이름표 높이 · 잠금 조건 문구 · 보스 3종 그림) · 2026-12-13 (전체 공격 묶기 · 승리 창 보스 줄 뺌 · 그림 없는 보스는 실루엣) · 2026-12-13 (전투 재생 — 아군은 다 같이 · 남은 시간은 한 속도로) · 2026-12-13 (처음 만듦 — 보스 선택 · 편성 · 전투 재생 · 결과 · 이슈 #136 · T-218)
 
 **`#Raid Canvas` — 레이드 화면. 마을·경매장·아티팩트와 같은 자리(3열 가운데 띠 · 화면 전체 차단)에 뜬다.**
 하단 메뉴 맨 오른쪽 [레이드]로 열고 안쪽 [X]·판 밖 차단막으로 닫는다. 넷 중 하나만 열린다(`UIManager`).
@@ -12,10 +12,10 @@
 | `RaidHeaderPresenter/` | 머리 줄 — 제목 · 도움말 · 도전권 3칸 · 충전까지 남은 시간 · [X] |
 | `RaidBossListPresenter/` | 왼쪽 — 보스 줄(`RaidBossRowView`). 잠긴 보스도 나온다(덮개 + 자물쇠 + 여는 조건) |
 | `RaidBossDetailPresenter/` | 가운데 — 보스 그림(`RaidBossPortraitView`) · 능력치 · 보상 줄(`RaidRewardRowView`) |
-| `RaidPartyPanelPresenter/` | 오른쪽 — 저장된 편성(`RaidPartySlotView`) · [편성] · [도전]. **도전 요청은 여기서만 보낸다** |
+| `RaidPartyPanelPresenter/` | 오른쪽 — 저장된 편성(`RaidPartySlotView`) · 능력치 3칸(공격력 · 체력 · 초당 피해) · [편성] · [도전]. **도전 요청은 여기서만 보낸다** |
 | `RaidPotionPresenter/` | 오른쪽 — 가져갈 물약 칸(`RaidPotionSlotView` · − 개수 +) · 언제 마시는지 한 줄 |
 | `RaidPartyEditPresenter/` | 편성 창 — 자리 3개(`RaidPartyEditSlotView`) · 보유 캐릭터 줄(`RaidRosterRowView`) · [확인] |
-| `RaidBattlePresenter/` | 전투 — 시계(`RaidBattlePresenter`) · 무대(`RaidBattleStage`) · 기록 정리(`RaidBattleTimeline`) · 배우 · 피해 숫자 · 파티 카드 |
+| `RaidBattlePresenter/` | 전투 — 시계(`RaidBattlePresenter`) · 무대(`RaidBattleStage`) · 기록 정리(`RaidBattleTimeline`) · 배우 · 피해 숫자 · 파티 카드 · 물약 칸(`RaidBattlePotionView` — 오른쪽 아래) |
 | `RaidResultPresenter/` | 결과 창 — 승패 · 캐릭터별 집계(`RaidResultRowView`) · 보상 안내 · [다시 도전] |
 | `RaidArtView.cs` · `RaidHealthBarView.cs` · `RaidText.cs` | 무대 그림을 이름으로 걸기 · 체력 막대 · 글자 서식 |
 
@@ -46,6 +46,8 @@
 - 서버에는 개수를 저장하는 칸이 없어 도전할 때마다 보낸다. 고른 수는 `PlayerPrefs`(`Raid.Potion.<물약 TID>`)에 두고,
   보낼 때 보유량 · 상한에 맞춰 줄인다(`PotionsToBring`) — 다 써 버린 물약이 상한을 차지하지 않는다.
 - 상한 = `RaidPotionBaseCap` + 숙소 노드 403, 기준 = `RaidPotionThresholdPermille` + 숙소 노드 404 + 아티팩트.
+- 전투 중에는 오른쪽 아래 물약 칸이 **남은 수 / 가져간 수**를 보여 준다 — 다 마신 물약은 흐려진다. 하나도 안 가져갔으면 칸이 없다.
+- 마신 순간은 네 군데에 함께 나온다 — 몸의 초록 이펙트(`fx/raid/raid_heal_*`) · 초록 숫자 · 파티 카드 번쩍 · 소리. 숫자만으로는 마신 줄 몰랐다(2026-12-14 사용자).
 - 물약은 인벤토리에서 쓸 수 없다(`ItemUseLabel.IsRaidOnly`) — 누르면 레이드에서 쓰라고 안내한다.
 
 ## 편성 창
@@ -74,6 +76,8 @@
 - **보스 스킬 이름**은 맞기 전, 몸을 움직이기 시작할 때 머리 위에 뜬다(`ShowSkillNames` · `RaidHitInfo.SkillTID`). 전체 공격은 한 번만 띄운다.
 - **흡혈**(박쥐 군주)은 때린 순간, **물약**은 맞고 240ms 뒤(`SipMs`)에 초록 숫자로 뜬다 — 피해 숫자를 먼저 읽게 한다.
 - **땅굴 기습**(두더지 군주 · `SkillTable` 3)은 달려가지 않고 땅속으로 들어가 앞에서 솟는다. 연출 구분이 데이터에 없어 스킬 번호로 본다.
+- **겹침 순서는 발 높이(Y)를 따른다** — 보스와 같은 높이이거나 더 아래에 선 캐릭터는 보스 앞, 위에 선 캐릭터는 뒤다(2026-12-14 사용자).
+- **소리** — 시작 · 아군 타격 · 보스 타격 · 스킬 예고 · 물약 · 쓰러짐 · 승패. 목록은 [`Audio 규칙.md`](<../../Audio/Audio 규칙.md>) 3장.
 - 원거리 공격 구분은 데이터에 없다 — 나머지는 모두 다가가서 때린다.
 
 ## 결과 창

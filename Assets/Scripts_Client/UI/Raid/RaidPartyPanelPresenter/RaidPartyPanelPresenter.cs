@@ -10,8 +10,20 @@ using CharacterInfo = MikaProtocol.CharacterInfo; // UnityEngine에도 같은 �
 public class RaidPartyPanelPresenter : MonoBehaviour
 {
     [CenterHeader("편성")]
-    [SerializeField, Tooltip("편성 전체의 합 — '공격력 n · 체력 n · 초당 피해 약 n'")]
-    private TMP_Text summaryText = null!;
+    [SerializeField, Tooltip("능력치 세 칸의 줄 — 편성이 비면 끄고 'emptyText'를 켠다")]
+    private GameObject statRow = null!;
+
+    [SerializeField, Tooltip("편성 전체의 공격력 합")]
+    private TMP_Text attackText = null!;
+
+    [SerializeField, Tooltip("편성 전체의 체력 합")]
+    private TMP_Text healthText = null!;
+
+    [SerializeField, Tooltip("편성 전체의 초당 피해 합")]
+    private TMP_Text dpsText = null!;
+
+    [SerializeField, Tooltip("편성이 비었을 때의 안내")]
+    private TMP_Text emptyText = null!;
 
     [SerializeField, Tooltip("편성 칸 3개 — 왼쪽이 1번(맨 앞)")]
     private RaidPartySlotView[] slots = null!;
@@ -46,7 +58,11 @@ public class RaidPartyPanelPresenter : MonoBehaviour
     // 참조 확보 → 구독 → 배선 → 초기화 순서로 진행한다 (클라 공통 규약)
     private void Start()
     {
-        this.RequireRef(summaryText,     nameof(summaryText));
+        this.RequireRef(statRow,         nameof(statRow));
+        this.RequireRef(attackText,      nameof(attackText));
+        this.RequireRef(healthText,      nameof(healthText));
+        this.RequireRef(dpsText,         nameof(dpsText));
+        this.RequireRef(emptyText,       nameof(emptyText));
         this.RequireRef(editButton,      nameof(editButton));
         this.RequireRef(noticeText,      nameof(noticeText));
         this.RequireRef(challengeButton, nameof(challengeButton));
@@ -154,7 +170,15 @@ public class RaidPartyPanelPresenter : MonoBehaviour
                           $"{Lang.Format("UI.Raid.Order", i + 1)} {_data.GetCharacterName(party[i])}");
         }
 
-        summaryText.text = party.Count > 0 ? RaidText.PartySummary(attack, health, dps) : Lang.Get("UI.Raid.PartyEmpty");
+        bool hasParty = party.Count > 0;
+
+        statRow.SetActive(hasParty);
+        emptyText.gameObject.SetActive(!hasParty);
+
+        attackText.text = $"{attack:N0}";
+        healthText.text = $"{health:N0}";
+        dpsText.text    = $"{dps:N1}";
+        emptyText.text  = Lang.Get("UI.Raid.PartyEmpty");
 
         string? blocked = _raid.BlockedReason();
 

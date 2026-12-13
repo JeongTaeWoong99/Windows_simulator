@@ -98,6 +98,9 @@ public class TraitPresenter : MonoBehaviour
     // 그 요청의 특성 — 성공하면 이 칸을 번쩍인다
     private int _learningTid;
 
+    // 보낸 요청 중 응답을 기다리는 수 — 서버는 요청 하나에 1레벨만 올려, 여러 레벨은 그 수만큼 보낸다.
+    private int _learnPending;
+
     // 이 건물의 트리로 화면을 켠다 ('OutpostBuildingPresenter'가 호출).
     public void Show(int buildingTid)
     {
@@ -632,8 +635,9 @@ public class TraitPresenter : MonoBehaviour
         Redraw();
     }
 
-    // [레벨 올리기]를 눌렀다 — 고른 특성을 1레벨 올린다 (confirmButton.onClick).
+    // [레벨 올리기]를 눌렀다 — 고른 특성을 올린다 (confirmButton.onClick).
     //
+    // 2레벨 이상 올릴 수 있으면 몇 레벨인지 묻고, 1레벨뿐이면 확인만 받는다 (2026-12-14 사용자 — 1레벨마다 확인이 번거롭다).
     // 순서는 서버 판정과 같다 — 최대 레벨 → 앞 노드 → 포인트.
     // ※ 클라 판정은 안내일 뿐이다. 통과해도 서버가 다시 검사한다(게임기획코어 P4).
     private void OnConfirmClicked()
@@ -664,22 +668,38 @@ public class TraitPresenter : MonoBehaviour
             return;
         }
 
-        if (_data.GetBuildingPoints(_buildingTid) < trait.TraitPoint)
+        int points = _data.GetBuildingPoints(_buildingTid);
+
+        if (points < trait.TraitPoint)
         {
             _wait.RaiseRefusal(Lang.Format("UI.Trait.NotEnoughPoints", trait.TraitPoint));
 
             return;
         }
 
-        _ui.AskConfirm(Lang.Format("UI.Trait.ConfirmLearn", trait.TraitPoint, Loc.Get(trait.NameLocKey), level + 1),
-                       () => RequestLearn(trait.UserTraitTID));
+        string name     = Loc.Get(trait.NameLocKey);
+        int    maxCount = Mathf.Min(trait.MaxLevel - level, points / trait.TraitPoint);
+
+        if (maxCount > 1)
+        {
+            _ui.AskAmount(name, maxCount, Lang.Get("UI.Trait.AskLevels"),
+                          count => RequestLearn(trait.UserTraitTID, count),
+                          count => Lang.Format("UI.Trait.LearnPreview", level, level + count, DescribeEffect(trait, level + count), trait.TraitPoint * count),
+                          initial: 1);
+
+            return;
+        }
+
+        _ui.AskConfirm(Lang.Format("UI.Trait.ConfirmLearn", trait.TraitPoint, name, level + 1),
+                       () => RequestLearn(trait.UserTraitTID, 1));
     }
 
-    // 레벨 올리기 요청을 보내고 응답을 기다린다 (확인 팝업 콜백).
+    // 레벨 올리기 요청을 레벨 수만큼 보내고 응답을 기다린다 (확인 · 수량 팝업 콜백).
     //
+    // 서버는 받은 순서대로 1레벨씩 올린다 — 중간에 하나가 거절되면 거기까지만 오른다. 대기 표시는 전체에 하나다.
     // 결과는 'OnTraitLearnCompleted'가 받는다. 레벨은 응답('S_UserTraitLearnResponse.Level')
     // → 'TraitsChanged' → 'Redraw'가 바꾼다.
-    private void RequestLearn(int userTraitTid)
+    private void RequestLearn(int userTraitTid, int count)
     {
         // 로그인 전에 보내면 서버가 응답 없이 버린다 — 'WorkStationSelectPresenter.CanSend'와 같은 이유
         if (!_data.IsLoggedIn)
@@ -689,11 +709,16 @@ public class TraitPresenter : MonoBehaviour
             return;
         }
 
-        ClientLogger.Info(ClientLogger.Send, $"특성 레벨 올리기 요청 — {userTraitTid}");
+        ClientLogger.Info(ClientLogger.Send, $"특성 레벨 올리기 요청 — {userTraitTid} × {count}");
 
-        NetworkManager.Instance.Send(new C_UserTraitLearnRequest { UserTraitTID = userTraitTid });
-        _learningTid = userTraitTid;
-        _learnWait   = _wait.Begin(Lang.Get("UI.Trait.WaitLearn"), onClosed: () => _learnWait = null);
+        for (int i = 0; i < count; i++)
+        {
+            NetworkManager.Instance.Send(new C_UserTraitLearnRequest { UserTraitTID = userTraitTid });
+        }
+
+        _learningTid  = userTraitTid;
+        _learnPending = count;
+        _learnWait    = _wait.Begin(Lang.Get("UI.Trait.WaitLearn"), onClosed: () => _learnWait = null);
     }
 
     // 레벨 올리기 결과 (PlayerDataModel.TraitLearnCompleted 구독).
@@ -708,6 +733,13 @@ public class TraitPresenter : MonoBehaviour
 
         if (success)
         {
+            _learnPending--;
+
+            if (_learnPending > 0)
+            {
+                return; // 남은 레벨의 응답이 이어서 온다 — 번쩍임과 소리는 마지막에 한 번만
+            }
+
             _learnWait.Succeed();
             FindNode(_learningTid)?.PlayLevelUp();
             Services.Get<SoundManager>().PlaySfx(Sounds.LevelUp);

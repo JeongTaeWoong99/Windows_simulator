@@ -2,7 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// 전투 무대의 배우 하나 — 그림자 · 몸 · 공격 이펙트 · 맞은 자리 이펙트 · 머리 위 이름과 체력.
+// 전투 무대의 배우 하나 — 그림자 · 몸 · 공격 이펙트 · 맞은 자리 · 회복 이펙트 · 머리 위 이름과 체력.
 // 어디에 어떤 자세로 있을지는 'RaidBattleStage'가 매 프레임 정해 넘긴다 — 이 View는 시간을 모른다.
 //
 // ■ 피벗은 발이다 — 루트의 자리가 곧 발 자리라, 깊이에 따라 크기가 바뀌어도 땅에서 뜨지 않는다.
@@ -25,6 +25,9 @@ public class RaidActorView : MonoBehaviour
 
     [SerializeField, Tooltip("맞은 자리 이펙트 — 몸 가운데")]
     private Image hitFx = null!;
+
+    [SerializeField, Tooltip("물약 회복 이펙트 — 몸 가운데, 몸보다 앞")]
+    private Image healFx = null!;
 
     [SerializeField, Tooltip("발밑 그림자")]
     private RectTransform shadow = null!;
@@ -58,6 +61,7 @@ public class RaidActorView : MonoBehaviour
         this.RequireRef(body,      nameof(body));
         this.RequireRef(attackFx,  nameof(attackFx));
         this.RequireRef(hitFx,     nameof(hitFx));
+        this.RequireRef(healFx,    nameof(healFx));
         this.RequireRef(shadow,    nameof(shadow));
         this.RequireRef(overhead,  nameof(overhead));
         this.RequireRef(nameText,  nameof(nameText));
@@ -84,6 +88,7 @@ public class RaidActorView : MonoBehaviour
         SetFallen(0f, 1f);
         SetSunk(0f);
         SetHitFx(null, 1f);
+        SetHealFx(null, 1f);
     }
 
     public void SetHealth(float ratio, bool instant = false) => healthBar.Set(ratio, instant);
@@ -108,15 +113,10 @@ public class RaidActorView : MonoBehaviour
     }
 
     // 맞은 자리 이펙트. null이면 끈다. 'scale'은 그림 한 점의 배율.
-    public void SetHitFx(Sprite? sprite, float scale)
-    {
-        Draw(hitFx, sprite, scale);
+    public void SetHitFx(Sprite? sprite, float scale) => DrawOnBody(hitFx, sprite, scale);
 
-        if (sprite != null)
-        {
-            hitFx.rectTransform.anchoredPosition = new Vector2(0f, _bodyHeight * 0.5f);
-        }
-    }
+    // 물약 회복 이펙트. null이면 끈다. 'scale'은 그림 한 점의 배율.
+    public void SetHealFx(Sprite? sprite, float scale) => DrawOnBody(healFx, sprite, scale);
 
     // 쓰러진 정도 — 기울기(도)와 남은 진하기. 조금이라도 쓰러졌으면 머리 위 이름을 끈다.
     public void SetFallen(float tiltDegrees, float alpha)
@@ -155,6 +155,16 @@ public class RaidActorView : MonoBehaviour
         if (overhead.gameObject.activeSelf != shown)
         {
             overhead.gameObject.SetActive(shown);
+        }
+    }
+
+    private void DrawOnBody(Image image, Sprite? sprite, float scale)
+    {
+        Draw(image, sprite, scale);
+
+        if (sprite != null)
+        {
+            image.rectTransform.anchoredPosition = new Vector2(0f, _bodyHeight * 0.5f);
         }
     }
 

@@ -478,10 +478,11 @@ public class UIManager : MonoService<UIManager>
         amountInput.Open(itemId, maxCount, question, onConfirm, preview);
     }
 
-    // 자원이 아닌 것(아티팩트)의 수량을 묻는다 — 이름을 직접 넘긴다.
-    public void AskAmount(string subject, int maxCount, string question, Action<int> onConfirm, Func<int, string>? preview = null)
+    // 자원이 아닌 것(아티팩트 · 특성 레벨)의 수량을 묻는다 — 이름을 직접 넘긴다.
+    //   initial : 처음 채울 수량. 비우면 최대치다
+    public void AskAmount(string subject, int maxCount, string question, Action<int> onConfirm, Func<int, string>? preview = null, int? initial = null)
     {
-        amountInput.Open(subject, maxCount, question, onConfirm, preview);
+        amountInput.Open(subject, maxCount, question, onConfirm, preview, initial);
     }
 
     // 예/아니오를 묻고, 확인을 누르면 'onConfirm'을 부른다 (취소면 부르지 않는다).

@@ -21,6 +21,7 @@ public class RaidBattlePresenter : MonoBehaviour
     private const float OutroMs       = 700f;  // 마지막 공격이 제자리로 돌아온 뒤, 결과 창까지
     private const float MaxStepMs     = 100f;  // 한 프레임에 이보다 많이 건너뛰지 않는다 — 창을 끌거나 멈췄다 돌아와도 이어서 보인다
     private const int   LastSecondsMs = 10_000;
+    private const float HitSoundGap   = 0.06f; // 타격 소리 사이의 최소 간격(초) — 전체 공격 · 빨리 감기에서 같은 소리가 겹쳐 커지지 않게
 
     private static readonly int[] Speeds = { 1, 2, 3 };
 
@@ -48,6 +49,9 @@ public class RaidBattlePresenter : MonoBehaviour
     [SerializeField, Tooltip("파티 카드 3개 — 왼쪽이 1번")]
     private RaidPartyCardView[] cards = null!;
 
+    [SerializeField, Tooltip("오른쪽 아래 — 가져온 물약과 남은 수")]
+    private RaidBattlePotionView potions = null!;
+
     [CenterHeader("시작 연출 · 결과")]
     [SerializeField, Tooltip("시작할 때 무대를 덮는 어두운 막과 보스 이름")]
     private CanvasGroup intro = null!;
@@ -74,6 +78,8 @@ public class RaidBattlePresenter : MonoBehaviour
     private int  _speed = 1; // 앱을 켜 둔 동안 유지한다 — 다음 전투도 고른 배속으로
     private int  _shownTenths;
     private bool _isWired;
+
+    private float _nextHitSoundTime;
 
     public bool IsOpen => gameObject.activeSelf;
 
@@ -123,6 +129,7 @@ public class RaidBattlePresenter : MonoBehaviour
         this.RequireRef(bossNameText,   nameof(bossNameText));
         this.RequireRef(bossHealthText, nameof(bossHealthText));
         this.RequireRef(bossHealthBar,  nameof(bossHealthBar));
+        this.RequireRef(potions,        nameof(potions));
         this.RequireRef(intro,          nameof(intro));
         this.RequireRef(introNameText,  nameof(introNameText));
         this.RequireRef(result,         nameof(result));
@@ -137,6 +144,7 @@ public class RaidBattlePresenter : MonoBehaviour
             speedButtons[i].onClick.AddListener(() => SetSpeed(speed));
         }
 
+        stage.SkillStarted    += () => _sound.PlaySfx(Sounds.RaidSkill);
         result.Closed         += Close;
         result.RetryRequested += () => RetryRequested?.Invoke();
 
@@ -167,6 +175,7 @@ public class RaidBattlePresenter : MonoBehaviour
     {
         stage.Setup(_battle, timeline, _data);
         SetupHud();
+        _sound.PlaySfx(Sounds.RaidStart);
 
         float end     = timeline.EndMs + OutroMs;
         int   nextAct = 0;
@@ -193,11 +202,7 @@ public class RaidBattlePresenter : MonoBehaviour
             await UniTask.NextFrame(ct);
         }
 
-        if (_battle.Outcome == ERaidBattleOutcome.Victory)
-        {
-            _sound.PlaySfx(Sounds.RewardChime);
-        }
-
+        _sound.PlaySfx(_battle.Outcome == ERaidBattleOutcome.Victory ? Sounds.RaidVictory : Sounds.RaidDefeat);
         result.Show(_battle, timeline);
     }
 
@@ -210,6 +215,7 @@ public class RaidBattlePresenter : MonoBehaviour
         RaidHitInfo hit = act.Hit;
 
         stage.OnHit(act, speed);
+        PlayHitSound(hit, bossIndex);
         DrawHealth(hit.TargetIndex, hit.TargetHealth, bossIndex);
 
         if (hit.AttackerHeal > 0)
@@ -218,11 +224,35 @@ public class RaidBattlePresenter : MonoBehaviour
         }
     }
 
-    // 물약 하나 — 무대의 회복 숫자와 파티 카드 (마시는 것은 아군뿐이다)
+    // 쓰러뜨린 타격은 쓰러지는 소리까지, 나머지는 때리는 소리만
+    private void PlayHitSound(RaidHitInfo hit, int bossIndex)
+    {
+        if (Time.unscaledTime >= _nextHitSoundTime)
+        {
+            _nextHitSoundTime = Time.unscaledTime + HitSoundGap;
+            _sound.PlaySfx(hit.AttackerIndex == bossIndex ? Sounds.RaidBossHit : Sounds.RaidHit);
+        }
+
+        if (hit.TargetHealth <= 0)
+        {
+            _sound.PlaySfx(hit.TargetIndex == bossIndex ? Sounds.RaidBossDown : Sounds.RaidAllyDown);
+        }
+    }
+
+    // 물약 하나 — 무대의 회복 이펙트 · 파티 카드 · 남은 물약 (마시는 것은 아군뿐이다)
     private void ApplySip(in RaidSip sip, float speed)
     {
+        int index = sip.Use.TargetIndex;
+
         stage.OnSip(sip, speed);
-        DrawHealth(sip.Use.TargetIndex, sip.Use.TargetHealth, _battle.Party.Count);
+        DrawHealth(index, sip.Use.TargetHealth, _battle.Party.Count);
+        potions.Use(sip.Use.ItemTID);
+        _sound.PlaySfx(Sounds.RaidHeal);
+
+        if (index < cards.Length)
+        {
+            cards[index].PlayHeal();
+        }
     }
 
     // 배우 하나의 남은 체력 — 보스는 위쪽 막대, 아군은 아래 카드
@@ -244,7 +274,8 @@ public class RaidBattlePresenter : MonoBehaviour
 
     private void SetupHud()
     {
-        RaidBossInfo? boss = Services.Get<RaidModel>().FindBoss(_battle.BossTID);
+        RaidModel     raid = Services.Get<RaidModel>();
+        RaidBossInfo? boss = raid.FindBoss(_battle.BossTID);
         string        name = RaidModel.BossName(_battle.BossTID);
 
         bossNameText.text  = boss != null ? $"{name}  Lv.{boss.Level}" : name;
@@ -252,6 +283,7 @@ public class RaidBattlePresenter : MonoBehaviour
         _shownTenths       = -1;
 
         DrawBossHealth(_battle.BossInitialHealth, instant: true);
+        potions.Bind(raid.BroughtPotions);
 
         List<RaidParticipantInfo> party = _battle.Party;
 
