@@ -334,5 +334,23 @@
       5
     ],
     "Description": "숙소 — 최대 물약 사용 횟수 누적 가산 · 효과는 T-221 뒤 (T-224)"
+  },
+  {
+    "UserTraitTID": 404,
+    "Name": "물약 사용 기준",
+    "TraitPoint": 1,
+    "EffectType": "RaidPotionThresholdAdd",
+    "Industry": "None",
+    "EffectValue": 20,
+    "BaseLevel": 0,
+    "MaxLevel": 10,
+    "BuildingTID": 4,
+    "Column": 2,
+    "Row": 2,
+    "RequiredTraitTIDs": [
+      403
+    ],
+    "LevelValues": [],
+    "Description": "숙소 — 물약 자동 사용 기준 +2%/Lv (기본 20% → 40%) (T-221)"
   }
 ]

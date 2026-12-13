@@ -206,21 +206,5 @@
     "CostSingle": 0,
     "CostMulti": 0,
     "Description": "레이드 전용 상자 — 내용물은 RaidBossTable 참조 (T-223)"
-  },
-  {
-    "GachaInfoTID": 40,
-    "Name": "갱도 박쥐 군주 상자",
-    "CostCurrency": "None",
-    "CostSingle": 0,
-    "CostMulti": 0,
-    "Description": "레이드 전용 상자 — 내용물은 RaidBossTable 참조 (T-229)"
-  },
-  {
-    "GachaInfoTID": 41,
-    "Name": "황금 탐욕의 두더지 군주 상자",
-    "CostCurrency": "None",
-    "CostSingle": 0,
-    "CostMulti": 0,
-    "Description": "레이드 전용 상자 — 내용물은 RaidBossTable 참조 (T-231)"
   }
 ]

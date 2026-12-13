@@ -40,12 +40,49 @@ public sealed class GachaPoolCatalog : Singleton<GachaPoolCatalog>
             r.GachaId, GachaRewardType.Gold, 0, r.MinAmount, r.Weight, r.MaxAmount));
 
         // 가챠 풀의 아티팩트는 전용 보관함으로 간다. 레이드 상자는 확정 보상과 별도 추첨을 사용한다.
-        var artifacts = ToEntries(GameTable.GachaArtifactTable.All, GachaRewardType.Artifact,
-                                  r => r.GachaId, r => r.ArtifactTID, r => r.Count, r => r.Weight);
+        // 풀 안 아티팩트 행 가중치의 합이 칸 크기다 — 칸 안에서는 등급 가중치로 나눈다(T-221).
+        var artifacts = SplitArtifactSlots(ToEntries(GameTable.GachaArtifactTable.All, GachaRewardType.Artifact,
+                                                     r => r.GachaId, r => r.ArtifactTID, r => r.Count, r => r.Weight),
+                                           ArtifactSlotWeight);
 
         Load(items.Concat(characters).Concat(equips).Concat(golds).Concat(artifacts));
 
         ServerLog.Info("데이터", $"가챠 풀 {Count}개 등록 완료");
+    }
+
+    private static int ArtifactSlotWeight(int artifactTid)
+        => GameTable.ArtifactRarityTable[(int)GameTable.ArtifactTable[artifactTid].GlobalRarity].SlotWeight;
+
+    /// <summary>
+    /// 아티팩트 항목을 풀마다 칸 하나로 보고, 칸 크기(행 가중치 합)를 등급 가중치 비율로 다시 나눈다.
+    /// 나머지는 소수점이 큰 순서로 1씩 붙여 칸 크기를 정확히 지킨다.
+    /// </summary>
+    public static List<GachaEntry> SplitArtifactSlots(IEnumerable<GachaEntry> artifacts, Func<int, int> slotWeightOf)
+    {
+        var result = new List<GachaEntry>();
+        foreach (var pool in artifacts.GroupBy(e => e.GachaId))
+        {
+            var entries = pool.ToList();
+            long slot = entries.Sum(e => (long)e.Weight);
+            long[] shares = entries.Select(e => (long)slotWeightOf(e.RewardTID)).ToArray();
+            long shareSum = shares.Sum();
+            if (shareSum <= 0)
+            {
+                throw new InvalidOperationException($"아티팩트 칸 등급 가중치 합이 0이다. GachaId={pool.Key}");
+            }
+
+            long[] weights = shares.Select(share => slot * share / shareSum).ToArray();
+            long left = slot - weights.Sum();
+            foreach (int index in Enumerable.Range(0, entries.Count)
+                         .OrderByDescending(i => slot * shares[i] % shareSum).ThenBy(i => i).Take((int)left))
+            {
+                weights[index]++;
+            }
+
+            result.AddRange(entries.Select((e, i) => e with { Weight = (int)weights[i] }));
+        }
+
+        return result;
     }
 
     /// <summary>Row 목록을 한 종류의 보상 항목으로 정규화한다.</summary>

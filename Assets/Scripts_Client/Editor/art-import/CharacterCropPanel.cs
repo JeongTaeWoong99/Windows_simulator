@@ -12,7 +12,7 @@ namespace DesktopWindowControl.EditorTools
     //
     // ■ 조작
     //   상자 안을 끌면 옮긴다 · 오른쪽 위 모서리를 끌면 크기(정사각형, 왼쪽 아래 고정) · 휠은 가운데 기준 크기 ±1.
-    //   좌표는 결과 칸(224×96)의 아트 픽셀이다 — 왼쪽 아래 (0,0) · 발은 x=112.
+    //   좌표는 결과 칸(기본 224×96 · 레시피의 'cellSize')의 아트 픽셀이다 — 왼쪽 아래 (0,0) · 발은 칸 가운데.
     internal sealed class CharacterCropPanel
     {
         private enum Target
@@ -44,6 +44,9 @@ namespace DesktopWindowControl.EditorTools
         private Texture2D?               _cellTexture;
         private Texture2D?               _portraitAfter;
         private Texture2D?               _headAfter;
+
+        // 이 캐릭터의 칸 — 레시피가 넓혔으면 그 크기
+        private Vector2Int CellSize => _recipe != null ? _recipe.CellSize : ArtSpec.CharacterCell;
 
         private RectInt _portrait;
         private RectInt _head;
@@ -189,7 +192,7 @@ namespace DesktopWindowControl.EditorTools
 
         private void DrawCanvas(ArtBaker.CropSource source)
         {
-            Vector2Int cell  = ArtSpec.CharacterCell;
+            Vector2Int cell  = CellSize;
             float      width = EditorGUIUtility.currentViewWidth - 40f;
             float      scale = Mathf.Max(2f, Mathf.Floor(Mathf.Min(width / _view.width, ViewMaxHeight / _view.height)));
             Rect       outer = GUILayoutUtility.GetRect(_view.width * scale, _view.height * scale, GUILayout.ExpandWidth(false));
@@ -293,9 +296,9 @@ namespace DesktopWindowControl.EditorTools
         }
 
         // 정사각형 — 'centerOf'가 있으면 그 가운데를 지킨다
-        private static RectInt Square(int x, int y, int size, RectInt? centerOf = null)
+        private RectInt Square(int x, int y, int size, RectInt? centerOf = null)
         {
-            size = Mathf.Clamp(size, 4, ArtSpec.CharacterCell.y);
+            size = Mathf.Clamp(size, 4, CellSize.y);
 
             if (centerOf is RectInt c)
             {
@@ -307,9 +310,9 @@ namespace DesktopWindowControl.EditorTools
         }
 
         // 상자의 절반까지만 칸 밖으로 나가게 한다 — 작은 캐릭터는 자동 크롭도 발 아래로 조금 나간다(빈 곳은 투명)
-        private static RectInt Clamp(RectInt rect)
+        private RectInt Clamp(RectInt rect)
         {
-            Vector2Int cell = ArtSpec.CharacterCell;
+            Vector2Int cell = CellSize;
             int        size = Mathf.Clamp(rect.width, 4, cell.y);
             int        half = size / 2;
 

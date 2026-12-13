@@ -11,7 +11,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-// 보상 결과 팝업 — 이번에 얻은 것을 5열로 늘어놓고, 닫기를 누르면 사라진다.
+// 보상 결과 팝업 — 이번에 얻은 것을 5열(상자 개봉은 8열)로 늘어놓고, 닫기를 누르면 사라진다.
 // 칸은 인벤토리와 **공유하는** 프리팹('SlotView')이다 — 인벤토리 전용이 아니다.
 // ⚠️ 그래서 인벤토리 쪽을 고치면 이 팝업도 함께 바뀐다.
 //
@@ -61,6 +61,11 @@ public class GachaResultPresenter : MonoBehaviour, IPointerClickHandler
     private const float             StageRowWidth    = 600f; // 창의 버튼 줄과 같은 폭 — 좁으면 비용 글자가 줄어든다
     private const float             StageRowHeight   = 72f;  // 두 줄('1개 더 감정' / 비용)이 줄지 않고 들어가는 높이
 
+    // 상자 개봉 결과의 열 수 — 많이 열면 종류가 수십 가지라 5열로는 창이 화면보다 길어진다(2026-12-13 사용자).
+    // 칸 크기는 그대로 두고 창을 옆으로 넓힌다. 가챠 · 우편은 씬의 열 수 그대로다.
+    private const int   BoxColumns        = 8;
+    private const float PanelScreenMargin = 20f; // 창과 화면 위아래 사이에 남기는 틈 — 이보다 길면 창을 통째로 줄인다('FitPanel')
+
     [CenterHeader("참조")]
     [SerializeField, Tooltip("팝업 몸통의 CanvasGroup. alpha·blocksRaycasts로 표시/숨김한다(오브젝트는 끄지 않는다)")]
     private CanvasGroup group = null!;
@@ -104,6 +109,8 @@ public class GachaResultPresenter : MonoBehaviour, IPointerClickHandler
     private CancellationTokenSource? _revealCts;
     private Tween?                   _panelShake;
     private Vector2                  _panelRestPosition; // 흔들기를 끊었을 때 돌아갈 창 자리
+    private float                    _panelBaseWidth;    // 씬에 놓인 창 폭 — 씬 열 수일 때의 폭이다
+    private int                      _baseColumns;       // 씬 격자의 열 수 (가챠 · 우편)
     private bool                     _isRevealing;       // 하나씩 공개하는 중인가 — 스킵할 것이 있는가
     private float                    _backdropCloseAt;   // 차단막으로 닫을 수 있는 시각('BackdropCloseDelay')
 
@@ -160,6 +167,8 @@ public class GachaResultPresenter : MonoBehaviour, IPointerClickHandler
         CreateStageRow();
         _panelGroup        = panel.TryGetComponent(out CanvasGroup existing) ? existing : panel.gameObject.AddComponent<CanvasGroup>(); // ⚠️ '??'는 Unity의 가짜 null을 못 거른다
         _panelRestPosition = panel.anchoredPosition;
+        _panelBaseWidth    = panel.sizeDelta.x;
+        _baseColumns       = slotParent.GetComponent<GridLayoutGroup>().constraintCount;
         _slots             = new UIRowList<SlotView>(slotPrefab, slotParent, OnSlotCreated, OnSlotHide);
 
         BuildSections();
@@ -227,7 +236,7 @@ public class GachaResultPresenter : MonoBehaviour, IPointerClickHandler
     private void OnGachaCompleted(List<GachaRewardInfo> rewards)
     {
         _cellKinds.Clear();
-        Show(ToSlots(rewards, _cellKinds), Lang.Get("UI.Gacha.Source"), showCount: false, GoldOf(rewards), grouped: false);
+        Show(ToSlots(rewards, _cellKinds), Lang.Get("UI.Gacha.Source"), showCount: false, GoldOf(rewards), grouped: false, _baseColumns);
     }
 
     // 상자 개봉 결과 도착 — 종류별로 합쳐서 늘어놓는다 (PlayerDataModel.ItemUseCompleted 구독)
@@ -254,7 +263,7 @@ public class GachaResultPresenter : MonoBehaviour, IPointerClickHandler
         }
 
         _cellKinds.Clear();
-        Show(Summarize(rewards, _cellKinds), source, showCount: true, GoldOf(rewards), grouped: true);
+        Show(Summarize(rewards, _cellKinds), source, showCount: true, GoldOf(rewards), grouped: true, BoxColumns);
     }
 
     // 우편 수령 도착 — 받은 우편들의 첨부를 종류별로 합쳐 늘어놓는다 (PlayerDataModel.MailRewardsClaimed 구독)
@@ -266,7 +275,7 @@ public class GachaResultPresenter : MonoBehaviour, IPointerClickHandler
     private void OnMailRewardsClaimed(List<MailInfo> mails)
     {
         _cellKinds.Clear();
-        Show(SummarizeMails(mails, _cellKinds), Lang.Get("UI.Gacha.SourceMail"), showCount: true, mails.Sum(mail => mail.Gold), grouped: true);
+        Show(SummarizeMails(mails, _cellKinds), Lang.Get("UI.Gacha.SourceMail"), showCount: true, mails.Sum(mail => mail.Gold), grouped: true, _baseColumns);
     }
 
     // 칸 값들을 그리고 팝업을 띄운다 (가챠·상자 개봉 공통).
@@ -278,7 +287,8 @@ public class GachaResultPresenter : MonoBehaviour, IPointerClickHandler
     //               종류별로 합친 상자·우편은 수량을 적지 않으면 "골드"만 보이고 얼마인지 모른다
     //   gold      : 받은 골드 합계 — 골드 칸이 공개되면 그 칸에서 동전이 날아간다(0이면 없음)
     //   grouped   : 자원 · 캐릭터 · 장비 목차로 나눠 늘어놓는가 — 상자·우편은 나눈다(2026-11-23 사용자). 가챠는 뽑힌 순서 그대로
-    private void Show(List<SlotData> slots, string source, bool showCount, long gold, bool grouped)
+    //   columns   : 한 줄에 놓는 칸 수 — 상자 개봉만 넓다('BoxColumns')
+    private void Show(List<SlotData> slots, string source, bool showCount, long gold, bool grouped, int columns)
     {
         if (slots.Count == 0)
         {
@@ -314,6 +324,7 @@ public class GachaResultPresenter : MonoBehaviour, IPointerClickHandler
 
         _slots.HideFrom(slots.Count);
         PlaceInSections(slots.Count, grouped);
+        FitPanel(columns);
 
         // ※ 골드 칸은 'Key'가 0이다 — 골드는 TID가 없어 0으로 떨어뜨린다('TidOf' · 'SummarizeMails'). 0번 아이템·캐릭터는 없다
         _gold     = gold;
@@ -582,6 +593,10 @@ public class GachaResultPresenter : MonoBehaviour, IPointerClickHandler
         int  tid   = (int)data.Key;
         long count = long.TryParse(data.Sub.Replace(",", ""), out long parsed) ? parsed : 0L;
 
+        // 칸을 돌려쓴다 — 종류마다 켜는 표시가 달라, 앞 결과의 배지 · 적성이 골드 · 자원 칸에 남지 않게 먼저 비운다
+        slot.SetLevelBadge(null);
+        slot.SetBestAptitude(null, 0);
+
         switch (kind)
         {
             case 'C':
@@ -848,6 +863,31 @@ public class GachaResultPresenter : MonoBehaviour, IPointerClickHandler
     }
 
     private void SetSectionVisible(int index, bool on) => _sections[index].Root.SetActive(on);
+
+    // 창 폭을 열 수에 맞추고, 그래도 화면보다 길면 창을 통째로 줄인다 (Show에서 호출).
+    // ※ 격자는 자기 폭에서 칸 크기를 역산한다('FlexibleGridLayoutGroup') — 늘린 열만큼 창을 넓혀야 칸 크기가 그대로다.
+    private void FitPanel(int columns)
+    {
+        var   baseGrid  = slotParent.GetComponent<GridLayoutGroup>();
+        float gap       = baseGrid.spacing.x;
+        float sides     = panel.GetComponent<LayoutGroup>().padding.horizontal + SectionPadding * 2f;
+        float cellWidth = (_panelBaseWidth - sides - gap * (_baseColumns - 1)) / _baseColumns;
+
+        baseGrid.constraintCount = columns;
+
+        foreach (Section section in _sections)
+        {
+            section.Grid.GetComponent<GridLayoutGroup>().constraintCount = columns;
+        }
+
+        panel.sizeDelta = new Vector2(_panelBaseWidth + (cellWidth + gap) * (columns - _baseColumns), panel.sizeDelta.y);
+
+        LayoutRebuilder.ForceRebuildLayoutImmediate(panel);
+
+        float room = ((RectTransform)panel.parent).rect.height - PanelScreenMargin * 2f;
+
+        panel.localScale = Vector3.one * Mathf.Min(1f, room / Mathf.Max(1f, panel.rect.height));
+    }
 
     #endregion
 

@@ -11,7 +11,7 @@ tags: [data, raid, skill, balance]
 - T-230은 origin/main에서 다른 일감이 먼저 써서 T-231을 썼다.
 
 ## 변경 내용
-- 엑셀: `RaidBossTable` 5 · `UnlockTable` 2005 · `GachaInfoTable` 41 · `ItemTable.Special` 100092/100093 · `ArtifactTable` 051~054 · `SkillTable` 3 땅굴 기습 · `SkillOwnerTable` 3 · Loc EN
+- 엑셀: `RaidBossTable` 5 · `UnlockTable` 2005 · `GachaInfoTable` 41 · `ItemTable.Special` 100095/100096 · `ArtifactTable` 054~057 · `SkillTable` 3 땅굴 기습 · `SkillOwnerTable` 3 · Loc EN
 - 테스트: `RaidBossUnlockTest`(Lv50) · `UnlockCatalogTest`(13개) · `RaidSheetTest`(5번 보스 등급) · `SkillCatalogTest`(실데이터 땅굴 기습) — 1457 통과
 - 문서: 레이드 README · 유물감정 · 아이템 README · 게임기획코어
 

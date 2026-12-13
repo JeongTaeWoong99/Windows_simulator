@@ -14,6 +14,15 @@ public sealed record RaidFighter(int Attack, int MaxHealth, int AttackIntervalMs
     public int LifeStealPermille { get; init; }
 }
 
+/// <summary>주머니의 물약 한 종류. HealPermille은 마신 캐릭터 최대 체력에 곱하는 천분율이다(T-221).</summary>
+public readonly record struct RaidPotion(int ItemTid, int HealPermille, int Count);
+
+/// <summary>편성 전체가 같이 쓰는 물약 주머니와 자동 사용 기준(최대 체력 대비 천분율).</summary>
+public sealed record RaidPotionPlan(IReadOnlyList<RaidPotion> Potions, int ThresholdPermille);
+
+/// <summary>물약 사용 기록 — 같은 시각의 타격 바로 뒤에 일어난다.</summary>
+public readonly record struct RaidPotionUse(int ElapsedMs, int TargetIndex, int ItemTid, int Heal, int TargetHealth);
+
 public enum RaidBattleOutcome
 {
     Victory,
@@ -30,7 +39,9 @@ public sealed record RaidBattleResult(
     int DurationMs,
     IReadOnlyList<int> RemainingPartyHealth,
     int RemainingBossHealth,
-    IReadOnlyList<RaidBattleHit> Hits);
+    IReadOnlyList<RaidBattleHit> Hits,
+    IReadOnlyList<RaidPotionUse> PotionUses,
+    IReadOnlyDictionary<int, int> UsedPotions);
 
 public static class RaidBattleSimulator
 {
@@ -40,7 +51,8 @@ public static class RaidBattleSimulator
 
     // 행동 번호 = 전투원 × 칸 수 + 칸. 칸 0..스킬 수-1 = 스킬, 마지막 칸 = 평타.
     // 행동 번호가 곧 같은 시각의 순서다 — 편성 순서 → 보스, 같은 전투원 안에서는 스킬(목록 순) → 평타.
-    public static RaidBattleResult Simulate(IReadOnlyList<RaidFighter> party, RaidFighter boss, int skillFirstUseMs = 0)
+    public static RaidBattleResult Simulate(IReadOnlyList<RaidFighter> party, RaidFighter boss, int skillFirstUseMs = 0,
+                                            RaidPotionPlan? potions = null)
     {
         ArgumentNullException.ThrowIfNull(party);
         if (party.Count is < 1 or > MaxPartySize)
@@ -65,6 +77,10 @@ public static class RaidBattleSimulator
         int slots = fighters.Max(fighter => fighter.Skills.Count) + 1;
         int basicSlot = slots - 1;
         var hits = new List<RaidBattleHit>();
+        var potionUses = new List<RaidPotionUse>();
+        var usedPotions = new Dictionary<int, int>();
+        // 큰 회복부터 쓴다 — 남은 개수는 여기서만 줄인다.
+        var pouch = (potions?.Potions ?? []).Where(p => p.Count > 0).OrderByDescending(p => p.HealPermille).ToList();
         var turns = new PriorityQueue<int, (long ElapsedMs, int Rank)>();
         for (int index = 0; index < fighters.Length; index++)
         {
@@ -121,6 +137,33 @@ public static class RaidBattleSimulator
             int heal = Math.Min((int)((long)damage * lifeStealPermille / Permille), fighters[attacker].MaxHealth - health[attacker]);
             health[attacker] += heal;
             hits.Add(new RaidBattleHit(elapsedMs, attacker, target, damage, health[target], skillTid, heal));
+            if (target < bossIndex && health[target] > 0)
+            {
+                TryDrink(elapsedMs, target);
+            }
+        }
+
+        // 맞은 직후 체력이 기준 이하면 1개를 마신다. 쓰러진 캐릭터는 마시지 못한다.
+        void TryDrink(int elapsedMs, int target)
+        {
+            int max = fighters[target].MaxHealth;
+            if (pouch.Count == 0 || (long)health[target] * Permille > (long)max * potions!.ThresholdPermille)
+            {
+                return;
+            }
+
+            var potion = pouch[0];
+            int heal = (int)Math.Min(max - health[target], Math.Max(1, (long)max * potion.HealPermille / Permille));
+            health[target] += heal;
+            potionUses.Add(new RaidPotionUse(elapsedMs, target, potion.ItemTid, heal, health[target]));
+            usedPotions[potion.ItemTid] = usedPotions.GetValueOrDefault(potion.ItemTid) + 1;
+            if (potion.Count == 1)
+            {
+                pouch.RemoveAt(0);
+                return;
+            }
+
+            pouch[0] = potion with { Count = potion.Count - 1 };
         }
 
         void UseSkill(int elapsedMs, int actor, ActiveSkill skill)
@@ -160,7 +203,8 @@ public static class RaidBattleSimulator
         RaidBattleResult Finish(RaidBattleOutcome outcome, int durationMs)
         {
             return new RaidBattleResult(outcome, durationMs, Array.AsReadOnly(health[..bossIndex]),
-                                        health[bossIndex], hits.AsReadOnly());
+                                        health[bossIndex], hits.AsReadOnly(),
+                                        potionUses.AsReadOnly(), usedPotions);
         }
     }
 

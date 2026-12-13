@@ -238,10 +238,25 @@ public class SlotView : MonoBehaviour, IPointerClickHandler
     private bool            _isSpecial;
     private SpecialSlotFx?  _specialFx;
 
-    // 필수 참조 검증 — 서비스를 조회하지 않으므로 Awake로 충분하고,
-    // 그래야 부르는 Presenter가 Bind를 부르기 전에 이미 검증돼 있다 (Unity 메시지)
-    private void Awake()
+    private bool _isInitialized;
+
+    // 칸을 처음 상태로 맞춘다 (Unity 메시지). 첫 'Bind'가 먼저 왔으면 이미 끝났다
+    private void Awake() => Initialize();
+
+    // 필수 참조 검증 · 표시를 모두 끈 처음 상태 — 한 번만 돈다 (Awake · SetSubVisible · Bind · Clear에서 호출).
+    //
+    // ⚠️ 'Awake'에만 두면 안 된다 — **꺼진 부모 아래에서 만든 칸은 'Awake'가 켜질 때까지 미뤄진다.**
+    //   그 사이 'Bind' · 'SetLevelBadge'로 채운 배지를 늦게 온 'Awake'가 도로 꺼서, 상자 결과에서 새로 만든 칸만
+    //   레벨 · 수량 글자가 비었다(2026-12-13 — 둘째 개봉이 첫 개봉보다 칸이 많을 때만 났다).
+    private void Initialize()
     {
+        if (_isInitialized)
+        {
+            return;
+        }
+
+        _isInitialized = true;
+
         this.RequireRef(rarityImage,    nameof(rarityImage));
         this.RequireRef(itemImage,      nameof(itemImage));
         this.RequireRef(nameText,       nameof(nameText));
@@ -331,6 +346,8 @@ public class SlotView : MonoBehaviour, IPointerClickHandler
     //
     public void Bind(in SlotData data)
     {
+        Initialize();
+
         Key           = data.Key;
         _rarityColor  = RarityPalette.Get(data.Rarity);
         _isSpecial    = data.Rarity == GlobalRarity.Special;
@@ -363,6 +380,8 @@ public class SlotView : MonoBehaviour, IPointerClickHandler
     // ※ Clear는 이 상태를 되돌리지 않는다 — 풀에서 재사용돼도 화면의 결정이 유지돼야 한다.
     public void SetSubVisible(bool on)
     {
+        Initialize(); // 'Bind'보다 먼저 불린다 — 적성 스트립이 프리팹 상태(켜짐)면 자리를 뺏긴 것으로 보고 수량을 끈 채 남는다
+
         _isSubAllowed = on;
 
         RefreshSubText();
@@ -1033,6 +1052,8 @@ public class SlotView : MonoBehaviour, IPointerClickHandler
     // ※ 등급색과 마크도 되돌린다 — 안 그러면 다음에 이 칸을 쓸 때 이전 칸의 흔적이 남는다.
     public void Clear()
     {
+        Initialize();
+
         Key            = 0;
         _rarityColor   = RarityPalette.Unknown;
         _isSpecial     = false;

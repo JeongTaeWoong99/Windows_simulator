@@ -101,6 +101,7 @@ namespace MikaProtocol
         AuctionLastCharacter   = 1015, // 캐릭터를 하나도 남기지 않는 등록
         AuctionSearchNoCondition = 1016, // 종류도 TID(이름)도 없는 검색 — 판매 중 전부를 훑는다. 종류를 고르거나 이름을 넣어야 한다
         AuctionAccountLevelLocked = 1017, // 거래소 개방 계정 레벨에 아직 도달하지 않았다
+        AuctionNotTradable     = 1018, // 거래 불가 아티팩트(ArtifactTable.Tradable = false) — 즉시 판매·분해는 된다 (T-221)
 
         // ── 1100~: 인벤토리 칸 (T-058) ──
         StorageSlotOutOfRange = 1100, // 칸 번호가 격자 칸 수 밖
@@ -136,6 +137,7 @@ namespace MikaProtocol
         CharacterMaxLevel = 1602, // 성장의 비약 — 이미 만렙
         NothingToReset    = 1603, // 망각의 묘약 — 기본 레벨보다 올린 노드가 하나도 없다
         NotAutoUsable     = 1604, // 자동 사용 대상인 신속·풍요의 영약이 아니다
+        RaidOnlyItem      = 1605, // 레이드 물약 — 인벤토리에서 직접 쓸 수 없다, 레이드 도전에 가져간다 (T-221)
         // 1605는 이전 자동 사용 보관 칸 한도 오류의 결번이다.
 
         // ── 1700~: 레이드 ──
@@ -145,6 +147,8 @@ namespace MikaProtocol
         NotEnoughRaidTicket   = 1703, // 남은 도전권 없음
         InvalidRaidRequestId  = 1704, // 비어 있거나 다른 도전에 이미 사용한 요청 ID
         RaidInProgress        = 1705, // 이전 레이드 요청의 저장이 진행 중
+        InvalidRaidPotion     = 1706, // 레이드 물약이 아니거나 개수 0 이하 · 같은 물약 중복 (T-221)
+        RaidPotionOverCap     = 1707, // 가져갈 물약 합계가 상한(기본 + 숙소 물약 주머니)을 넘는다 (T-221)
     }
 
     public enum ERaidBattleOutcome : byte

@@ -25,7 +25,7 @@ public class BackgroundVisual : ScriptableObject
     [SerializeField, Tooltip("뒤 → 앞 순서")]
     private Layer[] layers = Array.Empty<Layer>();
 
-    [SerializeField, Tooltip("층 그림의 높이 (아트 픽셀)")]
+    [SerializeField, Tooltip("무대 높이 (아트 픽셀) — 처음엔 층 그림의 높이. 다르게 다듬으면 층을 이 높이로 늘려 그린다")]
     private int stageHeight;
 
     [SerializeField, Tooltip("바닥에서 캐릭터·대상의 발이 서는 높이 (아트 픽셀)")]

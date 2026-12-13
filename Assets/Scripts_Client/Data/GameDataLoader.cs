@@ -505,6 +505,22 @@ public static class GameDataLoader
         return GameTable.UserTraitTable.TryGet(userTraitTid, out row);
     }
 
+    // 이 특성이 'level'일 때의 효과 합. 레벨별 값('LevelValues')이 있으면 그 레벨의 누적값, 없으면 레벨당 효과 × (레벨 − 기본 레벨).
+    // ⚠️ 서버 'User.TraitEffectAt'의 사본이다.
+    public static int GetTraitEffectAt(UserTraitTableRow trait, int level)
+    {
+        int gained = level - trait.BaseLevel;
+
+        if (gained <= 0)
+        {
+            return 0;
+        }
+
+        return trait.LevelValues.Length > 0
+            ? trait.LevelValues[Mathf.Min(gained, trait.LevelValues.Length) - 1]
+            : trait.EffectValue * gained;
+    }
+
     // 거점 건물 전체 (엑셀 순서 그대로).
     public static IReadOnlyList<BuildingTableRow> Buildings => GameTable.BuildingTable.All;
 
@@ -514,7 +530,7 @@ public static class GameDataLoader
         return GameTable.BuildingTable.TryGet(buildingTid, out row);
     }
 
-    // 이 건물에 트리 노드가 있는가 — 없으면 특성 탭을 열지 않는다(1차는 작업장뿐 · T-183).
+    // 이 건물에 트리 노드가 있는가 — 없으면 특성 탭을 열지 않는다(지금은 작업장 · 숙소).
     public static bool HasBuildingNodes(int buildingTid)
     {
         foreach (var node in UserTraits)
