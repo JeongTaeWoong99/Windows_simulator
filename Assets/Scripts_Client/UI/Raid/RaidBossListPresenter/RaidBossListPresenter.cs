@@ -1,8 +1,8 @@
 using MikaProtocol;
 using UnityEngine;
 
-// 레이드 화면 왼쪽 — 열린 보스 목록. 줄을 누르면 그 보스를 고르고, 가운데 상세와 [도전]이 따라 바뀐다.
-// 목록과 순서(레벨 순)는 서버가 준 그대로다 — 열리지 않은 보스는 오지 않는다.
+// 레이드 화면 왼쪽 — 보스 목록(잠긴 보스 포함). 줄을 누르면 그 보스를 고르고, 가운데 상세와 [도전]이 따라 바뀐다.
+// 목록과 순서(레벨 순)는 'RaidModel.Bosses' 그대로다. 잠긴 보스는 여는 조건을 적어 함께 세운다.
 public class RaidBossListPresenter : MonoBehaviour
 {
     [CenterHeader("참조")]
@@ -83,7 +83,9 @@ public class RaidBossListPresenter : MonoBehaviour
         {
             RaidBossInfo boss = _raid.Bosses[i];
 
-            _rows.Get(i).Bind(boss, boss == _raid.SelectedBoss);
+            string? lockReason = _raid.IsBossUnlocked(boss.BossTID) ? null : _raid.DescribeLock(boss.BossTID);
+
+            _rows.Get(i).Bind(boss, boss == _raid.SelectedBoss, lockReason);
         }
 
         _rows.HideFrom(_raid.Bosses.Count);

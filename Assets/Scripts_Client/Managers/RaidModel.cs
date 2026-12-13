@@ -3,8 +3,9 @@ using System.Collections.Generic;
 using GameData;
 using MikaNetwork;
 using MikaProtocol;
+using UnityEngine;
 
-// 레이드 창구 — 도전권 · 보스 목록 · 저장된 편성 · 고른 보스를 들고, 요청도 여기서 보낸다 (#136).
+// 레이드 창구 — 도전권 · 보스 목록 · 저장된 편성 · 고른 보스 · 가져갈 물약을 들고, 요청도 여기서 보낸다 (#136).
 //
 // ■ 왜 이 모델은 송신도 하나
 // 'AuctionModel'과 같은 이유다 — 도전 요청의 'RequestId'가 응답과 짝이라, 보낸 번호와 받은 결과가 한 곳에 있어야 한다.
@@ -12,6 +13,12 @@ using MikaProtocol;
 //
 // ■ 상태는 화면을 열 때마다 청한다
 // 서버는 레이드 상태를 먼저 보내지 않는다('C_RaidStatusRequest'에만 답한다) — 도전권 충전(한국시간 00시)도 물어볼 때 계산한다.
+//
+// ■ 보스 목록은 표 전체다 — 잠긴 보스도 보여 준다 (2026-12-14 사용자)
+// 서버는 **열린 보스만** 보낸다. 나머지는 'RaidBossTable' 값으로 채워 레벨 순으로 세우고, 열렸는지는 'IsBossUnlocked'로 묻는다.
+//
+// ■ 가져갈 물약은 이 컴퓨터에만 기억한다 (#189)
+// 서버에는 저장하는 칸이 없어 도전할 때마다 개수를 보낸다. 고른 수는 'PlayerPrefs'에 두고, 보유량 · 상한보다 많으면 줄여서 보낸다.
 //
 // ■ 전투는 이미 끝나서 온다
 // 도전 응답에 타격 기록 전부와 결과가 들어 있다. 화면('RaidBattlePresenter')은 그 기록을 재생할 뿐 판정하지 않는다.
@@ -27,8 +34,11 @@ public class RaidModel : MonoService<RaidModel>
     public const int MaxTickets      = 3;
     public const int BattleTimeLimit = 60_000;
 
-    private readonly List<RaidBossInfo> _bosses = new List<RaidBossInfo>();
-    private readonly List<long>         _party  = new List<long>();
+    private const string PotionPrefKey = "Raid.Potion."; // 뒤에 물약 TID를 붙인다
+
+    private readonly List<RaidBossInfo> _bosses     = new List<RaidBossInfo>();
+    private readonly HashSet<int>       _openBosses = new HashSet<int>(); // 서버가 보내 준 보스 = 도전할 수 있는 보스
+    private readonly List<long>         _party      = new List<long>();
 
     private NetworkManager  _network = null!;
     private PlayerDataModel _data    = null!;
@@ -51,7 +61,11 @@ public class RaidModel : MonoService<RaidModel>
 
     public bool IsTicketFull => TicketCount >= MaxTickets;
 
+    // 보스 전부 — 잠긴 보스도 들어 있다. 레벨 순.
     public IReadOnlyList<RaidBossInfo> Bosses => _bosses;
+
+    // 도전할 수 있는 보스인가
+    public bool IsBossUnlocked(int bossTid) => _openBosses.Contains(bossTid);
 
     // 서버에 저장된 편성 — 앞에서부터 1번. 1번이 보스의 공격을 받는다.
     public IReadOnlyList<long> Party => _party;
@@ -62,6 +76,7 @@ public class RaidModel : MonoService<RaidModel>
     // 응답 이벤트 — 상태를 먼저 고친 뒤 쏜다.
     public event Action?                          Changed;            // 도전권 · 편성 · 보스 목록이 바뀜
     public event Action?                          SelectionChanged;   // 고른 보스가 바뀜
+    public event Action?                          PotionsChanged;     // 가져갈 물약 개수를 바꿈
     public event Action<EResultCode>?             PartySaveCompleted; // 편성 저장 결과
     public event Action<S_RaidChallengeResponse>? ChallengeCompleted; // 도전 결과 (거절 포함 — 'Result'를 먼저 본다)
 
@@ -154,15 +169,14 @@ public class RaidModel : MonoService<RaidModel>
             return "";
         }
 
-        // 보스보다 먼저 본다 — 잠긴 계정에는 서버가 보스 목록을 비워 보낸다
-        if (!IsUnlocked)
-        {
-            return DescribeUnlock();
-        }
-
         if (SelectedBoss == null)
         {
             return "";
+        }
+
+        if (!IsBossUnlocked(SelectedBoss.BossTID))
+        {
+            return DescribeLock(SelectedBoss.BossTID);
         }
 
         if (_party.Count == 0)
@@ -186,28 +200,114 @@ public class RaidModel : MonoService<RaidModel>
         return TicketCount <= 0 ? Lang.Get("UI.Raid.NoTicket") : null;
     }
 
-    // 레이드를 여는 조건 — '숙소 Lv1부터 열립니다'. 레이드는 레벨이 가장 낮은 보스의 해금으로 열린다(서버 'RaidCatalog.StartingBoss').
-    // 건물 조건이 없으면 무엇이 모자란지 모르므로 일반 거절 문구를 쓴다.
-    private static string DescribeUnlock()
+    // 잠긴 보스를 여는 조건 — '숙소 Lv1부터 열립니다' · '계정 Lv20부터 열립니다'.
+    // 앞선 해금(레이드 자체)이 아직이면 그 조건을 먼저 적는다 — 계정 레벨을 올려도 숙소가 없으면 열리지 않는다.
+    // 무엇이 모자란지 표에서 알 수 없으면 일반 거절 문구를 쓴다.
+    public string DescribeLock(int bossTid)
     {
-        RaidBossTableRow? first = null;
-
-        foreach (RaidBossTableRow row in GameTable.RaidBossTable.All)
+        if (TryGetBossRow(bossTid, out RaidBossTableRow row) && GameDataLoader.TryGetUnlock(row.UnlockTID, out UnlockTableRow unlock))
         {
-            if (first == null || row.Level < first.Level)
+            foreach (int requiredTid in unlock.RequiredUnlockTIDs)
             {
-                first = row;
+                if (!_data.IsUnlocked(requiredTid) && GameDataLoader.TryGetUnlock(requiredTid, out UnlockTableRow required))
+                {
+                    return DescribeCondition(required);
+                }
             }
+
+            return DescribeCondition(unlock);
         }
 
-        if (first != null
-            && GameDataLoader.TryGetUnlock(first.UnlockTID, out UnlockTableRow unlock)
-            && GameDataLoader.TryGetBuilding(unlock.BuildingTID, out BuildingTableRow building))
+        return ResultMessages.ToText(EResultCode.UnlockLocked);
+    }
+
+    private static string DescribeCondition(UnlockTableRow unlock)
+    {
+        if (GameDataLoader.TryGetBuilding(unlock.BuildingTID, out BuildingTableRow building))
         {
             return Lang.Format("UI.Raid.NeedBuilding", Loc.Get(building.NameLocKey), unlock.BuildingLevel);
         }
 
-        return ResultMessages.ToText(EResultCode.UnlockLocked);
+        return unlock.AccountLevel > 0
+            ? Lang.Format("UI.Raid.NeedAccountLevel", unlock.AccountLevel)
+            : ResultMessages.ToText(EResultCode.UnlockLocked);
+    }
+
+    #endregion
+
+    #region 물약 (#189)
+
+    // 한 전투에 가져갈 수 있는 물약 합계. 서버 'User.RaidPotionCap'의 사본이다.
+    public int PotionCap => (int)Constants.RaidPotionBaseCap + _data.GetTraitEffectSum(UserTraitEffect.RaidPotionCapAdd, EIndustryType.None);
+
+    // 체력이 이 천분율 이하로 떨어지면 저절로 마신다. 서버 'User.RaidPotionThresholdPermille'의 사본이다.
+    public int PotionThresholdPermille
+        => (int)Constants.RaidPotionThresholdPermille
+           + _data.GetTraitEffectSum(UserTraitEffect.RaidPotionThresholdAdd, EIndustryType.None)
+           + _data.GetArtifactEffectSum(UserTraitEffect.RaidPotionThresholdAdd);
+
+    // 가져갈 수 있는 물약 종류 — 회복량이 적은 것부터
+    public static List<ItemUseTableRow> PotionKinds()
+    {
+        var kinds = new List<ItemUseTableRow>();
+
+        foreach (ItemUseTableRow row in GameTable.ItemUseTable.All)
+        {
+            if (row.UseEffect == ItemUseEffect.RaidHeal)
+            {
+                kinds.Add(row);
+            }
+        }
+
+        kinds.Sort((a, b) => a.EffectValue.CompareTo(b.EffectValue));
+
+        return kinds;
+    }
+
+    // 이번 도전에 가져갈 물약 — 고른 수를 보유량과 상한에 맞춰 줄인 것. 큰 회복부터 자리를 준다(서버도 그 순서로 마신다).
+    public List<RaidPotionInfo> PotionsToBring()
+    {
+        List<ItemUseTableRow> kinds  = PotionKinds();
+        var                   potions = new List<RaidPotionInfo>();
+        int                   left    = PotionCap;
+
+        for (int i = kinds.Count - 1; i >= 0; i--)
+        {
+            int itemTid = kinds[i].ItemTID;
+            int count   = Mathf.Min(left, PlayerPrefs.GetInt(PotionPrefKey + itemTid, 0), _data.GetItemCount(itemTid));
+
+            if (count > 0)
+            {
+                potions.Add(new RaidPotionInfo { ItemTID = itemTid, Count = count });
+                left -= count;
+            }
+        }
+
+        return potions;
+    }
+
+    // 가져갈 개수를 한 개 늘리거나 줄인다 (물약 칸의 + · −). 보유량 · 상한을 넘으면 그대로 둔다.
+    public void ChangePotion(int itemTid, int delta)
+    {
+        int total = 0;
+        int count = 0;
+
+        // 저장된 수가 아니라 실제로 가져갈 수에서 센다 — 다 써 버린 물약이 상한을 차지하지 않게
+        foreach (RaidPotionInfo potion in PotionsToBring())
+        {
+            total += potion.Count;
+            count += potion.ItemTID == itemTid ? potion.Count : 0;
+        }
+
+        int next = count + delta;
+
+        if (next < 0 || (delta > 0 && (total + delta > PotionCap || next > _data.GetItemCount(itemTid))))
+        {
+            return;
+        }
+
+        PlayerPrefs.SetInt(PotionPrefKey + itemTid, next);
+        PotionsChanged?.Invoke();
     }
 
     #endregion
@@ -249,9 +349,11 @@ public class RaidModel : MonoService<RaidModel>
             return false;
         }
 
+        List<RaidPotionInfo> potions = PotionsToBring();
+
         _pendingRequestId = Guid.NewGuid();
-        _network.Send(new C_RaidChallengeRequest { BossTID = SelectedBoss.BossTID, RequestId = _pendingRequestId });
-        ClientLogger.Info(ClientLogger.Send, $"레이드 도전 요청 — 보스 {SelectedBoss.BossTID}");
+        _network.Send(new C_RaidChallengeRequest { BossTID = SelectedBoss.BossTID, RequestId = _pendingRequestId, Potions = potions });
+        ClientLogger.Info(ClientLogger.Send, $"레이드 도전 요청 — 보스 {SelectedBoss.BossTID} · 물약 {potions.Count}종");
 
         return true;
     }
@@ -286,11 +388,10 @@ public class RaidModel : MonoService<RaidModel>
         TicketCount        = res.TicketCount;
         NextRechargeUnixMs = res.NextRechargeUnixMs;
 
-        _bosses.Clear();
-        _bosses.AddRange(res.Bosses);
+        SetBosses(res.Bosses);
         SetParty(res.PartyCharacterIds);
 
-        // 목록을 새로 받았다 — 고르던 보스를 새 목록에서 다시 찾고, 없으면 맨 위
+        // 목록을 새로 받았다 — 고르던 보스를 새 목록에서 다시 찾고, 없으면 맨 위(레벨이 가장 낮은 보스)
         int selectedTid = SelectedBoss?.BossTID ?? 0;
 
         SelectedBoss = FindBoss(selectedTid) ?? (_bosses.Count > 0 ? _bosses[0] : null);
@@ -328,6 +429,37 @@ public class RaidModel : MonoService<RaidModel>
         }
 
         ChallengeCompleted?.Invoke(res);
+    }
+
+    // 서버가 준 열린 보스에, 잠긴 보스를 표 값으로 더해 레벨 순으로 세운다
+    private void SetBosses(List<RaidBossInfo> opened)
+    {
+        _bosses.Clear();
+        _bosses.AddRange(opened);
+        _openBosses.Clear();
+
+        foreach (RaidBossInfo boss in opened)
+        {
+            _openBosses.Add(boss.BossTID);
+        }
+
+        foreach (RaidBossTableRow row in GameTable.RaidBossTable.All)
+        {
+            if (!_openBosses.Contains(row.RaidBossTID))
+            {
+                _bosses.Add(new RaidBossInfo
+                {
+                    BossTID          = row.RaidBossTID,
+                    Name             = Loc.Get(row.NameLocKey),
+                    Level            = row.Level,
+                    Attack           = row.Attack,
+                    Health           = row.Health,
+                    AttackIntervalMs = row.AttackIntervalMs,
+                });
+            }
+        }
+
+        _bosses.Sort((a, b) => a.Level != b.Level ? a.Level.CompareTo(b.Level) : a.BossTID.CompareTo(b.BossTID));
     }
 
     private void SetParty(List<long>? characterIds)

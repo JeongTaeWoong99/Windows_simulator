@@ -11,8 +11,9 @@ using UnityEngine.UI;
 // 아티팩트 도감 — 번호 순 · 등급별 묶음으로 전 종류를 늘어놓는다. **보기만 한다** (#81 합의 · 목업 'GameDesign/design/ui/아티팩트도감장착목업.html').
 //
 // ■ 맨 위는 얻는 곳별 특수 줄 — 상자 줄 · 레이드 줄 (#161 · 2026-11-27 · 목업 '아티팩트도감특수줄목업.html' B안)
-//   등급이 Special이고 테마 상자 풀에만 있으면 상자 줄(상자 단계 순), 레이드 보상이면 레이드 줄이다. 그 아래는 지금처럼 등급별.
-//   표에서 가른다 — 보스가 늘면 레이드 줄만, 상자가 늘면 상자 줄만 길어진다. Special이 아니거나 어느 쪽도 아니면 등급 묶음으로 간다.
+//   레이드 보스의 보상이면 등급과 상관없이 레이드 줄(보스 순) — 보스 아티팩트에도 일반~영웅 등급이 붙는다(2026-12-14).
+//   등급이 Special이고 테마 상자에서 나오면 상자 줄(상자 단계 순)이다. 그 아래는 지금처럼 등급별.
+//   표에서 가른다 — 보스가 늘면 레이드 줄만, 상자가 늘면 상자 줄만 길어진다.
 //
 // ■ 칸 상태 둘 — 장착하면 효과가 항상 붙는다(켜고 끄기 없음 · #90)
 //   장착   : 그대로.
@@ -86,7 +87,7 @@ public class ArtifactCodexPresenter : MonoBehaviour
 
     // 묶음 — 특수 줄(상자 · 레이드) 다음 등급 순서. 묶음마다 자기 칸을 '_groupCells'로 안다.
     private readonly List<ArtifactCodexGroupView> _groups      = new List<ArtifactCodexGroupView>();
-    private readonly List<GlobalRarity>           _groupRarity = new List<GlobalRarity>();  // 특수 줄도 Special — 머리 색
+    private readonly List<GlobalRarity>           _groupRarity = new List<GlobalRarity>();  // 특수 줄은 안의 등급과 상관없이 Special — 머리 색
     private readonly List<string?>                _groupTitle  = new List<string?>();       // 특수 줄 머리 문구 키 · 등급 묶음은 null
     private readonly List<List<CodexCell>>        _groupCells  = new List<List<CodexCell>>();
 
@@ -251,7 +252,7 @@ public class ArtifactCodexPresenter : MonoBehaviour
                 view.gameObject.SetActive(true);
 
                 _groups.Add(view);
-                _groupRarity.Add(row.GlobalRarity);
+                _groupRarity.Add(title != null ? GlobalRarity.Special : row.GlobalRarity);
                 _groupTitle.Add(title);
                 _groupCells.Add(new List<CodexCell>());
 
@@ -290,11 +291,6 @@ public class ArtifactCodexPresenter : MonoBehaviour
     // 특수 줄 판정 — 클래스 머리 주석. order는 줄 안 순서(여는 상자 TID · 보스 순서).
     private static (SpecialSource kind, int order) SourceOf(ArtifactTableRow row)
     {
-        if (row.GlobalRarity != GlobalRarity.Special)
-        {
-            return (SpecialSource.None, 0);
-        }
-
         int bossOrder = 0;
 
         foreach (var boss in GameTable.RaidBossTable.All)
@@ -305,6 +301,12 @@ public class ArtifactCodexPresenter : MonoBehaviour
             {
                 return (SpecialSource.Raid, bossOrder);
             }
+        }
+
+        // 상자 줄은 Special만 — 테마 상자에서도 나오는 보통 등급은 등급 묶음에 둔다
+        if (row.GlobalRarity != GlobalRarity.Special)
+        {
+            return (SpecialSource.None, 0);
         }
 
         int firstBox = int.MaxValue;

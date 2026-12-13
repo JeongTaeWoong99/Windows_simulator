@@ -129,6 +129,11 @@ public class WindowManager : MonoService<WindowManager>
     // RaycastAll 결과 재사용 버퍼(매 프레임 new 방지 → GC 부담 감소)
     private readonly List<RaycastResult> _raycastResults = new List<RaycastResult>();
     private          int                 _raycastFrame   = -1; // 위 버퍼를 채운 프레임 ('UIHitsUnderCursor')
+    private          Vector2             _raycastPosition;      // 그때의 커서 좌표 — 안 움직였으면 몇 프레임 쉰다
+    private          PointerEventData?   _raycastPointer;       // 레이캐스트 입력 재사용(매 프레임 new 방지)
+
+    // 커서가 멈춰 있을 때 레이캐스트를 다시 쏘는 간격(프레임). 화면이 커서 밑에서 바뀌는 것만 잡으면 되므로 드물어도 된다.
+    private const int StillCursorRaycastInterval = 4;
 
     // ─── 프로퍼티 ───
     // 현재 설정 게터 — 창 제어 패널이 토글/드롭다운 초기 상태를 맞추는 데 쓴다.
@@ -1178,9 +1183,10 @@ public class WindowManager : MonoService<WindowManager>
     // 커서 밑의 UI 레이캐스트 결과 — 맨 위(가장 앞에 그려진 것)가 [0]이다.
     // 동적 클릭스루 판정과 툴팁('TooltipPresenter')이 함께 읽는다.
     //
-    // ■ 프레임당 한 번만 쏜다
+    // ■ 프레임당 한 번만 쏘고, 커서가 멈춰 있으면 'StillCursorRaycastInterval' 프레임에 한 번만 쏜다
     // 둘이 각자 쏘면 같은 좌표에 같은 레이캐스트를 두 번 한다 — 상시 실행 앱이라 매 프레임 비용이 곧 생존 조건이다.
     // 먼저 읽는 쪽이 쏘고, 같은 프레임의 다음 읽기는 결과를 그대로 받는다.
+    // 레이캐스트 한 번이 0.4ms로 게임 스크립트 중 가장 비쌌다(2026-12-14 프로파일러) — 커서가 움직이면 그 프레임에 바로 쏜다.
     // ⚠️ 돌려주는 목록은 재사용 버퍼다. 붙들어 두지 말고 그 프레임 안에서만 읽는다.
     public IReadOnlyList<RaycastResult> UIHitsUnderCursor
     {
@@ -1191,19 +1197,48 @@ public class WindowManager : MonoService<WindowManager>
                 return _raycastResults;
             }
 
-            _raycastFrame = Time.frameCount;
+            var position = GetCursorScreenPosition();
+
+            if (CanReuseRaycast(position))
+            {
+                return _raycastResults;
+            }
+
+            _raycastFrame    = Time.frameCount;
+            _raycastPosition = position;
             _raycastResults.Clear();
 
             // 커서 좌표를 직접 넣어 수동 레이캐스트한다 — 보통은 EventSystem이 자동 처리하지만,
             // 클릭스루 중이거나 창에 포커스가 없으면 입력이 안 와 그쪽 호버가 멈춘다.
             if (EventSystem.current != null)
             {
-                var pointer = new PointerEventData(EventSystem.current) { position = GetCursorScreenPosition() };
-                EventSystem.current.RaycastAll(pointer, _raycastResults);
+                _raycastPointer          ??= new PointerEventData(EventSystem.current);
+                _raycastPointer.position   = position;
+                EventSystem.current.RaycastAll(_raycastPointer, _raycastResults);
             }
 
             return _raycastResults;
         }
+    }
+
+    // 지난 결과를 그대로 써도 되는가 — 커서가 그대로이고, 쏜 지 얼마 안 됐고, 걸린 것이 모두 살아 켜져 있을 때.
+    // 마지막 조건이 없으면 방금 닫힌 팝업·사라진 칸이 몇 프레임 더 '커서 밑'으로 남는다.
+    private bool CanReuseRaycast(Vector2 position)
+    {
+        if (_raycastFrame < 0 || position != _raycastPosition || Time.frameCount - _raycastFrame >= StillCursorRaycastInterval)
+        {
+            return false;
+        }
+
+        foreach (RaycastResult hit in _raycastResults)
+        {
+            if (hit.gameObject == null || !hit.gameObject.activeInHierarchy)
+            {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     // 마우스가 콘텐츠(uGUI UI / 2D 스프라이트) 위에 있는지 판정한다. (Update 의 동적 클릭스루에서 호출)

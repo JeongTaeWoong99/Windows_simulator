@@ -16,6 +16,7 @@ using UnityEngine;
 //
 // ■ 턴 하나: 달려 나감 → 공격 동작(타격 장면이 타격 시각에 맞는다) → 잠깐 멈춤 → 제자리로
 //   아군은 다 같이 나가 저마다 한 번 이상 때리고 함께 돌아온다. 언제 누가 때리는지는 'RaidBattleTimeline'이 정한다.
+//   땅굴 기습(두더지 군주)만 다르다 — 달리지 않고 땅속으로 들어갔다가 맞는 사람 앞에서 솟아오르고, 돌아올 때도 땅속으로 간다.
 //   원거리 공격은 없다 — 그런 구분이 데이터에 아직 없어 모두 다가가서 때린다.
 public class RaidBattleStage : MonoBehaviour
 {
@@ -52,7 +53,10 @@ public class RaidBattleStage : MonoBehaviour
     private const float BossFallMs   = 900f; // 보스가 무너지는 시간
     private const float NumberMs     = 850f;
     private const float SkillNameMs  = 1400f; // 스킬 이름 — 맞기 전에 떠서 읽을 틈을 준다
+    private const float SinkRate     = 0.4f;  // 땅굴 기습 — 다가가는 시간의 이만큼은 들어가고, 이만큼은 솟는다. 나머지는 땅속이다
     private const float FollowRate   = 0.35f; // 아군이 잇달아 나서는 간격 — 타격 사이 간격의 이만큼. 0이면 똑같이 나서 로봇 같고, 1이면 한 명씩 따로 나선다
+
+    private const int BurrowSkillTid = 3; // 땅굴 기습('SkillTable') — 연출 구분이 데이터에 없어 번호로 본다
 
     #endregion
 
@@ -97,6 +101,9 @@ public class RaidBattleStage : MonoBehaviour
 
     [SerializeField, Tooltip("아군이 받은 피해")]
     private Color partyDamageColor = new Color32(0xFF, 0x9B, 0x90, 0xFF);
+
+    [SerializeField, Tooltip("흡혈 · 물약으로 회복한 양")]
+    private Color healColor = new Color32(0x9B, 0xE8, 0x7A, 0xFF);
 
     [SerializeField, Tooltip("보스의 스킬 이름")]
     private Color skillNameColor = new Color32(0xFF, 0xD3, 0x5C, 0xFF);
@@ -262,6 +269,25 @@ public class RaidBattleStage : MonoBehaviour
         Vector2 position = target.View.Rect.anchoredPosition + new Vector2(onBoss ? side : 0f, target.View.CenterHeight + 30f);
 
         Float($"{hit.Damage:N0}", onBoss ? bossDamageColor : partyDamageColor, position, NumberMs, speed);
+
+        // 흡혈 — 때린 쪽이 그 자리에서 회복한다
+        if (hit.AttackerHeal > 0)
+        {
+            Heal(hit.AttackerIndex, act.AttackerHealth, $"+{hit.AttackerHeal:N0}", speed);
+        }
+    }
+
+    // 물약 한 모금이 지나갔다 (RaidBattlePresenter가 시각 순서대로 부른다)
+    public void OnSip(in RaidSip sip, float speed)
+        => Heal(sip.Use.TargetIndex, sip.Use.TargetHealth, Lang.Format("UI.Raid.PotionHeal", $"{sip.Use.Heal:N0}"), speed);
+
+    // 회복 — 체력 막대를 채우고 머리 위에 숫자를 띄운다. 피해 숫자(몸 가운데)와 겹치지 않게 더 위에서 시작한다
+    private void Heal(int index, int health, string content, float speed)
+    {
+        ref Actor actor = ref _actors[index];
+
+        actor.View.SetHealth(health / actor.MaxHealth);
+        Float(content, healColor, actor.View.Rect.anchoredPosition + new Vector2(0f, actor.View.CenterHeight * 2f + 20f), NumberMs, speed);
     }
 
     // 보스가 스킬을 쓰려고 움직이기 시작했다 — 머리 위에 이름을 띄운다 (Draw)
@@ -356,6 +382,7 @@ public class RaidBattleStage : MonoBehaviour
         Vector2   at     = actor.Home;
         Sprite?   sprite = LoopFrame(actor.Visual?.IdleFrames, t + index * 70f, IdleFrameMs);
         Sprite?   effect = null;
+        float     sunk   = 0f;
 
         if (turn.HasValue && actor.Visual != null && actor.Visual.Attacks.Length > 0
             && TryFindSwing(turn.Value, index, actor.Visual, t, out RaidAct opening, out RaidAct act))
@@ -368,7 +395,17 @@ public class RaidBattleStage : MonoBehaviour
             float departMs = turn.Value.StartMs + (opening.AtMs - _timeline.Acts[turn.Value.First].AtMs) * FollowRate;
             float arriveMs = opening.AtMs - Windup(MotionOf(actor.Visual, opening)) * 0.5f;
 
-            at = PositionInTurn(actor.Home, reachAt, (t - departMs) / (arriveMs - departMs), t - turn.Value.LastHitMs);
+            float approach     = (t - departMs) / (arriveMs - departMs);
+            float sinceTurnHit = t - turn.Value.LastHitMs;
+
+            if (opening.Hit.SkillTID == BurrowSkillTid)
+            {
+                (at, sunk) = BurrowInTurn(actor.Home, reachAt, approach, sinceTurnHit);
+            }
+            else
+            {
+                at = PositionInTurn(actor.Home, reachAt, approach, sinceTurnHit);
+            }
 
             if (t >= departMs)
             {
@@ -378,7 +415,8 @@ public class RaidBattleStage : MonoBehaviour
 
         float flinch = Mathf.Clamp01(1f - (t - actor.LastHitMs) / FlinchMs);
 
-        actor.View.SetPose(sprite, effect, t >= actor.LastHitMs ? flinch * flinch : 0f);
+        actor.View.SetPose(sprite, sunk > 0f ? null : effect, t >= actor.LastHitMs ? flinch * flinch : 0f);
+        actor.View.SetSunk(sunk);
         actor.View.SetHitFx(OnceFrame(actor.HitFrames, t - actor.LastHitMs, HitFxMs), hitFxPixelScale);
 
         Fall(actor.View, isBoss, t - _timeline.DeathMsOf(index));
@@ -433,6 +471,16 @@ public class RaidBattleStage : MonoBehaviour
         }
 
         return Vector2.Lerp(home, reachAt, Smooth(approach));
+    }
+
+    // 땅굴로 때리러 갔다 오는 동안의 자리와 땅속에 잠긴 정도. 자리는 다 잠긴 동안 한 번에 옮긴다
+    private static (Vector2 At, float Sunk) BurrowInTurn(Vector2 home, Vector2 reachAt, float approach, float sinceTurnHit)
+    {
+        bool  isReturning = sinceTurnHit > RaidBattleTimeline.HoldMs;
+        float progress    = Mathf.Clamp01(isReturning ? (sinceTurnHit - RaidBattleTimeline.HoldMs) / RaidBattleTimeline.ReturnMs : approach);
+        float sunk        = Smooth(Mathf.Min(progress, 1f - progress) / SinkRate);
+
+        return (progress < 0.5f == isReturning ? reachAt : home, sunk);
     }
 
     // 달려 나감 → 공격 동작. 돌아오는 동안은 대기 자세 그대로다

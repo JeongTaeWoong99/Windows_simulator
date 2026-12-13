@@ -503,6 +503,9 @@ public class TraitPresenter : MonoBehaviour
             case UserTraitEffect.RaidPotionCapAdd:
                 return Lang.Format("UI.Trait.RaidPotion", value);
 
+            case UserTraitEffect.RaidPotionThresholdAdd:
+                return $"{Lang.Get("UI.Trait.RaidPotionThreshold")} {FormatPermille(value)}";
+
             default:
                 return "";
         }
@@ -563,6 +566,9 @@ public class TraitPresenter : MonoBehaviour
 
             case UserTraitEffect.RaidPotionCapAdd:
                 return Lang.Get("UI.Trait.DescRaidPotion");
+
+            case UserTraitEffect.RaidPotionThresholdAdd:
+                return Lang.Get("UI.Trait.DescRaidPotionThreshold");
 
             default:
                 return "";

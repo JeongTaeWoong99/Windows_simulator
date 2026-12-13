@@ -12,7 +12,7 @@ using UnityEngine.UI;
 // ■ 시계 하나
 //   화면 시각 't'(ms)를 매 프레임 올리며 무대('RaidBattleStage')를 그 시각으로 그리고, 지나간 타격을 순서대로 반영한다.
 //   서버 전투 시각과는 조금 다르다 — 아군 다 같이 ↔ 보스로 번갈아 움직이게 'RaidBattleTimeline'이 다시 매긴 시각이다.
-//   배속은 't'가 오르는 속도만 바꾼다. 시작 연출 동안은 't'가 음수다.
+//   배속과 재생 배수('RaidBattleTimeline.Pace')는 't'가 오르는 속도만 바꾼다. 시작 연출 동안은 't'가 음수다.
 // ■ 판 전체를 덮는다 — 재생 중에는 닫을 수 없다. 결과 창의 버튼으로 나간다.
 public class RaidBattlePresenter : MonoBehaviour
 {
@@ -170,15 +170,23 @@ public class RaidBattlePresenter : MonoBehaviour
 
         float end     = timeline.EndMs + OutroMs;
         int   nextAct = 0;
+        int   nextSip = 0;
 
-        for (float t = -IntroMs; t < end; t += Mathf.Min(MaxStepMs, Time.unscaledDeltaTime * 1000f) * _speed)
+        for (float t = -IntroMs; t < end; t += Mathf.Min(MaxStepMs, Time.unscaledDeltaTime * 1000f) * SpeedAt(t, timeline))
         {
+            float speed = SpeedAt(t, timeline);
+
             for (; nextAct < timeline.Acts.Count && timeline.Acts[nextAct].AtMs <= t; nextAct++)
             {
-                ApplyHit(timeline.Acts[nextAct], timeline.BossIndex);
+                ApplyHit(timeline.Acts[nextAct], timeline.BossIndex, speed);
             }
 
-            stage.Draw(t, _speed);
+            for (; nextSip < timeline.Sips.Count && timeline.Sips[nextSip].AtMs <= t; nextSip++)
+            {
+                ApplySip(timeline.Sips[nextSip], speed);
+            }
+
+            stage.Draw(t, speed);
             DrawTime(timeline.ServerMsAt(t));
             intro.alpha = Mathf.Clamp01((-IntroHideMs - t) / IntroHideMs);
 
@@ -193,20 +201,40 @@ public class RaidBattlePresenter : MonoBehaviour
         result.Show(_battle, timeline);
     }
 
+    // 지금 재생 속도 — 시작 연출은 고른 배속만 따른다(보스 이름을 읽을 시간이다)
+    private float SpeedAt(float t, RaidBattleTimeline timeline) => t < 0f ? _speed : _speed * timeline.Pace;
+
     // 타격 하나 — 무대의 숫자 · 흔들림과 위아래 체력 표시
-    private void ApplyHit(in RaidAct act, int bossIndex)
+    private void ApplyHit(in RaidAct act, int bossIndex, float speed)
     {
         RaidHitInfo hit = act.Hit;
 
-        stage.OnHit(act, _speed);
+        stage.OnHit(act, speed);
+        DrawHealth(hit.TargetIndex, hit.TargetHealth, bossIndex);
 
-        if (hit.TargetIndex == bossIndex)
+        if (hit.AttackerHeal > 0)
         {
-            DrawBossHealth(hit.TargetHealth, instant: false);
+            DrawHealth(hit.AttackerIndex, act.AttackerHealth, bossIndex);
         }
-        else if (hit.TargetIndex < cards.Length)
+    }
+
+    // 물약 하나 — 무대의 회복 숫자와 파티 카드 (마시는 것은 아군뿐이다)
+    private void ApplySip(in RaidSip sip, float speed)
+    {
+        stage.OnSip(sip, speed);
+        DrawHealth(sip.Use.TargetIndex, sip.Use.TargetHealth, _battle.Party.Count);
+    }
+
+    // 배우 하나의 남은 체력 — 보스는 위쪽 막대, 아군은 아래 카드
+    private void DrawHealth(int index, int health, int bossIndex)
+    {
+        if (index == bossIndex)
         {
-            cards[hit.TargetIndex].SetHealth(hit.TargetHealth, _battle.Party[hit.TargetIndex].InitialHealth);
+            DrawBossHealth(health, instant: false);
+        }
+        else if (index < cards.Length)
+        {
+            cards[index].SetHealth(health, _battle.Party[index].InitialHealth);
         }
     }
 

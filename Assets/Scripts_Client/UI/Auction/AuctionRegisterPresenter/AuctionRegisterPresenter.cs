@@ -335,7 +335,7 @@ public class AuctionRegisterPresenter : MonoBehaviour
             {
                 RegisterKind.Character => EntityBlockText.ForCharacter(_data, target, _data.Characters.Count - 1),
                 RegisterKind.Equip     => EntityBlockText.ForEquip(_data, target),
-                RegisterKind.Artifact  => EntityBlockText.ForArtifact(_data, (int)target),
+                RegisterKind.Artifact  => EntityBlockText.ForArtifactAuction(_data, (int)target),
                 _                      => EntityBlockText.ForItem(_data, (int)target),
             };
             _wait.RaiseRefusal(Lang.Format("UI.Inventory.CantList", reason ?? ""));
@@ -885,7 +885,7 @@ public class AuctionRegisterPresenter : MonoBehaviour
             }
 
             int     owned   = _data.GetArtifactCount(tid);
-            string? blocked = EntityBlockText.ForArtifact(_data, tid);
+            string? blocked = EntityBlockText.ForArtifactAuction(_data, tid);
 
             _contents.Add(new AuctionRowContent
             {

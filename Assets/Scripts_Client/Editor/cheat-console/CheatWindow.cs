@@ -63,6 +63,7 @@ namespace DesktopWindowControl.EditorTools
 
 			CheatSender.LogChanged   += OnLogChanged;
 			EditorApplication.update += OnUpdate;
+			wantsMouseEnterLeaveWindow = true;   // 커서가 들어오면 밀린 내용을 바로 그린다(OnGUI)
 			_logScrollToBottom        = true;
 			_completedSteps           = CheatGuard.GetCompletedStepsPolled();
 		}
@@ -77,6 +78,11 @@ namespace DesktopWindowControl.EditorTools
 		// 창 그리기 (Unity 메시지)
 		private void OnGUI()
 		{
+			if (Event.current.type == EventType.MouseEnterWindow)
+			{
+				Repaint();
+			}
+
 			DrawToolRow();
 			DrawStatusBar();
 
@@ -120,7 +126,9 @@ namespace DesktopWindowControl.EditorTools
 		}
 
 		// 준비 단계를 주기적으로 확인하고, 바뀌었을 때만 다시 그린다 (EditorApplication.update 구독)
-		// 로그인 뒤에는 보유 캐릭터·해금 상태가 계속 바뀌므로 주기마다 다시 그린다.
+		// 로그인 뒤에는 보유 캐릭터·해금 상태가 계속 바뀌므로 주기마다 다시 그린다 — 단, 이 창을 쓰고 있을 때만.
+		// ★ 2026-12-14 프로파일러 — '전체'를 고른 채 도킹해 두면 한 번 그릴 때 50~60ms가 들어, 게임을 보는 동안에도
+		//   0.5초마다 프레임이 튀었다(레이드 화면 121 → 138fps). 커서가 들어오는 순간 새로 그리므로 옛 내용을 볼 일은 없다.
 		private void OnUpdate()
 		{
 			if (EditorApplication.timeSinceStartup < _nextStatusPoll)
@@ -131,9 +139,10 @@ namespace DesktopWindowControl.EditorTools
 			_nextStatusPoll = EditorApplication.timeSinceStartup + StatusPollInterval;
 
 			var completedSteps = CheatGuard.GetCompletedStepsPolled();
-			var isLoggedIn     = completedSteps.HasFlag(CheatGuard.Step.Login);
+			var isInUse        = mouseOverWindow == this || focusedWindow == this;
+			var needsRefresh   = isInUse && completedSteps.HasFlag(CheatGuard.Step.Login);
 
-			if (completedSteps == _completedSteps && !isLoggedIn)
+			if (completedSteps == _completedSteps && !needsRefresh)
 			{
 				return;
 			}

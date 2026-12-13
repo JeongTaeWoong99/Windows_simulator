@@ -15,11 +15,12 @@ public static class ArtifactText
 
         return row.EffectType switch
         {
-            UserTraitEffect.SpeedAdd             => Lang.Format("UI.Artifact.EffectSpeed", IndustryName(row.Industry), value),
-            UserTraitEffect.YieldAdd             => Lang.Format("UI.Artifact.EffectYield", IndustryName(row.Industry), value),
-            UserTraitEffect.AppraiseCostDiscount => Lang.Format("UI.Artifact.EffectAppraise", value),
-            UserTraitEffect.RelicChanceAdd       => Lang.Format("UI.Artifact.EffectRelic", value),
-            _                                    => "",
+            UserTraitEffect.SpeedAdd               => Lang.Format("UI.Artifact.EffectSpeed", IndustryName(row.Industry), value),
+            UserTraitEffect.YieldAdd               => Lang.Format("UI.Artifact.EffectYield", IndustryName(row.Industry), value),
+            UserTraitEffect.AppraiseCostDiscount   => Lang.Format("UI.Artifact.EffectAppraise", value),
+            UserTraitEffect.RelicChanceAdd         => Lang.Format("UI.Artifact.EffectRelic", value),
+            UserTraitEffect.RaidPotionThresholdAdd => Lang.Format("UI.Artifact.EffectPotionThreshold", value),
+            _                                      => "",
         };
     }
 
@@ -43,7 +44,9 @@ public static class ArtifactText
             .Row(Lang.Get("UI.Artifact.Codex"), State(data, artifactTid))
             .Row(Lang.Get("UI.Inventory.Owned"), Lang.Format("UI.Inventory.CountUnit", $"{owned:N0}"))
             .Row(Lang.Get("UI.Equip.InstantSellPrice"), Lang.Format("UI.Equip.Gold", $"{SellCartModel.ArtifactInstantPrice(artifactTid):N0}"), Lang.Get("UI.Sell.Each"), null)
-            .Row(Lang.Get("UI.Equip.AuctionPrice"), AuctionModel.FormatBand(row.BasePrice), Lang.Get("UI.Sell.UnitPrice"), null);
+            .Row(Lang.Get("UI.Equip.AuctionPrice"),
+                 row.Tradable ? AuctionModel.FormatBand(row.BasePrice) : Lang.Get("UI.Artifact.NotTradable"),
+                 row.Tradable ? Lang.Get("UI.Sell.UnitPrice") : null, null);
     }
 
     // 효과가 붙는 산업 — None은 '전 산업'.

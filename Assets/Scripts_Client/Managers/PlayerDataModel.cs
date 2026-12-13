@@ -462,6 +462,24 @@ public class PlayerDataModel : MonoService<PlayerDataModel>
         return count;
     }
 
+    // 도감에 장착한 아티팩트 중 이 효과를 가진 것의 합(천분율). 산업을 가리지 않는 효과('Industry = None')만 센다 — 서버 'User.GetArtifactEffect'와 같다.
+    public int GetArtifactEffectSum(UserTraitEffect effect)
+    {
+        int sum = 0;
+
+        foreach (int artifactTid in _artifactCodex)
+        {
+            if (GameDataLoader.TryGetArtifact(artifactTid, out ArtifactTableRow artifact)
+                && artifact.EffectType == effect
+                && artifact.Industry == IndustryType.None)
+            {
+                sum += artifact.EffectValue;
+            }
+        }
+
+        return sum;
+    }
+
     // 이 유물 1개의 감정 비용 — 기본 비용에 장착한 아티팩트의 감정 할인을 붙인다(서버 'User.GetAppraiseCost'와 같은 식).
     // 0이면 골드 없이 여는 상자다. 실제 차감은 서버가 정한다 — 이 값은 보여 주고 미리 막는 데만 쓴다.
     public long GetAppraiseCost(int itemId)
@@ -473,19 +491,8 @@ public class PlayerDataModel : MonoService<PlayerDataModel>
             return 0L;
         }
 
-        int discount = 0;
-
-        foreach (int artifactTid in _artifactCodex)
-        {
-            if (GameDataLoader.TryGetArtifact(artifactTid, out ArtifactTableRow artifact)
-                && artifact.EffectType == UserTraitEffect.AppraiseCostDiscount
-                && artifact.Industry == IndustryType.None)
-            {
-                discount += artifact.EffectValue;
-            }
-        }
-
-        long scale = Constants.WorkSpeedScale;
+        int  discount = GetArtifactEffectSum(UserTraitEffect.AppraiseCostDiscount);
+        long scale    = Constants.WorkSpeedScale;
 
         return baseCost * (scale - Mathf.Clamp(discount, 0, MaxAppraiseDiscountPermille)) / scale;
     }

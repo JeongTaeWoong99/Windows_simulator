@@ -23,6 +23,12 @@ public static class EntityBlockText
     public static string? ForArtifact(PlayerDataModel data, int artifactTid)
         => data.IsArtifactLocked(artifactTid) ? LockedText : null;
 
+    // 이 아티팩트를 **경매장에** 올릴 수 없는 이유. 올릴 수 있으면 null.
+    // ※ 거래 불가('ArtifactTable.Tradable')는 경매만 막는다 — 즉시 판매는 된다(서버 'AuctionNotTradable' · #189).
+    public static string? ForArtifactAuction(PlayerDataModel data, int artifactTid)
+        => ForArtifact(data, artifactTid)
+           ?? (GameDataLoader.TryGetArtifact(artifactTid, out GameData.ArtifactTableRow row) && !row.Tradable ? Lang.Get("UI.Artifact.NotTradable") : null);
+
     // 이 장비를 내놓을 수 없는 이유. 내놓을 수 있으면 null.
     public static string? ForEquip(PlayerDataModel data, long equipId)
     {

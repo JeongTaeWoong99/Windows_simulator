@@ -33,6 +33,9 @@ public static class ItemUseLabel
                                                                     or ItemUseEffect.SlotBoxChance
                                                                     or ItemUseEffect.SlotBoxRelicChance;
 
+    // 인벤토리에서 쓸 수 없고 레이드에 가져가기만 하는가 — 레이드 물약(#189). 서버 'RaidOnlyItem'과 같은 기준.
+    public static bool IsRaidOnly(ItemUseEffect effect) => effect == ItemUseEffect.RaidHeal;
+
     // 효과 한 줄 — '작업속도 +30% · 판정 20회'. 모르는 효과면 빈 문자열(부르는 쪽이 줄을 뺀다)
     public static string Effect(ItemUseTableRow row) => row.UseEffect switch
     {
@@ -44,6 +47,7 @@ public static class ItemUseLabel
         ItemUseEffect.SlotBoxChance      => Lang.Format("UI.ItemUse.EffectBox", Percent(row.EffectValue), row.EffectCount),
         ItemUseEffect.SlotBoxRelicChance => Lang.Format("UI.ItemUse.EffectBoxRelic", Percent(row.EffectValue), row.EffectCount),
         ItemUseEffect.RaidTicket         => RaidTicketGain(row, 1),
+        ItemUseEffect.RaidHeal           => Lang.Format("UI.ItemUse.EffectRaidHeal", Percent(row.EffectValue)),
         _                                => "",
     };
 

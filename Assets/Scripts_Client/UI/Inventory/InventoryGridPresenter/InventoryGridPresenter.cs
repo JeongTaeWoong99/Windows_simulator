@@ -1213,11 +1213,11 @@ public class InventoryGridPresenter : MonoBehaviour
             return false;
         }
 
-        // 아티팩트 — 잠금만 막는다(착용이 없다 · T-188). 등록 창이 번호로 고른다.
+        // 아티팩트 — 잠금과 거래 불가만 막는다(착용이 없다 · T-188 · #189). 등록 창이 번호로 고른다.
         if (_currentTab == InventoryTab.Equipment && EquipSlotSource.IsArtifactKey(key))
         {
             int     artifactTid = EquipSlotSource.ArtifactTidOf(key);
-            string? blocked     = EntityBlockText.ForArtifact(_data, artifactTid);
+            string? blocked     = EntityBlockText.ForArtifactAuction(_data, artifactTid);
 
             if (blocked != null)
             {
@@ -2159,6 +2159,14 @@ public class InventoryGridPresenter : MonoBehaviour
         if (ItemUseLabel.TryGet(itemId, out var autoUse) && ItemUseLabel.IsAutoUsable(autoUse.UseEffect))
         {
             _wait.RaiseToast(Lang.Get("UI.ItemUse.TurnOnInSlot"));
+
+            return;
+        }
+
+        // 레이드 물약 — 여기서 쓰지 않는다. 레이드 화면의 물약 칸에서 가져갈 수를 고르게 안내한다(#189 — 서버도 'RaidOnlyItem'으로 거절한다)
+        if (ItemUseLabel.TryGet(itemId, out var raidOnly) && ItemUseLabel.IsRaidOnly(raidOnly.UseEffect))
+        {
+            _wait.RaiseToast(Lang.Get("UI.ItemUse.BringToRaid"));
 
             return;
         }

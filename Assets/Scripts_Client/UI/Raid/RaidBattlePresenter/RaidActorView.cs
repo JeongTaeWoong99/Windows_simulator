@@ -6,6 +6,7 @@ using UnityEngine.UI;
 // 어디에 어떤 자세로 있을지는 'RaidBattleStage'가 매 프레임 정해 넘긴다 — 이 View는 시간을 모른다.
 //
 // ■ 피벗은 발이다 — 루트의 자리가 곧 발 자리라, 깊이에 따라 크기가 바뀌어도 땅에서 뜨지 않는다.
+// ■ 땅속으로 들어가는 배우는 그림 묶음을 내리면서 바닥 아래로 내려간 만큼 잘라 낸다('SetSunk') — 가림막 없이 'Image'의 세로 채우기로 한다.
 // ■ 캐릭터 그림은 전부 왼쪽을 본다 — 오른쪽을 볼 배우(아군)는 그림 묶음만 뒤집는다. 이름은 뒤집히지 않는다.
 public class RaidActorView : MonoBehaviour
 {
@@ -41,6 +42,8 @@ public class RaidActorView : MonoBehaviour
     private float _pixelScale = 1f; // 그림 한 점의 배율 (깊이를 곱하기 전)
     private float _bodyHeight;      // 몸 높이 — 이름 자리와 맞은 자리를 정한다(깊이를 곱하기 전)
     private bool  _facesRight;
+    private bool  _isFallen;
+    private bool  _isSunk;
 
     public RectTransform Rect => (RectTransform)transform;
 
@@ -79,6 +82,7 @@ public class RaidActorView : MonoBehaviour
 
         healthBar.Set(1f, instant: true);
         SetFallen(0f, 1f);
+        SetSunk(0f);
         SetHitFx(null, 1f);
     }
 
@@ -120,11 +124,37 @@ public class RaidActorView : MonoBehaviour
         art.localRotation = Quaternion.Euler(0f, 0f, _facesRight ? tiltDegrees : -tiltDegrees);
         artGroup.alpha    = alpha;
 
-        bool standing = alpha >= 1f;
+        _isFallen = alpha < 1f;
+        ShowOverhead();
+    }
 
-        if (overhead.gameObject.activeSelf != standing)
+    // 땅속으로 들어간 정도 — 0이면 땅 위, 1이면 다 들어갔다. 'SetPose' 다음에 부른다(그림의 높이를 쓴다).
+    public void SetSunk(float sunk)
+    {
+        bool isSunk = sunk > 0f;
+
+        if (isSunk || _isSunk)
         {
-            overhead.gameObject.SetActive(standing);
+            body.type       = isSunk ? Image.Type.Filled : Image.Type.Simple;
+            body.fillMethod = Image.FillMethod.Vertical;
+            body.fillOrigin = (int)Image.OriginVertical.Top;
+            body.fillAmount = 1f - sunk;
+
+            body.rectTransform.anchoredPosition = new Vector2(0f, -sunk * body.rectTransform.sizeDelta.y);
+        }
+
+        _isSunk = isSunk;
+        ShowOverhead();
+    }
+
+    // 이름과 체력은 땅 위에 서 있을 때만 보인다
+    private void ShowOverhead()
+    {
+        bool shown = !_isFallen && !_isSunk;
+
+        if (overhead.gameObject.activeSelf != shown)
+        {
+            overhead.gameObject.SetActive(shown);
         }
     }
 

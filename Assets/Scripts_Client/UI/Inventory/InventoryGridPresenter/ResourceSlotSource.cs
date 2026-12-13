@@ -167,7 +167,8 @@ public class ResourceSlotSource : InventorySlotSource
         // 길이는 다른 줄을 줄여 감당한다(빈 장비 한 줄 · 잠금은 상태 줄).
         return AddControls(content, rows =>
         {
-            if (ItemUseLabel.IsUsable(itemId))
+            // 레이드 물약은 여기서 쓰지 않는다 — 효과 줄에 '레이드에서'라고 적혀 있다
+            if (ItemUseLabel.TryGet(itemId, out var use) && !ItemUseLabel.IsRaidOnly(use.UseEffect))
             {
                 rows.Row(Lang.Get("UI.Inventory.LeftClick"), Lang.Get("UI.ItemUse.Use"));
             }

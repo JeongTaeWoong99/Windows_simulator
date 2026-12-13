@@ -1,6 +1,6 @@
 # CI (GitHub Actions)
 
-> 최종 업데이트: 2026-10-28 (PR 커버리지 코멘트 권한 · PR에서는 INDEX 검사를 건너뛴다 — T-187) · 2026-10-18 (일감 정합성 검사 `tasks-check.yml` — T-129)
+> 최종 업데이트: 2026-12-14 (클라 빌드에 버전을 넣는다 — #198) · 2026-10-28 (PR 커버리지 코멘트 권한 · PR에서는 INDEX 검사를 건너뛴다 — T-187) · 2026-10-18 (일감 정합성 검사 `tasks-check.yml` — T-129)
 > 관련: [`Server/docs/테스트커버리지.md`](../Server/docs/테스트커버리지.md) · [`CLAUDE.md`](../CLAUDE.md)
 
 `.github/workflows/` 아래 워크플로 5개가 있다.
@@ -85,6 +85,14 @@ Unity는 라이선스 없이 CI에서 돌지 않는다. **아래는 사람이 �
 `UNITY_LICENSE`가 비어 있으면 경고만 남기고 나머지 스텝을 전부 건너뛴다.
 시크릿을 넣기 전까지 PR마다 빨간 X가 뜨면 **CI 신호 자체가 무의미해지기** 때문이다.
 
+### 버전 넣기 (2026-12-14 · 이슈 #198)
+
+빌드마다 `<회차>.<빌드 번호>+<커밋 앞 7자리>`를 Unity의 `bundleVersion`으로 넣는다(`client-ci.yml`의 '버전 정하기' → `versioning: Custom`).
+게임 화면 오른쪽 아래에 `v261219.57 · a1b2c3d`로 보인다 — 피드백이 어느 빌드의 것인지 화면만 보고 안다.
+
+- 회차는 2주마다 오는 회의 토요일이다. 기준 `2026-12-19`에서 14일씩 더해 오늘(한국 시각) 이후 첫 회차를 고른다 — **회의 요일이나 주기가 바뀌면 기준 날짜를 고친다.**
+- 에디터와 손으로 뽑은 빌드는 `ProjectSettings`의 `1.0` 그대로다.
+
 ### 왜 ubuntu에서 Windows 빌드가 되나
 
 스크립팅 백엔드가 **Mono**다(`ProjectSettings.asset`에 Standalone 항목이 없어 기본값).
@@ -110,6 +118,7 @@ Unity Test Framework는 어셈블리 경계를 요구한다 — 클라 테스트
 | ubuntu에서 `SQLite 3.13.0` 패키지(win7 RID) 복원 | 테스트가 실제 DB를 안 건드리므로 괜찮을 것. 실패하면 `runs-on: windows-latest` |
 | game-ci에 **Unity 6000.3.10f1** 이미지가 있는지 | 없으면 가장 가까운 6000.3.x로 내린다 |
 | 러너 디스크 용량 | `free-disk-space`로 미리 비우지만 모자라면 `large-packages: true` |
+| 버전 값(`261219.57+a1b2c3d`)을 unity-builder가 그대로 받는지 | 형식을 거절하면 `+`를 `-`로 바꾼다(`VersionLabelView`의 자리도 함께) |
 | Unity 빌드 시간 | 첫 실행은 Library 캐시가 없어 오래 걸린다(20~40분). 이후 캐시가 붙는다 |
 
 ---
