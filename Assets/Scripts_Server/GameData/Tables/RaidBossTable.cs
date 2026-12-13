@@ -10,18 +10,20 @@ namespace GameData
     [MemoryPackable]
     public partial class RaidBossTableRow
     {
-        public int    RaidBossTID            { get; set; }        // int [1..-]
-        public string Name                   { get; set; } = "";  // lstring
-        public int    UnlockTID              { get; set; }        // int [1..-]
-        public int    Level                  { get; set; }        // int [1..-]
-        public int    Attack                 { get; set; }        // int [1..-]
-        public int    Health                 { get; set; }        // int [1..-]
-        public int    AttackIntervalMs       { get; set; }        // int [100..60000]
-        public int    RewardBoxItemTID       { get; set; }        // int [1..-]
-        public int    RewardGold             { get; set; }        // int [1..-]
-        public int    RewardArtifactTID      { get; set; }        // int [1..-]
-        public int    ArtifactChancePermille { get; set; }        // int [0..10]
-        public string Description            { get; set; } = "";  // string 기본="" [기획 메모 — 로직에서 읽지 않는다]
+        public int    RaidBossTID             { get; set; }                               // int [1..-]
+        public string Name                    { get; set; } = "";                         // lstring
+        public int    UnlockTID               { get; set; }                               // int [1..-]
+        public int    Level                   { get; set; }                               // int [1..-]
+        public int    Attack                  { get; set; }                               // int [1..-]
+        public int    Health                  { get; set; }                               // int [1..-]
+        public int    AttackIntervalMs        { get; set; }                               // int [100..60000]
+        public int    RewardBoxItemTID        { get; set; }                               // int [1..-]
+        public int    RewardGold              { get; set; }                               // int [1..-]
+        public int    RewardMaterialTID       { get; set; }                               // int [1..-]
+        public int    RewardMaterialCount     { get; set; }                               // int [1..-]
+        public int[]  RewardArtifactTIDs      { get; set; } = System.Array.Empty<int>();  // int[]
+        public int[]  ArtifactChancePermilles { get; set; } = System.Array.Empty<int>();  // int[] [0..10]
+        public string Description             { get; set; } = "";                         // string 기본="" [기획 메모 — 로직에서 읽지 않는다]
 
         /// <summary>Name의 번역 키 — Loc.Get(row.NameLocKey)</summary>
         [MemoryPackIgnore] public string NameLocKey => "RaidBoss." + RaidBossTID + ".Name";

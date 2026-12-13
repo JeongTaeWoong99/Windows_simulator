@@ -301,7 +301,7 @@ public class ArtifactCodexPresenter : MonoBehaviour
         {
             bossOrder++;
 
-            if (boss.RewardArtifactTID == row.ArtifactTID)
+            if (System.Array.IndexOf(boss.RewardArtifactTIDs, row.ArtifactTID) >= 0)
             {
                 return (SpecialSource.Raid, bossOrder);
             }

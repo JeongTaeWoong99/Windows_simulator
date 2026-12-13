@@ -319,11 +319,13 @@ public sealed class GachaService : Singleton<GachaService>
 
     private static List<(GachaEntry Entry, int Count)> RollRaidBoxes(RaidBoxReward reward, int count)
     {
-        var rolled = new List<(GachaEntry Entry, int Count)>(count * 2);
+        var rolled = new List<(GachaEntry Entry, int Count)>(count * 3);
         for (int index = 0; index < count; index++)
         {
             var opened = reward.Open(Random.Shared.Next(RaidBoxReward.RollCount));
             rolled.Add((new GachaEntry(0, GachaRewardType.Gold, 0, opened.Gold, 0), opened.Gold));
+            rolled.Add((new GachaEntry(0, GachaRewardType.Item, opened.MaterialTid, opened.MaterialCount, 0),
+                        opened.MaterialCount));
             if (opened.ArtifactTid is int artifactTid)
             {
                 rolled.Add((new GachaEntry(0, GachaRewardType.Artifact, artifactTid, 1, 0), 1));

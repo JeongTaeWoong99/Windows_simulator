@@ -9,8 +9,18 @@
     "AttackIntervalMs": 3200,
     "RewardBoxItemTID": 100075,
     "RewardGold": 250,
-    "RewardArtifactTID": 23,
-    "ArtifactChancePermille": 5,
+    "RewardMaterialTID": 100087,
+    "RewardMaterialCount": 1,
+    "RewardArtifactTIDs": [
+      40,
+      41,
+      23
+    ],
+    "ArtifactChancePermilles": [
+      5,
+      3,
+      2
+    ],
     "Description": "입문 레이드"
   },
   {
@@ -23,8 +33,20 @@
     "AttackIntervalMs": 4000,
     "RewardBoxItemTID": 100078,
     "RewardGold": 250,
-    "RewardArtifactTID": 39,
-    "ArtifactChancePermille": 5,
+    "RewardMaterialTID": 100088,
+    "RewardMaterialCount": 1,
+    "RewardArtifactTIDs": [
+      42,
+      43,
+      44,
+      39
+    ],
+    "ArtifactChancePermilles": [
+      4,
+      3,
+      2,
+      1
+    ],
     "Description": "장기전형 — 화력 시험 (T-223 · 수치 임시)"
   }
 ]

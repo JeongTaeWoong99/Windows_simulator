@@ -20,9 +20,33 @@ public class RaidSheetTest
             var box = GameTable.ItemTable[boss.RewardBoxItemTID];
             (box.ItemType, GameTable.GachaInfoTable[box.OpenGachaId].CostCurrency)
                 .ShouldBe((ItemType.Box, CurrencyType.None));
-            GameTable.ArtifactTable.Contains(boss.RewardArtifactTID).ShouldBeTrue();
-            boss.ArtifactChancePermille.ShouldBeInRange(0, RaidBoxReward.MaxArtifactChancePermille);
+            boss.RewardArtifactTIDs.Length.ShouldBe(boss.ArtifactChancePermilles.Length);
+            boss.RewardArtifactTIDs.ShouldAllBe(tid => GameTable.ArtifactTable.Contains(tid));
+            boss.ArtifactChancePermilles.Sum().ShouldBeInRange(0, RaidBoxReward.MaxArtifactChancePermille);
         }
+    }
+
+    [Fact]
+    public void 보스_재료는_보스마다_다르고_그_보스_상자에서만_나온다()
+    {
+        var bosses = GameTable.RaidBossTable.All;
+        bosses.Select(r => r.RewardMaterialTID).ToHashSet().Count.ShouldBe(bosses.Count);
+
+        foreach (var boss in bosses)
+        {
+            (GameTable.ItemTable[boss.RewardMaterialTID].ItemType, boss.RewardMaterialCount > 0).ShouldBe((ItemType.Misc, true));
+            GameTable.GachaItemTable.All.ShouldNotContain(r => r.ItemTID == boss.RewardMaterialTID);
+        }
+    }
+
+    [Fact]
+    public void 보스_아티팩트는_보스마다_일반부터_한_등급씩_있다()
+    {
+        // Lv1 돌문 수호자 = 일반·고급·희귀 · Lv30 백년 소나무 정령 = + 영웅 (T-224)
+        string RaritiesOf(int bossTid) => string.Join(",",
+            GameTable.RaidBossTable[bossTid].RewardArtifactTIDs.Select(tid => GameTable.ArtifactTable[tid].GlobalRarity));
+
+        (RaritiesOf(1), RaritiesOf(3)).ShouldBe(("Common,Uncommon,Rare", "Common,Uncommon,Rare,Epic"));
     }
 
     [Fact]

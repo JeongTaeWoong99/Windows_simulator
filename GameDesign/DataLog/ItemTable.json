@@ -2540,7 +2540,7 @@
     "BasePrice": 0,
     "OpenGachaId": 36,
     "Description": "입문 레이드 보상",
-    "Tooltip": "골드를 받고 낮은 확률로 아티팩트를 얻는다.",
+    "Tooltip": "골드와 보스 재료를 받고 낮은 확률로 아티팩트를 얻는다.",
     "OpenCostGold": 0
   },
   {
@@ -2564,7 +2564,31 @@
     "BasePrice": 0,
     "OpenGachaId": 39,
     "Description": "레이드 Lv30 보상 (T-223)",
-    "Tooltip": "골드를 받고 낮은 확률로 아티팩트를 얻는다.",
+    "Tooltip": "골드와 보스 재료를 받고 낮은 확률로 아티팩트를 얻는다.",
+    "OpenCostGold": 0
+  },
+  {
+    "ItemTID": 100087,
+    "Name": "수호자의 돌조각",
+    "ItemType": "Misc",
+    "GlobalRarity": "Uncommon",
+    "MaxStack": 9999,
+    "BasePrice": 100,
+    "OpenGachaId": 0,
+    "Description": "돌문 수호자 레이드 전용 재료 · 쓰는 곳 미정 (T-224)",
+    "Tooltip": "돌문 수호자 레이드에서만 얻는 재료.",
+    "OpenCostGold": 0
+  },
+  {
+    "ItemTID": 100088,
+    "Name": "백년 송진",
+    "ItemType": "Misc",
+    "GlobalRarity": "Rare",
+    "MaxStack": 9999,
+    "BasePrice": 500,
+    "OpenGachaId": 0,
+    "Description": "백년 소나무 정령 레이드 전용 재료 · 쓰는 곳 미정 (T-224)",
+    "Tooltip": "백년 소나무 정령 레이드에서만 얻는 재료.",
     "OpenCostGold": 0
   },
   {

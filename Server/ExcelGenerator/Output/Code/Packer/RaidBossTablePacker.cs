@@ -14,18 +14,20 @@ namespace GameData
         /// <summary>셀 배열(파싱된 컬럼 순서)을 강타입 Row로 변환한다.</summary>
         public static RaidBossTableRow Parse(string[] cells) => new()
         {
-            RaidBossTID            = PackerUtil.ParseInt(cells[0], Table, "RaidBossTID", 1, null),
-            Name                   = PackerUtil.RequireString(cells[1], Table, "Name"),
-            UnlockTID              = PackerUtil.ParseInt(cells[2], Table, "UnlockTID", 1, null),
-            Level                  = PackerUtil.ParseInt(cells[3], Table, "Level", 1, null),
-            Attack                 = PackerUtil.ParseInt(cells[4], Table, "Attack", 1, null),
-            Health                 = PackerUtil.ParseInt(cells[5], Table, "Health", 1, null),
-            AttackIntervalMs       = PackerUtil.ParseInt(cells[6], Table, "AttackIntervalMs", 100, 60000),
-            RewardBoxItemTID       = PackerUtil.ParseInt(cells[7], Table, "RewardBoxItemTID", 1, null),
-            RewardGold             = PackerUtil.ParseInt(cells[8], Table, "RewardGold", 1, null),
-            RewardArtifactTID      = PackerUtil.ParseInt(cells[9], Table, "RewardArtifactTID", 1, null),
-            ArtifactChancePermille = PackerUtil.ParseInt(cells[10], Table, "ArtifactChancePermille", 0, 10),
-            Description            = cells[11].Length > 0 ? PackerUtil.RequireString(cells[11], Table, "Description") : "",
+            RaidBossTID             = PackerUtil.ParseInt(cells[0], Table, "RaidBossTID", 1, null),
+            Name                    = PackerUtil.RequireString(cells[1], Table, "Name"),
+            UnlockTID               = PackerUtil.ParseInt(cells[2], Table, "UnlockTID", 1, null),
+            Level                   = PackerUtil.ParseInt(cells[3], Table, "Level", 1, null),
+            Attack                  = PackerUtil.ParseInt(cells[4], Table, "Attack", 1, null),
+            Health                  = PackerUtil.ParseInt(cells[5], Table, "Health", 1, null),
+            AttackIntervalMs        = PackerUtil.ParseInt(cells[6], Table, "AttackIntervalMs", 100, 60000),
+            RewardBoxItemTID        = PackerUtil.ParseInt(cells[7], Table, "RewardBoxItemTID", 1, null),
+            RewardGold              = PackerUtil.ParseInt(cells[8], Table, "RewardGold", 1, null),
+            RewardMaterialTID       = PackerUtil.ParseInt(cells[9], Table, "RewardMaterialTID", 1, null),
+            RewardMaterialCount     = PackerUtil.ParseInt(cells[10], Table, "RewardMaterialCount", 1, null),
+            RewardArtifactTIDs      = PackerUtil.ParseIntArray(cells[11], Table, "RewardArtifactTIDs"),
+            ArtifactChancePermilles = PackerUtil.ParseIntArray(cells[12], Table, "ArtifactChancePermilles", 0, 10),
+            Description             = cells[13].Length > 0 ? PackerUtil.RequireString(cells[13], Table, "Description") : "",
         };
 
         /// <summary>모든 행을 파싱해 MemoryPack 바이너리로 직렬화한다. 실패 시 행 번호를 포함해 예외를 던진다.</summary>
