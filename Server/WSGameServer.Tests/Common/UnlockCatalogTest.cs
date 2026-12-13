@@ -123,11 +123,12 @@ public class UnlockCatalogTest
         var catalog = new UnlockCatalog();
         catalog.LoadAll();
 
-        // 작업슬롯 해금 8개와 레이드 해금 3개(레이드 2001 · 회색곰 우두머리 2002 · 백년 소나무 정령 2003)다.
-        catalog.Count.ShouldBe(11);
+        // 작업슬롯 해금 8개와 레이드 해금 4개(레이드 2001 · 회색곰 우두머리 2002 · 백년 소나무 정령 2003 · 갱도 박쥐 군주 2004)다.
+        catalog.Count.ShouldBe(12);
         catalog.TryGetUnlock(2001, out _).ShouldBeTrue();
         catalog.TryGetUnlock(2002, out _).ShouldBeTrue();
         catalog.TryGetUnlock(2003, out _).ShouldBeTrue();
+        catalog.TryGetUnlock(2004, out _).ShouldBeTrue();
         catalog.WorkSlots.Select(s => s.WorkSlotTID).ShouldBe(Enumerable.Range(0, 10));
 
         // 상한 칸(9번)은 1009가 연다. 시작 2칸(0·1번)은 해금 0이다.

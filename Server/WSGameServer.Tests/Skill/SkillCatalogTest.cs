@@ -29,6 +29,15 @@ public class SkillCatalogTest
     }
 
     [Fact]
+    public void 실데이터의_갱도_박쥐_군주는_흡혈_300을_가지고_액티브는_없다()
+    {
+        var catalog = new SkillCatalog();
+        catalog.LoadAll();
+
+        (catalog.LifeStealOf(SkillOwnerType.RaidBoss, 4), catalog.ActiveSkillsOf(SkillOwnerType.RaidBoss, 4).Count).ShouldBe((300, 0));
+    }
+
+    [Fact]
     public void 흡혈은_더하고_액티브는_보유_TID_순서다()
     {
         var catalog = new SkillCatalog();
