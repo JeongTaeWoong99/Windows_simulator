@@ -3,7 +3,7 @@
 이 폴더가 **할 일의 단일 목록**이다. 일감 1개 = 파일 1개이며, 아래 INDEX(표 셋)가 전체 현황이다.
 작성·갱신은 [`task-writer`](../.claude/skills/common/task-writer/SKILL.md), 확인은 [`task-reader`](../.claude/skills/common/task-reader/SKILL.md)를 따른다.
 
-- **2주 회차로 굴러간다 (2026-09-28).** 격주 토 22:00 회의 — 그날 릴리즈한 서버·클라 빌드로 플레이하고 피드백은 다음 회차에 반영한다. 일감의 `목표`와 이슈의 마일스톤이 그 회차(`YYMMDD`)다. 다음 회차: **`261205`**.
+- **2주 회차로 굴러간다 (2026-09-28).** 격주 토 22:00 회의 — 그날 릴리즈한 서버·클라 빌드로 플레이하고 피드백은 다음 회차에 반영한다. 일감의 `목표`와 이슈의 마일스톤이 그 회차(`YYMMDD`)다. 다음 회차: **`261219`**.
 - **일감은 앞으로 할 일**, [`.claude/Agent/`](../.claude/Agent/README.md)는 이미 한 일이다. 섞지 않는다.
 - **INDEX는 지금 굴러가는 것만** 담는다. 끝난 것은 [`archive/`](archive/README.md)로 내려간다.
 - **INDEX에 없는 남은 일이 두 폴더에 더 있다 (2026-09-26).** 남은 일 목록과 섞이지 않게 뺐다 — 평소에는 열지 않는다.
@@ -36,7 +36,8 @@
 | ID | 제목 | 담당 | 상태 | 우선순위 | 목표 |
 |----|------|------|------|----------|------|
 | [T-210](T-210-스팀파트너가입앱등록.md) | 배포 — **스팀 파트너 가입 · 앱 등록** · 개인 명의 · 서류 → $100 → 은행·세금·신원 → AppID · Web API 키(T-207) · $100 결제·세금 제출 ✅ · **신원 확인 대기(최대 45영업일)** · 대기 중 여권 · 480 연동 · [이슈 #144](https://github.com/JeongTaeWoong99/Windows_simulator/issues/144) | 태웅 | In Progress | 높음 | 261219 |
-| [T-209](T-209-테마상자열기보상.md) | 기획·데이터 — **테마 상자 열기 보상** ✅ 확정 2026-12-03 · 상자 1개 = 판정 10번어치 · 판정당 2% · 칸 비율 장비 32.66 · 캐릭터 16.33 · 자원 20 · 골드 20 · 소모품 10.21 · 아티팩트 0.8(%) · [PR #173](https://github.com/JeongTaeWoong99/Windows_simulator/pull/173) · 남은 것: 클라 상자 열기 검증 · [이슈 #149](https://github.com/JeongTaeWoong99/Windows_simulator/issues/149) | 진우 | Resolve | 높음 | 261219 |
+| [T-209](T-209-테마상자열기보상.md) | 기획·데이터 — **테마 상자 열기 보상** ✅ 확정 2026-12-03 · 상자 1개 = 판정 10번어치 · 판정당 2% · 칸 비율 장비 32.66 · 캐릭터 16.33 · 자원 20 · 골드 20 · 소모품 10.21 · 아티팩트 0.8(%) · [PR #173](https://github.com/JeongTaeWoong99/Windows_simulator/pull/173) · 클라 상자 열기 실측 ✅ 2026-12-13 · [이슈 #149](https://github.com/JeongTaeWoong99/Windows_simulator/issues/149) | 진우 | Resolve | 높음 | 261219 |
+| [T-218](T-218-클라레이드.md) | 클라 — **레이드 화면 4개 · 전투 기록 재생** · 보스 3종 그림 · 스킬 이름 · 잠금 조건 문구 · 보상 2열 ✅ · 남은 것: 태웅 눈 확인 · 도감 레이드 줄 결정 → [이슈 #136](https://github.com/JeongTaeWoong99/Windows_simulator/issues/136) 닫기 | 태웅 | Resolve | 높음 | 261219 |
 | [T-207](T-207-스팀로그인인증.md) | 서버 — **스팀 로그인 인증** · Web API 티켓 검증 · 스팀에서 실행하면 바로 게임 · AppID($100)는 출시 준비 때 · 그전엔 480·개발용 로그인 · [이슈 #144](https://github.com/JeongTaeWoong99/Windows_simulator/issues/144) | 진우 | In Progress | 보통 | 261219 |
 | [T-183](T-183-거점건물특성트리개편.md) | 기획·서버 — **거점 개편** · 분류별 건물 5개 · 업그레이드 자원+골드 · 건물별 특성 트리(Lv1당 1점 · 앞 노드 다 찍어야 다음) · 계정 레벨 = 건물 레벨 상한(최대 150) · [목업](../GameDesign/design/ui/거점목업.html) · [이슈 #75](https://github.com/JeongTaeWoong99/Windows_simulator/issues/75) | 진우 | In Progress | 높음 | 261219 |
 | [T-108](T-108-레벨형특성산출량.md) | 특성을 **레벨형**으로 · **산출량** 특성 신설(공통 · 산업별) — 포인트는 계정 레벨마다 1점 · 마일스톤 역산에서 나옴 | 진우 | In Progress | 높음 | 261219 |
@@ -47,15 +48,18 @@
 | [T-220](T-220-레이드보스스킬.md) | 서버 — **레이드 보스 스킬** · `RaidSkillTable` · 대상 규칙 전체·맨 앞·맨 뒤 · 1초 첫 사용 → 쿨타임 · 겹치면 스킬 먼저 · 로그에 스킬 식별자 · [T-219](T-219-회색곰우두머리추가.md)의 선행 | 진우 | Resolve | 높음 | 261219 |
 | [T-221](T-221-레이드물약.md) | 서버 — **레이드 물약** · 소·중·대 · 주머니 하나 · 상한 N · 자동 사용(대부터·본인만) · 승패 무관 소모 · 상점 | 진우 | New | 보통 | 261219 |
 | [T-222](T-222-레이드해금숙소레벨.md) | 서버 — **레이드 해금(2001) = 숙소 레벨** · 해금 표에 건물 레벨 조건 · 레이드 진입 자동 해금 제거 | 진우 | Resolve | 보통 | 261219 |
+| [T-223](T-223-백년소나무정령추가.md) | 데이터·서버 — **백년 소나무 정령 추가**(Lv30 · 산기슭) · 장기전형 · 해금 2003(계정 Lv30) · **후속 보스 자동 해금** · [PR #178](https://github.com/JeongTaeWoong99/Windows_simulator/pull/178) 머지 ✅ · 클라 실측 ✅ | 진우 | Resolve | 보통 | 261219 |
 | [T-224](T-224-숙소트리노드.md) | 서버 — **숙소 트리 1차 3노드** · 캐릭터 경험치 +2%×15 · 레이드 체력·공격력 +2%×10 · 물약 주머니 9단계(T-221 이후) | 진우 | Resolve | 보통 | 261219 |
 | [T-217](T-217-레이드권상자지급.md) | 데이터·서버 — **레이드권** `100076` · 테마 상자 2~12% · 쓰면 티켓 +1 · 3장 초과 허용 · 마이그레이션 0019 · [PR #176](https://github.com/JeongTaeWoong99/Windows_simulator/pull/176) · 클라 몫은 [#136](https://github.com/JeongTaeWoong99/Windows_simulator/issues/136) | 진우 | Resolve | 보통 | 261219 |
 | [T-219](T-219-회색곰우두머리추가.md) | 데이터 — **회색곰 우두머리 추가**(Lv20 · 산기슭) · 포효 · 전용 상자 · 아티팩트 038 · 해금 계정 레벨 + 2001 · 돌문 수호자 상향 · 선행 [T-220](T-220-레이드보스스킬.md) | 진우 | Resolve | 보통 | 261219 |
-| [T-223](T-223-백년소나무정령추가.md) | 데이터·서버 — **백년 소나무 정령 추가**(Lv30 · 산기슭) · 장기전형 · 해금 2003(계정 Lv30) · **후속 보스 자동 해금** · [PR #178](https://github.com/JeongTaeWoong99/Windows_simulator/pull/178) | 진우 | Resolve | 보통 | 261219 |
 | [T-225](T-225-레이드보스상자구성.md) | 데이터·서버 — **레이드 보스 상자 구성** · 골드 + 전용 재료 확정 + 등급별 아티팩트(일반~희귀 · Lv30 영웅) 합 1% · 023·039·038 Special → 등급 · [PR #181](https://github.com/JeongTaeWoong99/Windows_simulator/pull/181) | 진우 | Resolve | 보통 | 261219 |
+| [T-226](T-226-회색곰밸런스.md) | 데이터 — **회색곰 우두머리 밸런스** · 공격 56 · 체력 825 · 평균 스펙이 보스 레벨 +2~5에서 깬다 · [PR #184](https://github.com/JeongTaeWoong99/Windows_simulator/pull/184) 머지 ✅ | 진우 | Resolve | 보통 | 261219 |
 | [T-076](T-076-성장재료소비처.md) | 기획 — 자원·캐릭터·장비를 성장 재료로 쓸지 (중복 개체의 출구) — ✅ 캐릭터 = **응축 ★** · 장비 = **분해 → 재료** (2026-10-07) · 남은 것: 자원 먹이기 · A안(산업 자원 → 장비 강화) 판단 — [T-125](archive/T-125-산업특성화.md) ✅ 끝남 · [이슈 #42](https://github.com/JeongTaeWoong99/Windows_simulator/issues/42) | 진우 | In Progress | 보통 | 261219 |
 | [T-150](T-150-발굴유물감정기획.md) | 기획 — **유적 발굴 고유 콘텐츠** · 미감정 유물 → 골드로 감정 → 보상 · 낮은 확률로 아티팩트(보유 = 계정 영구 효과) · 서버 구현까지 끝 | 진우 | In Progress | 보통 | 261219 |
-| [T-212](T-212-슬롯소모품자동사용확대.md) | 클라 — **나침반 슬롯 자동 사용 ON/OFF** · 인벤토리 클릭은 안내로 · 클라 ✅ · 나침반 데이터 ✅([T-216](T-216-나침반2종정리.md)) · 실측만 남음 · [이슈 #168](https://github.com/JeongTaeWoong99/Windows_simulator/issues/168)(#153 합침) | 태웅 | In Progress | 보통 | 261219 |
-| [T-216](T-216-나침반2종정리.md) | 데이터·서버 — **나침반 2종 정리** · 1개 = 판정 1번 · 은빛 나침반 삭제 → 황금으로(마이그레이션 0018) · [PR #172](https://github.com/JeongTaeWoong99/Windows_simulator/pull/172) · 남은 것: 클라 실측(T-212) · [이슈 #168](https://github.com/JeongTaeWoong99/Windows_simulator/issues/168) | 진우 | Resolve | 보통 | 261219 |
+| [T-216](T-216-나침반2종정리.md) | 데이터·서버 — **나침반 2종 정리** · 1개 = 판정 1번 · 은빛 나침반 삭제 → 황금으로(마이그레이션 0018) · [PR #172](https://github.com/JeongTaeWoong99/Windows_simulator/pull/172) · 클라 실측 ✅ 2026-12-13(T-212) · [이슈 #168](https://github.com/JeongTaeWoong99/Windows_simulator/issues/168) | 진우 | Resolve | 보통 | 261219 |
+| [T-227](T-227-캐릭터픽셀굵기.md) | 아트 — **캐릭터 픽셀 굵기 맞추기** · 골렘 4종 · 뿔쥐 · 동굴 박쥐 · 가시 슬라임 · 전사 · 흑기사 · 백기사 · 그림자 마법사 11종 ✅ (점 크기 1.6~3.15 → 0.80~1.05) · 남은 것: 태웅 눈 확인 | 태웅 | Resolve | 보통 | 261219 |
+| [T-229](T-229-자원아이콘채우기.md) | 아트 — **자원 아이콘 빈칸 채우기** · 없던 42개 새로 · 이름 바뀐 127건 다시 판정 ✅ · 119 크레딧 · 남은 것: 태웅 눈 확인 | 태웅 | Resolve | 보통 | 261219 |
+| [T-230](T-230-클라숙소트리.md) | 클라 — **숙소 트리 노드 3개** · 경험치 · 레이드 체력·공격력 · 물약 주머니 ✅ · 남은 것: 태웅 눈 확인 → [이슈 #183](https://github.com/JeongTaeWoong99/Windows_simulator/issues/183) 닫기 | 태웅 | Resolve | 보통 | 261219 |
 
 ### ⏸ 남이 먼저 해야 한다
 
@@ -63,7 +67,7 @@
 
 | ID | 제목 | 담당 | 상태 | **무엇을 기다리나** | 우선순위 |
 |----|------|------|------|--------------------|----------|
-| [T-211](T-211-스팀로그인클라연동.md) | 클라 — **스팀 로그인 연동** · 에디터 Id 유지 · 빌드는 로그인 화면 없이 바로 게임 · 실행 경로별 환경 표 · 에디터 시험 환경 ✅ (480 실측 2026-11-23) · [이슈 #152](https://github.com/JeongTaeWoong99/Windows_simulator/issues/152) · [#144](https://github.com/JeongTaeWoong99/Windows_simulator/issues/144) | 태웅 | In Progress | 서버 설정 확인(#152 · T-207) · AppID(T-210) | 높음 |
+| [T-211](T-211-스팀로그인클라연동.md) | 클라 — **스팀 로그인 연동** · 에디터 Id 유지 · 빌드는 로그인 화면 없이 바로 게임 · 실행 경로별 환경 표 · 에디터 시험 환경 ✅ (480 실측 2026-11-23) · [이슈 #152](https://github.com/JeongTaeWoong99/Windows_simulator/issues/152) · [#144](https://github.com/JeongTaeWoong99/Windows_simulator/issues/144) | 태웅 | In Progress | AppID(T-210) · 원격 서버 Web API 키(빌드 실측) | 높음 |
 | [T-214](T-214-스팀업적.md) | 클라 — **스팀 업적** · 구조 ✅ `SteamAchievementManager.Unlock` · 480 걸기·되돌리기 에디터 ✅ · 남은 것: 목록(기획) · 판정 위치 · 빌드 시험 | 태웅 | In Progress | 업적 목록(기획) · 등록은 AppID(T-210) | 보통 |
 
 ### 🎨 뒤로 미뤘다
@@ -76,7 +80,7 @@
 > 지금은 비어 있다. 🎨만 남은 **클라** 일감(T-031·T-015·T-052·T-039)은 [`art/`](art/README.md)로, T-051은 [`later/`](later/README.md)로 옮겼다(2026-09-28).
 > 나머지 🎨는 항목 하나로 다른 일감 안에 산다 — 지금은 없다(T-033 연출 2026-10-09 끝).
 
-> 끝난 일감 192건은 [`archive/README.md`](archive/README.md)에 있다.
+> 끝난 일감 194건은 [`archive/README.md`](archive/README.md)에 있다.
 
 ---
 

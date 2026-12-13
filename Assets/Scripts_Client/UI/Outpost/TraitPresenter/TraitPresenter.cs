@@ -20,9 +20,6 @@ using UnityEngine.UI;
 // 비용·효과는 레벨마다 같다('UserTraitTable'). 조건은 앞 노드를 최대까지 찍는 것과 건물 포인트다.
 public class TraitPresenter : MonoBehaviour
 {
-    // 열 이름의 번역 키 — 도움말의 종류 설명이 쓴다. 개척 · 속도 · 산출량 순서다.
-    private static readonly string[] KindNameKeys = { "UI.WorkStation.PioneerFallback", "UI.Trait.Speed", "UI.WorkStation.Yield" };
-
     [CenterHeader("트리")]
     [SerializeField, Tooltip("노드 프리팹 (TraitNodeView). 트리 영역 아래에 런타임 생성된다")]
     private TraitNodeView nodePrefab = null!;
@@ -395,7 +392,9 @@ public class TraitPresenter : MonoBehaviour
         detailNameText.text = isMax
             ? $"{Loc.Get(trait.NameLocKey)}  <size=70%><color=#{Hex(UIThemeRole.HighlightDark)}>Lv {level} / {trait.MaxLevel} · {Lang.Get("UI.WorkStation.Max")}</color></size>"
             : $"{Loc.Get(trait.NameLocKey)}  <size=70%>{UIRichText.Paint($"Lv {level} / {trait.MaxLevel}", UIThemeRole.TextSub)}</size>";
-        detailDescText.text = DescribeKind(trait);
+        detailDescText.text = isMax || trait.EffectType == UserTraitEffect.IndustryUnlock
+            ? DescribeKind(trait)
+            : $"{DescribeKind(trait)}\n{UIRichText.Paint(Lang.Format("UI.Trait.MaxEffect", trait.MaxLevel, DescribeEffect(trait, trait.MaxLevel)), UIThemeRole.TextSub)}";
 
         bool hasUnmet = _data.TryGetUnmetPrerequisite(trait, out var unmet);
         bool pointOk  = _data.GetBuildingPoints(_buildingTid) >= trait.TraitPoint;
@@ -477,21 +476,32 @@ public class TraitPresenter : MonoBehaviour
 
     // 지금 레벨의 효과 한 마디 — 정보 줄 "효과"의 앞쪽.
     //
-    // ※ 효과 = 레벨당 값 × (지금 레벨 − 기본 레벨)이다(서버 'User.SumTraitEffect').
+    // ※ 수치는 'GameDataLoader.GetTraitEffectAt'(서버와 같은 식)이 준다.
     //   개척은 수치가 아니라 **지금 열린 산업 레벨**을 적는다 — 그게 실제 결과다.
     //   개척 Lv k = 그 산업의 k번째 단계(Lv1 · 20 · 40 …)까지 열림이다(2026-11-22 · T-208) — 특성 레벨을 산업 레벨로 적지 않는다.
     private static string DescribeEffect(UserTraitTableRow trait, int level)
     {
+        int value = GameDataLoader.GetTraitEffectAt(trait, level);
+
         switch (trait.EffectType)
         {
             case UserTraitEffect.IndustryUnlock:
                 return Lang.Format("UI.Trait.UpTo", DescribeIndustryStep(trait, level));
 
             case UserTraitEffect.SpeedAdd:
-                return $"{Lang.Get("UI.Trait.Speed")} {FormatPermille(trait.EffectValue * (level - trait.BaseLevel))}";
+                return $"{Lang.Get("UI.Trait.Speed")} {FormatPermille(value)}";
 
             case UserTraitEffect.YieldAdd:
-                return $"{Lang.Get("UI.WorkStation.Yield")} {FormatPermille(trait.EffectValue * (level - trait.BaseLevel))}";
+                return $"{Lang.Get("UI.WorkStation.Yield")} {FormatPermille(value)}";
+
+            case UserTraitEffect.CharacterExpAdd:
+                return $"{Lang.Get("UI.Equip.Exp")} {FormatPermille(value)}";
+
+            case UserTraitEffect.RaidStatAdd:
+                return $"{Lang.Get("UI.Trait.RaidStat")} {FormatPermille(value)}";
+
+            case UserTraitEffect.RaidPotionCapAdd:
+                return Lang.Format("UI.Trait.RaidPotion", value);
 
             default:
                 return "";
@@ -545,26 +555,49 @@ public class TraitPresenter : MonoBehaviour
                 return Lang.Get("UI.Trait.DescYield")
                      + (trait.Industry == IndustryType.None ? " " + Lang.Get("UI.Trait.DescYieldAll") : "");
 
+            case UserTraitEffect.CharacterExpAdd:
+                return Lang.Get("UI.Trait.DescCharacterExp");
+
+            case UserTraitEffect.RaidStatAdd:
+                return Lang.Get("UI.Trait.DescRaidStat");
+
+            case UserTraitEffect.RaidPotionCapAdd:
+                return Lang.Get("UI.Trait.DescRaidPotion");
+
             default:
                 return "";
         }
     }
 
     // 트리 위 도움말 아이콘 — 포인트 얻는 법 · 앞 노드 조건 · 종류별 효과 (T-144).
-    private static TooltipContent BuildHelpTooltip()
+    //
+    // 산업 이야기(개척 · 속도 · 산출량)는 작업장 트리에만 붙인다 — 다른 건물은 노드 이름과 설명을 그대로 늘어놓는다.
+    private TooltipContent BuildHelpTooltip()
     {
+        bool hasIndustry = _treeNodes.Exists(trait => trait.EffectType == UserTraitEffect.IndustryUnlock);
+
         var content = new TooltipContent(Lang.Get("UI.Trait.HelpTitle"))
             .Row(Lang.Get("UI.Trait.HelpPoint"), "")
-            .Row(Lang.Get("UI.Trait.HelpLevel"), "")
-            .Row(Lang.Get("UI.Trait.HelpChoose"), "")
-            .Header(Lang.Get("UI.Trait.HelpKinds"));
+            .Row(Lang.Get("UI.Trait.HelpLevel"), "");
 
-        content.Row($"{Lang.Get(KindNameKeys[0])} — {Lang.Get("UI.Trait.DescUnlock")}", "")
-               .Row($"{Lang.Get(KindNameKeys[1])} — {Lang.Get("UI.Trait.DescSpeed")}", "")
-               .Row($"{Lang.Get(KindNameKeys[2])} — {Lang.Get("UI.Trait.DescYield")}", "")
-               .Row(Lang.Get("UI.Trait.HelpYieldCalc"), "")
-               .Row(Lang.Get("UI.Trait.HelpYieldRarity"), "")
-               .Row($"{Lang.Get("UI.Trait.Common")} — {Lang.Get("UI.Trait.DescYieldAll")}", "");
+        if (hasIndustry)
+        {
+            return content.Row(Lang.Get("UI.Trait.HelpChoose"), "")
+                          .Header(Lang.Get("UI.Trait.HelpKinds"))
+                          .Row($"{Lang.Get("UI.WorkStation.PioneerFallback")} — {Lang.Get("UI.Trait.DescUnlock")}", "")
+                          .Row($"{Lang.Get("UI.Trait.Speed")} — {Lang.Get("UI.Trait.DescSpeed")}", "")
+                          .Row($"{Lang.Get("UI.WorkStation.Yield")} — {Lang.Get("UI.Trait.DescYield")}", "")
+                          .Row(Lang.Get("UI.Trait.HelpYieldCalc"), "")
+                          .Row(Lang.Get("UI.Trait.HelpYieldRarity"), "")
+                          .Row($"{Lang.Get("UI.Trait.Common")} — {Lang.Get("UI.Trait.DescYieldAll")}", "");
+        }
+
+        content.Header(Lang.Get("UI.Trait.HelpKinds"));
+
+        foreach (UserTraitTableRow trait in _treeNodes)
+        {
+            content.Row($"{Loc.Get(trait.NameLocKey)} — {DescribeKind(trait)}", "");
+        }
 
         return content;
     }

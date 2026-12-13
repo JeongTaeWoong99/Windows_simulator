@@ -20,6 +20,11 @@ public static class ResultMessages
             return Lang.Format(KeyPrefix + code, AuctionModel.FormatMaxUnitPrice());
         }
 
+        if (code == EResultCode.AuctionAccountLevelLocked)
+        {
+            return Lang.Format(KeyPrefix + code, GameData.Constants.AuctionMinAccountLevel);
+        }
+
         string key = KeyPrefix + code;
 
         return Lang.Has(key) ? Lang.Get(key) : Lang.Format(KeyPrefix + "Unknown", (ushort)code);

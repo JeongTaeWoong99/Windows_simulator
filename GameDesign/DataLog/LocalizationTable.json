@@ -13265,6 +13265,36 @@
     "EN": "Yield doesn't change the odds of better resources"
   },
   {
+    "Key": "UI.Trait.MaxEffect",
+    "KR": "최대 (Lv{0}) · {1}",
+    "EN": "Max (Lv{0}) · {1}"
+  },
+  {
+    "Key": "UI.Trait.RaidStat",
+    "KR": "체력 · 공격력",
+    "EN": "HP · ATK"
+  },
+  {
+    "Key": "UI.Trait.RaidPotion",
+    "KR": "물약 +{0}회",
+    "EN": "Potions +{0}"
+  },
+  {
+    "Key": "UI.Trait.DescCharacterExp",
+    "KR": "작업하는 캐릭터가 받는 경험치가 늘어납니다. 인챈트의 경험치와 더해집니다.",
+    "EN": "Working characters earn more EXP. Adds to EXP from enchants."
+  },
+  {
+    "Key": "UI.Trait.DescRaidStat",
+    "KR": "레이드에 편성한 캐릭터 모두의 체력과 공격력이 늘어납니다.",
+    "EN": "Raises HP and ATK of every character in your raid party."
+  },
+  {
+    "Key": "UI.Trait.DescRaidPotion",
+    "KR": "레이드 한 전투에서 쓸 수 있는 물약이 늘어납니다. 물약은 아직 준비 중이라, 나올 때까지는 효과가 없습니다.",
+    "EN": "Lets you use more potions per raid battle. Potions are not out yet, so this has no effect for now."
+  },
+  {
     "Key": "UI.Enchant.Base",
     "KR": "기본 {0}",
     "EN": "Base {0}"
@@ -15258,5 +15288,345 @@
     "Key": "UI.Widget.WarningIdleSlot",
     "KR": "빈 작업슬롯 — 쉬는 캐릭터를 넣어 주세요",
     "EN": "Empty work slot — assign an idle character"
+  },
+  {
+    "Key": "UI.Raid.Title",
+    "KR": "레이드",
+    "EN": "Raid"
+  },
+  {
+    "Key": "UI.Raid.Ticket",
+    "KR": "도전권",
+    "EN": "Tickets"
+  },
+  {
+    "Key": "UI.Raid.TicketFull",
+    "KR": "가득 참",
+    "EN": "Full"
+  },
+  {
+    "Key": "UI.Raid.TicketRecharge",
+    "KR": "매일 00시(KST)에 1장 충전",
+    "EN": "+1 daily at 00:00 (KST)"
+  },
+  {
+    "Key": "UI.Raid.HelpTitle",
+    "KR": "레이드",
+    "EN": "Raid"
+  },
+  {
+    "Key": "UI.Raid.HelpParty",
+    "KR": "캐릭터를 1~3명 편성합니다. 1번이 맨 앞에서 보스의 공격을 받습니다",
+    "EN": "Bring 1–3 characters. No. 1 stands in front and takes the boss's attacks"
+  },
+  {
+    "Key": "UI.Raid.HelpBattle",
+    "KR": "60초 안에 쓰러뜨리면 승리입니다. 전투는 저절로 진행됩니다",
+    "EN": "Defeat the boss within 60 seconds to win. The battle plays out on its own"
+  },
+  {
+    "Key": "UI.Raid.HelpTicket",
+    "KR": "도전권은 이겼을 때만 1장 줄고, 매일 00시(KST)에 3장까지 1장씩 충전됩니다. 레이드권을 쓰면 3장을 넘겨 모을 수 있습니다",
+    "EN": "A ticket is spent only when you win. You get 1 daily at 00:00 (KST), up to 3. Raid Tickets can take you past 3"
+  },
+  {
+    "Key": "UI.Raid.HelpReward",
+    "KR": "보상 상자는 우편으로 옵니다",
+    "EN": "The reward chest arrives by mail"
+  },
+  {
+    "Key": "UI.Raid.BossList",
+    "KR": "보스",
+    "EN": "Bosses"
+  },
+  {
+    "Key": "UI.Raid.BossListNote",
+    "KR": "난이도 순",
+    "EN": "By difficulty"
+  },
+  {
+    "Key": "UI.Raid.BossDetail",
+    "KR": "보스 정보",
+    "EN": "Boss Info"
+  },
+  {
+    "Key": "UI.Raid.Party",
+    "KR": "편성",
+    "EN": "Party"
+  },
+  {
+    "Key": "UI.Raid.PartyNote",
+    "KR": "저장된 편성으로 도전",
+    "EN": "Fights with the saved party"
+  },
+  {
+    "Key": "UI.Raid.Edit",
+    "KR": "편성 바꾸기",
+    "EN": "Edit Party"
+  },
+  {
+    "Key": "UI.Raid.Challenge",
+    "KR": "도전",
+    "EN": "Challenge"
+  },
+  {
+    "Key": "UI.Raid.Attack",
+    "KR": "공격력",
+    "EN": "ATK"
+  },
+  {
+    "Key": "UI.Raid.Health",
+    "KR": "체력",
+    "EN": "HP"
+  },
+  {
+    "Key": "UI.Raid.Interval",
+    "KR": "공격 주기",
+    "EN": "Attack Interval"
+  },
+  {
+    "Key": "UI.Raid.Seconds",
+    "KR": "{0}초",
+    "EN": "{0}s"
+  },
+  {
+    "Key": "UI.Raid.Dps",
+    "KR": "초당 피해 약 {0}",
+    "EN": "~{0} DPS"
+  },
+  {
+    "Key": "UI.Raid.Speed.VeryFast",
+    "KR": "매우 빠름",
+    "EN": "Very Fast"
+  },
+  {
+    "Key": "UI.Raid.Speed.Fast",
+    "KR": "빠름",
+    "EN": "Fast"
+  },
+  {
+    "Key": "UI.Raid.Speed.Normal",
+    "KR": "보통",
+    "EN": "Normal"
+  },
+  {
+    "Key": "UI.Raid.Speed.Slow",
+    "KR": "느림",
+    "EN": "Slow"
+  },
+  {
+    "Key": "UI.Raid.Speed.VerySlow",
+    "KR": "매우 느림",
+    "EN": "Very Slow"
+  },
+  {
+    "Key": "UI.Raid.Reward",
+    "KR": "승리 보상",
+    "EN": "Victory Rewards"
+  },
+  {
+    "Key": "UI.Raid.RewardByMail",
+    "KR": "우편으로",
+    "EN": "By mail"
+  },
+  {
+    "Key": "UI.Raid.RewardSure",
+    "KR": "상자에서 확정",
+    "EN": "Guaranteed from the chest"
+  },
+  {
+    "Key": "UI.Raid.Rule",
+    "KR": "60초 안에 쓰러뜨리면 승리합니다. 전멸하거나 시간이 다 되면 패배이고, 도전권은 줄지 않습니다.",
+    "EN": "Defeat it within 60 seconds to win. If your party falls or time runs out you lose, but no ticket is spent."
+  },
+  {
+    "Key": "UI.Raid.EmptySlot",
+    "KR": "빈 칸",
+    "EN": "Empty"
+  },
+  {
+    "Key": "UI.Raid.Order",
+    "KR": "{0}번",
+    "EN": "#{0}"
+  },
+  {
+    "Key": "UI.Raid.PartyEmpty",
+    "KR": "편성한 캐릭터가 없습니다",
+    "EN": "No characters in the party"
+  },
+  {
+    "Key": "UI.Raid.TicketUseNotice",
+    "KR": "승리하면 도전권 1장을 씁니다",
+    "EN": "Winning uses 1 ticket"
+  },
+  {
+    "Key": "UI.Raid.NeedParty",
+    "KR": "먼저 편성해 주세요",
+    "EN": "Set up a party first"
+  },
+  {
+    "Key": "UI.Raid.PartyMemberGone",
+    "KR": "편성에 없는 캐릭터가 있습니다. 다시 편성해 주세요",
+    "EN": "A party member is no longer available. Please edit the party"
+  },
+  {
+    "Key": "UI.Raid.PartyMemberWorking",
+    "KR": "{0} — 작업 중입니다. 작업슬롯에서 빼거나 편성을 바꿔 주세요",
+    "EN": "{0} is working. Remove them from the work slot or edit the party"
+  },
+  {
+    "Key": "UI.Raid.NoTicket",
+    "KR": "도전권이 없습니다. 매일 00시(KST)에 1장 충전됩니다",
+    "EN": "No tickets left. You get 1 daily at 00:00 (KST)"
+  },
+  {
+    "Key": "UI.Raid.NeedBuilding",
+    "KR": "{0} Lv{1}부터 열립니다",
+    "EN": "Opens at {0} Lv{1}"
+  },
+  {
+    "Key": "UI.Raid.WaitChallenge",
+    "KR": "레이드 도전",
+    "EN": "Challenging Raid Boss"
+  },
+  {
+    "Key": "UI.Raid.WaitSave",
+    "KR": "편성 저장",
+    "EN": "Saving Party"
+  },
+  {
+    "Key": "UI.Raid.EditTitle",
+    "KR": "레이드 편성",
+    "EN": "Raid Party"
+  },
+  {
+    "Key": "UI.Raid.EditHint",
+    "KR": "아래에서 캐릭터를 눌러 넣으세요 (1~3명)",
+    "EN": "Click a character below to add them (1–3)"
+  },
+  {
+    "Key": "UI.Raid.EditNote",
+    "KR": "1번이 맨 앞에서 보스의 공격을 받습니다 · 작업 중인 캐릭터는 작업슬롯에서 빼야 넣을 수 있습니다",
+    "EN": "No. 1 stands in front and takes the hits · Working characters must leave their work slot first"
+  },
+  {
+    "Key": "UI.Raid.Front",
+    "KR": "맨 앞",
+    "EN": "Front"
+  },
+  {
+    "Key": "UI.Raid.PartyFull",
+    "KR": "{0}명까지 넣을 수 있습니다",
+    "EN": "Up to {0} characters"
+  },
+  {
+    "Key": "UI.Raid.Working",
+    "KR": "작업 중 · {0}번 칸",
+    "EN": "Working · Slot {0}"
+  },
+  {
+    "Key": "UI.Raid.TimeLeft",
+    "KR": "남은 시간",
+    "EN": "Time Left"
+  },
+  {
+    "Key": "UI.Raid.BattleStart",
+    "KR": "전투 시작",
+    "EN": "Battle Start"
+  },
+  {
+    "Key": "UI.Raid.Victory",
+    "KR": "승리",
+    "EN": "Victory"
+  },
+  {
+    "Key": "UI.Raid.Defeat",
+    "KR": "패배",
+    "EN": "Defeat"
+  },
+  {
+    "Key": "UI.Raid.ReasonVictory",
+    "KR": "{0}초 만에 쓰러뜨렸습니다",
+    "EN": "Defeated in {0}s"
+  },
+  {
+    "Key": "UI.Raid.ReasonDefeated",
+    "KR": "파티가 전멸했습니다",
+    "EN": "Your party was wiped out"
+  },
+  {
+    "Key": "UI.Raid.ReasonTimeout",
+    "KR": "{0}초 안에 쓰러뜨리지 못했습니다",
+    "EN": "Couldn't defeat it within {0} seconds"
+  },
+  {
+    "Key": "UI.Raid.ResultName",
+    "KR": "이름",
+    "EN": "Name"
+  },
+  {
+    "Key": "UI.Raid.ResultDamage",
+    "KR": "준 피해",
+    "EN": "Damage Dealt"
+  },
+  {
+    "Key": "UI.Raid.ResultHealth",
+    "KR": "남은 체력",
+    "EN": "HP Left"
+  },
+  {
+    "Key": "UI.Raid.RewardSent",
+    "KR": "{0} × 1을 우편으로 보냈습니다",
+    "EN": "{0} × 1 sent by mail"
+  },
+  {
+    "Key": "UI.Raid.TicketKept",
+    "KR": "도전권은 줄지 않았습니다",
+    "EN": "No ticket was spent"
+  },
+  {
+    "Key": "UI.Raid.TicketLeft",
+    "KR": "도전권 {0}/{1}",
+    "EN": "Tickets {0}/{1}"
+  },
+  {
+    "Key": "UI.Raid.Retry",
+    "KR": "다시 도전",
+    "EN": "Try Again"
+  },
+  {
+    "Key": "UI.Result.InvalidRaidBossTID",
+    "KR": "존재하지 않는 보스입니다.",
+    "EN": "That boss doesn't exist."
+  },
+  {
+    "Key": "UI.Result.InvalidRaidParty",
+    "KR": "편성이 올바르지 않습니다. 1~3명을 겹치지 않게 넣어 주세요.",
+    "EN": "Invalid party. Add 1–3 different characters."
+  },
+  {
+    "Key": "UI.Result.RaidCharacterBusy",
+    "KR": "작업 중인 캐릭터가 있습니다. 작업슬롯에서 뺀 뒤 다시 시도해 주세요.",
+    "EN": "A party member is working. Remove them from the work slot and try again."
+  },
+  {
+    "Key": "UI.Result.NotEnoughRaidTicket",
+    "KR": "도전권이 부족합니다.",
+    "EN": "Not enough raid tickets."
+  },
+  {
+    "Key": "UI.Result.InvalidRaidRequestId",
+    "KR": "도전 요청이 올바르지 않습니다.",
+    "EN": "Invalid raid request."
+  },
+  {
+    "Key": "UI.Result.RaidInProgress",
+    "KR": "이미 전투가 진행 중입니다. 잠시 뒤 다시 시도해 주세요.",
+    "EN": "A raid battle is already in progress. Please try again shortly."
+  },
+  {
+    "Key": "UI.ItemUse.EffectRaidTicket",
+    "KR": "레이드 도전권 +{0}",
+    "EN": "Raid tickets +{0}"
   }
 ]
