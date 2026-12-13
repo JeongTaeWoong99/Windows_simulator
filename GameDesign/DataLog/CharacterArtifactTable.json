@@ -1,0 +1,107 @@
+[
+  {
+    "CharacterArtifactTID": 1003,
+    "ArtifactTID": 59,
+    "ChancePermille": 10,
+    "MaxStarChancePermille": 0,
+    "Description": "뿔쥐 — 무작위 매핑 1%"
+  },
+  {
+    "CharacterArtifactTID": 1005,
+    "ArtifactTID": 60,
+    "ChancePermille": 10,
+    "MaxStarChancePermille": 0,
+    "Description": "방랑 기사 — 무작위 매핑 1%"
+  },
+  {
+    "CharacterArtifactTID": 1006,
+    "ArtifactTID": 61,
+    "ChancePermille": 10,
+    "MaxStarChancePermille": 0,
+    "Description": "날개 눈알 — 무작위 매핑 1%"
+  },
+  {
+    "CharacterArtifactTID": 1011,
+    "ArtifactTID": 58,
+    "ChancePermille": 10,
+    "MaxStarChancePermille": 0,
+    "Description": "흡혈 박쥐 — 무작위 매핑 1%"
+  },
+  {
+    "CharacterArtifactTID": 1016,
+    "ArtifactTID": 62,
+    "ChancePermille": 10,
+    "MaxStarChancePermille": 0,
+    "Description": "버섯 인간 — 무작위 매핑 1%"
+  },
+  {
+    "CharacterArtifactTID": 1020,
+    "ArtifactTID": 63,
+    "ChancePermille": 10,
+    "MaxStarChancePermille": 0,
+    "Description": "무예가 — 무작위 매핑 1%"
+  },
+  {
+    "CharacterArtifactTID": 1022,
+    "ArtifactTID": 64,
+    "ChancePermille": 10,
+    "MaxStarChancePermille": 0,
+    "Description": "바위 골렘 — 무작위 매핑 1%"
+  },
+  {
+    "CharacterArtifactTID": 1027,
+    "ArtifactTID": 66,
+    "ChancePermille": 0,
+    "MaxStarChancePermille": 1000,
+    "Description": "죽음의 사신 — 전설 이상 · ★4 보유 시 100%"
+  },
+  {
+    "CharacterArtifactTID": 1028,
+    "ArtifactTID": 67,
+    "ChancePermille": 0,
+    "MaxStarChancePermille": 1000,
+    "Description": "흑기사 — 전설 이상 · ★4 보유 시 100%"
+  },
+  {
+    "CharacterArtifactTID": 1029,
+    "ArtifactTID": 68,
+    "ChancePermille": 0,
+    "MaxStarChancePermille": 1000,
+    "Description": "흑요석골렘 — 전설 이상 · ★4 보유 시 100%"
+  },
+  {
+    "CharacterArtifactTID": 1030,
+    "ArtifactTID": 69,
+    "ChancePermille": 0,
+    "MaxStarChancePermille": 1000,
+    "Description": "질풍 검호 — 전설 이상 · ★4 보유 시 100%"
+  },
+  {
+    "CharacterArtifactTID": 1034,
+    "ArtifactTID": 70,
+    "ChancePermille": 0,
+    "MaxStarChancePermille": 1000,
+    "Description": "보물 사냥꾼 — 전설 이상 · ★4 보유 시 100%"
+  },
+  {
+    "CharacterArtifactTID": 1035,
+    "ArtifactTID": 71,
+    "ChancePermille": 0,
+    "MaxStarChancePermille": 1000,
+    "Description": "화염 군주 — 전설 이상 · ★4 보유 시 100%"
+  },
+  {
+    "CharacterArtifactTID": 1039,
+    "ArtifactTID": 72,
+    "ChancePermille": 0,
+    "MaxStarChancePermille": 1000,
+    "Description": "백기사 — 전설 이상 · ★4 보유 시 100%"
+  },
+  {
+    "CharacterArtifactTID": 1041,
+    "ArtifactTID": 65,
+    "ChancePermille": 10,
+    "MaxStarChancePermille": 0,
+    "Description": "얼음 골렘 — 무작위 매핑 1%"
+  }
+]

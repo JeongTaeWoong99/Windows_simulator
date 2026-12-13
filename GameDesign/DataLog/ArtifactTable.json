@@ -625,5 +625,170 @@
     "BasePrice": 10800,
     "Tradable": true,
     "Description": "황금 탐욕의 두더지 군주 상자 · 영웅 · 채굴 작업속도 1.2% (T-231)"
+  },
+  {
+    "ArtifactTID": 58,
+    "Name": "박쥐 송곳니 피리",
+    "GlobalRarity": "Common",
+    "EffectType": "SpeedAdd",
+    "Industry": "Hunting",
+    "EffectValue": 2,
+    "BasePrice": 400,
+    "Tradable": true,
+    "Description": "캐릭터 아티팩트 — 흡혈 박쥐(1011) · 테마 상자 · 1% (T-233)"
+  },
+  {
+    "ArtifactTID": 59,
+    "Name": "뿔쥐의 부러진 뿔",
+    "GlobalRarity": "Uncommon",
+    "EffectType": "SpeedAdd",
+    "Industry": "Logging",
+    "EffectValue": 4,
+    "BasePrice": 1200,
+    "Tradable": true,
+    "Description": "캐릭터 아티팩트 — 뿔쥐(1003) · 테마 상자 · 1% (T-233)"
+  },
+  {
+    "ArtifactTID": 60,
+    "Name": "방랑 기사의 녹슨 박차",
+    "GlobalRarity": "Uncommon",
+    "EffectType": "SpeedAdd",
+    "Industry": "Hunting",
+    "EffectValue": 4,
+    "BasePrice": 1200,
+    "Tradable": true,
+    "Description": "캐릭터 아티팩트 — 방랑 기사(1005) · 테마 상자 · 1% (T-233)"
+  },
+  {
+    "ArtifactTID": 61,
+    "Name": "말라붙은 눈알 날개",
+    "GlobalRarity": "Uncommon",
+    "EffectType": "YieldAdd",
+    "Industry": "Hunting",
+    "EffectValue": 4,
+    "BasePrice": 1200,
+    "Tradable": true,
+    "Description": "캐릭터 아티팩트 — 날개 눈알(1006) · 테마 상자 · 1% (T-233)"
+  },
+  {
+    "ArtifactTID": 62,
+    "Name": "버섯 포자 주머니",
+    "GlobalRarity": "Rare",
+    "EffectType": "YieldAdd",
+    "Industry": "Farming",
+    "EffectValue": 8,
+    "BasePrice": 3600,
+    "Tradable": true,
+    "Description": "캐릭터 아티팩트 — 버섯 인간(1016) · 테마 상자 · 1% (T-233)"
+  },
+  {
+    "ArtifactTID": 63,
+    "Name": "무예가의 낡은 띠",
+    "GlobalRarity": "Rare",
+    "EffectType": "SpeedAdd",
+    "Industry": "Hunting",
+    "EffectValue": 8,
+    "BasePrice": 3600,
+    "Tradable": true,
+    "Description": "캐릭터 아티팩트 — 무예가(1020) · 테마 상자 · 1% (T-233)"
+  },
+  {
+    "ArtifactTID": 64,
+    "Name": "바위 골렘의 핵",
+    "GlobalRarity": "Epic",
+    "EffectType": "SpeedAdd",
+    "Industry": "Mining",
+    "EffectValue": 12,
+    "BasePrice": 10800,
+    "Tradable": true,
+    "Description": "캐릭터 아티팩트 — 바위 골렘(1022) · 테마 상자 · 1% (T-233)"
+  },
+  {
+    "ArtifactTID": 65,
+    "Name": "녹지 않는 얼음 핵",
+    "GlobalRarity": "Epic",
+    "EffectType": "YieldAdd",
+    "Industry": "Mining",
+    "EffectValue": 12,
+    "BasePrice": 10800,
+    "Tradable": true,
+    "Description": "캐릭터 아티팩트 — 얼음 골렘(1041) · 테마 상자 · 1% (T-233)"
+  },
+  {
+    "ArtifactTID": 66,
+    "Name": "사신의 녹슨 낫날",
+    "GlobalRarity": "Legendary",
+    "EffectType": "YieldAdd",
+    "Industry": "Farming",
+    "EffectValue": 16,
+    "BasePrice": 32000,
+    "Tradable": true,
+    "Description": "캐릭터 아티팩트 — 죽음의 사신(1027) · 테마 상자 · ★4 보유 시 100% (T-233)"
+  },
+  {
+    "ArtifactTID": 67,
+    "Name": "흑기사의 깨진 투구 깃",
+    "GlobalRarity": "Legendary",
+    "EffectType": "SpeedAdd",
+    "Industry": "Hunting",
+    "EffectValue": 16,
+    "BasePrice": 32000,
+    "Tradable": true,
+    "Description": "캐릭터 아티팩트 — 흑기사(1028) · 테마 상자 · ★4 보유 시 100% (T-233)"
+  },
+  {
+    "ArtifactTID": 68,
+    "Name": "흑요석 심장",
+    "GlobalRarity": "Legendary",
+    "EffectType": "SpeedAdd",
+    "Industry": "Mining",
+    "EffectValue": 16,
+    "BasePrice": 32000,
+    "Tradable": true,
+    "Description": "캐릭터 아티팩트 — 흑요석골렘(1029) · 테마 상자 · ★4 보유 시 100% (T-233)"
+  },
+  {
+    "ArtifactTID": 69,
+    "Name": "질풍 검호의 칼집",
+    "GlobalRarity": "Mythic",
+    "EffectType": "SpeedAdd",
+    "Industry": "None",
+    "EffectValue": 10,
+    "BasePrice": 96000,
+    "Tradable": true,
+    "Description": "캐릭터 아티팩트 — 질풍 검호(1030) · 테마 상자 · ★4 보유 시 100% (T-233)"
+  },
+  {
+    "ArtifactTID": 70,
+    "Name": "보물 사냥꾼의 지도 조각",
+    "GlobalRarity": "Legendary",
+    "EffectType": "YieldAdd",
+    "Industry": "Excavation",
+    "EffectValue": 16,
+    "BasePrice": 32000,
+    "Tradable": true,
+    "Description": "캐릭터 아티팩트 — 보물 사냥꾼(1034) · 테마 상자 · ★4 보유 시 100% (T-233)"
+  },
+  {
+    "ArtifactTID": 71,
+    "Name": "꺼지지 않는 불씨",
+    "GlobalRarity": "Legendary",
+    "EffectType": "YieldAdd",
+    "Industry": "Hunting",
+    "EffectValue": 16,
+    "BasePrice": 32000,
+    "Tradable": true,
+    "Description": "캐릭터 아티팩트 — 화염 군주(1035) · 테마 상자 · ★4 보유 시 100% (T-233)"
+  },
+  {
+    "ArtifactTID": 72,
+    "Name": "백기사의 은빛 박차",
+    "GlobalRarity": "Legendary",
+    "EffectType": "SpeedAdd",
+    "Industry": "Hunting",
+    "EffectValue": 16,
+    "BasePrice": 32000,
+    "Tradable": true,
+    "Description": "캐릭터 아티팩트 — 백기사(1039) · 테마 상자 · ★4 보유 시 100% (T-233)"
   }
 ]

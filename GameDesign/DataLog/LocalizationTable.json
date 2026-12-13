@@ -285,6 +285,81 @@
     "EN": "Crown of Greed"
   },
   {
+    "Key": "Artifact.58.Name",
+    "KR": "박쥐 송곳니 피리",
+    "EN": "Bat Fang Whistle"
+  },
+  {
+    "Key": "Artifact.59.Name",
+    "KR": "뿔쥐의 부러진 뿔",
+    "EN": "Horn Rat's Broken Horn"
+  },
+  {
+    "Key": "Artifact.60.Name",
+    "KR": "방랑 기사의 녹슨 박차",
+    "EN": "Wandering Knight's Rusty Spur"
+  },
+  {
+    "Key": "Artifact.61.Name",
+    "KR": "말라붙은 눈알 날개",
+    "EN": "Withered Eye Wing"
+  },
+  {
+    "Key": "Artifact.62.Name",
+    "KR": "버섯 포자 주머니",
+    "EN": "Mushroom Spore Pouch"
+  },
+  {
+    "Key": "Artifact.63.Name",
+    "KR": "무예가의 낡은 띠",
+    "EN": "Martial Artist's Worn Belt"
+  },
+  {
+    "Key": "Artifact.64.Name",
+    "KR": "바위 골렘의 핵",
+    "EN": "Rock Golem Core"
+  },
+  {
+    "Key": "Artifact.65.Name",
+    "KR": "녹지 않는 얼음 핵",
+    "EN": "Unmelting Ice Core"
+  },
+  {
+    "Key": "Artifact.66.Name",
+    "KR": "사신의 녹슨 낫날",
+    "EN": "Reaper's Rusty Scythe Blade"
+  },
+  {
+    "Key": "Artifact.67.Name",
+    "KR": "흑기사의 깨진 투구 깃",
+    "EN": "Black Knight's Broken Plume"
+  },
+  {
+    "Key": "Artifact.68.Name",
+    "KR": "흑요석 심장",
+    "EN": "Obsidian Heart"
+  },
+  {
+    "Key": "Artifact.69.Name",
+    "KR": "질풍 검호의 칼집",
+    "EN": "Gale Swordmaster's Scabbard"
+  },
+  {
+    "Key": "Artifact.70.Name",
+    "KR": "보물 사냥꾼의 지도 조각",
+    "EN": "Treasure Hunter's Map Fragment"
+  },
+  {
+    "Key": "Artifact.71.Name",
+    "KR": "꺼지지 않는 불씨",
+    "EN": "Undying Ember"
+  },
+  {
+    "Key": "Artifact.72.Name",
+    "KR": "백기사의 은빛 박차",
+    "EN": "White Knight's Silver Spur"
+  },
+  {
     "Key": "Building.1.Name",
     "KR": "관리소",
     "EN": "Office"
