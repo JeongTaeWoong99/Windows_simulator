@@ -10540,6 +10540,21 @@
     "EN": "Hunting Yield"
   },
   {
+    "Key": "UserTrait.401.Name",
+    "KR": "캐릭터 경험치",
+    "EN": "Character EXP"
+  },
+  {
+    "Key": "UserTrait.402.Name",
+    "KR": "레이드 체력·공격력",
+    "EN": "Raid HP & ATK"
+  },
+  {
+    "Key": "UserTrait.403.Name",
+    "KR": "물약 주머니",
+    "EN": "Potion Pouch"
+  },
+  {
     "Key": "UI.Inventory.Sell",
     "KR": "판매",
     "EN": "Sell"

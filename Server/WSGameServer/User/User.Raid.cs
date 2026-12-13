@@ -378,8 +378,9 @@ public partial class User
     {
         var attackFlat = 0;
         var healthFlat = 0;
-        var attackPercent = 0;
-        var healthPercent = 0;
+        // 숙소 레이드 노드는 편성 전원의 배율 합에 같게 붙는다(T-224) — 장비 고정값에는 붙지 않는다.
+        var attackPercent = GetTraitEffect(UserTraitEffect.RaidStatAdd);
+        var healthPercent = attackPercent;
         foreach (var ((characterId, _), equip) in _worn)
         {
             if (characterId != character.Id)
