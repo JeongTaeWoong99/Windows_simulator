@@ -102,5 +102,17 @@
     "ItemTIDs": [],
     "ItemCounts": [],
     "Description": "첫 접속 시 자동 해금"
+  },
+  {
+    "UnlockTID": 2003,
+    "Name": "백년 소나무 정령",
+    "Gold": 0,
+    "AccountLevel": 30,
+    "RequiredUnlockTIDs": [
+      2001
+    ],
+    "ItemTIDs": [],
+    "ItemCounts": [],
+    "Description": "레이드 Lv30 보스 · 조건을 채우면 자동 해금 (T-223)"
   }
 ]

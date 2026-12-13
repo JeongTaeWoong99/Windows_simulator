@@ -26,6 +26,7 @@ public partial class User
         }
 
         AccountExp += amount;
+        var levelBefore = AccountLevel;
 
         while (AccountLevel < _accountLevels.MaxLevel &&
                _accountLevels.TryGetRequiredExp(AccountLevel + 1, out var required) &&
@@ -42,6 +43,12 @@ public partial class User
         }
 
         SaveAccount(notify);
+
+        // 시각을 받지 않는 경로라 게임 시계를 읽는다 — 레이드 해금은 시각을 쓰지 않는다.
+        if (AccountLevel > levelBefore && _raid is not null)
+        {
+            GrantReachedRaidUnlocks(_clock.UtcNow, notify);
+        }
     }
 
     /// <summary>계정 레벨 스냅샷을 보낸다(로그인 직후).</summary>
