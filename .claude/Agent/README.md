@@ -23,6 +23,7 @@
 
 ## INDEX
 
+- [2026-12-14 캐릭터 아티팩트 (T-233)](2026-12-14-character-artifacts.md) — `#server` `#data` `#design` 테마 상자에서 나온 캐릭터에 아티팩트 판정 (무작위 8명 1% · 전설 이상 ★4 100%)
 - [2026-12-13 레이드 보스 2종 그림 · 자원 아이콘 · 숙소 트리](2026-12-13-raid-bosses-icons-lodge-tree.md) — `#client` `#ui` `#editor` 고목 골렘 옛 배율은 깨진 칸에서 나온 값 · 트리 효과는 `LevelValues` 먼저 · 배경 검사 기준
 - [2026-12-13 픽셀이 굵던 캐릭터 10종 리마스터](2026-12-13-character-remaster.md) — `#client` `#editor` 굵기 = `characterScale` · 화면 크기는 두고 원본을 촘촘하게 · 그림자 마법사는 `downscale`이 범인 · 캐릭터별 칸 크기 `cellSize` · 돌문 수호자 바탕은 옛 골렘 사본
 - [2026-12-13 레이드권 알림 · 전체 공격 · 그림 없는 보스 · 상자 글자 빠짐](2026-12-13-raid-ticket-sweep-standin.md) — `#client` `#ui` `#data` `SlotView` 초기화 순서 버그 · 같은 시각 타격 묶기 · 보스 해금 버튼은 안 만듦
