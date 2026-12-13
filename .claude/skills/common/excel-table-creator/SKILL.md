@@ -3,7 +3,7 @@ name: excel-table-creator
 description: GameDesign/Excel의 게임 데이터 엑셀에 행(데이터)을 추가·수정하거나 시트·컬럼을 만들 때의 규칙. 클라·기획이 데이터를 넣을 때 주로 쓴다. 행 추가 절차, 서식 기준(정렬·칠·열 너비), TID 규칙, Ref 무결성, 파이프라인 실행을 담는다. 엑셀을 열지 않는 작업(코드만 수정)에는 해당 없음.
 ---
 
-> 최종 업데이트: 2026-12-13 (파일명·시트명·컬럼명 확인 폐지 — 규칙대로 짓고 보고) · 2026-10-16 (`lstring` — 번역 대상 문자열 · T-135) · 2026-10-12 (예시의 낚시 → 농사 — T-142 낚시 제거) · 2026-09-19 (열린 엑셀은 그 파일만 저장 안 함으로 닫고 진행 · T-065 재정리)
+> 최종 업데이트: 2026-12-14 (생성물은 커밋하지 않는다 — main 봇 · T-232) · 2026-12-13 (파일명·시트명·컬럼명 확인 폐지 — 규칙대로 짓고 보고) · 2026-10-16 (`lstring` — 번역 대상 문자열 · T-135) · 2026-10-12 (예시의 낚시 → 농사 — T-142 낚시 제거) · 2026-09-19 (열린 엑셀은 그 파일만 저장 안 함으로 닫고 진행 · T-065 재정리)
 
 # 게임 데이터 엑셀 시트 작성
 
@@ -22,7 +22,7 @@ description: GameDesign/Excel의 게임 데이터 엑셀에 행(데이터)을 �
 2. **행을 추가한다.** 컬럼명 행 아래 데이터 영역에만 쓴다. 비워도 되는 칸은 `Default(Null)`이 있는 칸뿐이다 (규칙 3)
 3. **`Ref`가 걸린 칸**은 대상 시트에 실제 있는 값만 넣는다 (예: `WorkSpeedTable.WorkSpeedTID`)
 4. 엑셀이 열려 있으면 **그 파일만 닫고**(아래 "열린 엑셀 닫기") `python GameDesign/format-excel.py <파일명>` → `GameDesign/generate-tables.ps1` 순으로 돌린다
-5. `GameDesign/DataLog/*.json` diff에 **추가한 행만** 보이는지 확인하고, 엑셀·생성물과 함께 커밋한다
+5. `GameDesign/DataLog/*.json` diff에 **추가한 행만** 보이는지 확인한다. **커밋은 엑셀(+ `Loc_*.xlsx`)만** — 생성물은 커밋에서 빼고, main 봇이 만든다 (아래 "실행 절차" 4)
 
 > **시트·컬럼 신설 · 컬럼 이름 변경 · Enum 값 추가**는 여기서 멈추고 서버에 요청한다. 아래 규칙은 그때 서버가 따른다.
 
@@ -139,8 +139,10 @@ GameDesign/generate-tables.ps1
    - `GetActiveObject`가 `MK_E_UNAVAILABLE`로 실패하면 Excel이 꺼져 있는 것이다 — 닫을 것이 없으니 그대로 진행한다.
 2. `python GameDesign/format-excel.py`로 서식을 맞춘다.
 3. 파이프라인을 돌린다. `Ref` 검사 → 코드 생성 → `.bytes` 생성 → C# 9 검사 → Unity 미러.
-4. **엑셀과 생성물을 같은 커밋에 담는다.** `GameDesign/DataLog/*.json`의 diff가
-   데이터 변경 리뷰 수단이므로 함께 커밋한다.
+4. **엑셀만 커밋하고 생성물은 커밋하지 않는다** (2026-12-14 · T-232). 생성물(`.cs` · `.bytes` · `DataLog` · Unity 미러)은
+   작업 트리에 둔 채 커밋에서만 뺀다(명령은 `GameDesign/CLAUDE.md` "작업 규칙"). 번역 파일 `Loc_*.xlsx`는 원본이라 커밋한다.
+   main에 엑셀이 들어오면 봇(`.github/workflows/generate-data.yml`)이 생성해 main에 커밋하고, PR에 생성물이 섞이면 `data-guard.yml`이 떨어뜨린다.
+   `DataLog/*.json` diff는 로컬에서 확인용으로만 본다.
 
 > **시트를 지우면 그 테이블의 `.cs`·`.bytes`·`.json`이 Unity 미러까지 자동 삭제된다.**
 > 손으로 지울 필요가 없다.
@@ -160,4 +162,4 @@ GameDesign/generate-tables.ps1
 - [ ] `Description`에 `Default(Null) = ""` 를 지정했다
 - [ ] 설명 행 `//`을 짧게 썼다 (부연은 셀 메모로)
 - [ ] 열려 있던 엑셀은 그 파일만 저장 안 함으로 닫고(닫았다고 알림) `format-excel.py` → `generate-tables.ps1`을 돌렸다
-- [ ] 엑셀 + 생성물 + `DataLog` diff를 같은 커밋에 담았다
+- [ ] `DataLog` diff를 확인했고, 커밋에는 엑셀(+ `Loc_*.xlsx`)만 담았다 — 생성물은 커밋에서 뺐다

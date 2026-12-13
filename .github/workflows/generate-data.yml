@@ -1,0 +1,85 @@
+# 데이터 생성 봇 — main의 엑셀이 바뀌면 생성물을 만들어 main에 커밋한다 (T-232)
+#
+# 생성물(.cs · .bytes · DataLog .json · Unity 미러)은 PR에 넣지 않는다 — 바이너리라 PR끼리 매번 충돌했다.
+# PR은 엑셀 · 코드만 올리고, 머지(= main 푸시)되면 여기서 만든다. main에 직접 푸시해도 같다.
+# 생성물을 건드린 PR은 data-guard.yml이 떨어뜨린다.
+#
+# GITHUB_TOKEN으로 올린 커밋은 다른 워크플로를 깨우지 않는다 — 이 봇이 자기 커밋으로 다시 돌지 않는다.
+name: 데이터 생성
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'GameDesign/Excel/**'
+      - 'Server/ExcelGenerator/**'
+      - 'GameDesign/generate-tables.sh'
+      - 'GameDesign/make-mirror-meta.sh'
+      - '.github/workflows/generate-data.yml'
+  workflow_dispatch:   # 수동 실행 — 생성물이 엑셀과 어긋났을 때
+
+permissions:
+  contents: write
+
+# 머지가 연달아 들어와도 한 번에 하나씩 — 뒤 실행이 앞 커밋 위에서 다시 만든다
+concurrency:
+  group: generate-data
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    name: 엑셀 → 생성물
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: .NET 설치
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            9.0.x
+            10.0.x
+
+      - name: NuGet 캐시
+        uses: actions/cache@v4
+        with:
+          path: ~/.nuget/packages
+          key: nuget-${{ runner.os }}-${{ hashFiles('Server/**/*.csproj') }}
+          restore-keys: nuget-${{ runner.os }}-
+
+      - name: 생성
+        run: bash GameDesign/generate-tables.sh
+
+      - name: 새 미러 파일의 .meta
+        run: bash GameDesign/make-mirror-meta.sh
+
+      - name: 커밋 · 푸시
+        run: |
+          paths=(
+            Server/GameData
+            Server/Shared/Data
+            Server/ExcelGenerator/Output
+            GameDesign/DataLog
+            GameDesign/Excel/Localization
+            Assets/Scripts_Server/GameData
+            Assets/StreamingAssets/Data
+          )
+          git add -A -- "${paths[@]}"
+          if git diff --cached --quiet; then
+            echo "생성물이 이미 엑셀과 같다 — 커밋하지 않는다"
+            exit 0
+          fi
+
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: 데이터 생성물 갱신 (${GITHUB_SHA::8})"
+
+          # 그사이 main이 앞서 나갔으면 그 위로 올린다 — 생성물은 다음 실행이 다시 맞춘다
+          for attempt in 1 2 3; do
+            git pull --rebase -X theirs origin main && git push origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1

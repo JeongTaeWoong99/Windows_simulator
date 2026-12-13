@@ -12,10 +12,12 @@ on:
     branches: [main]
     paths:
       - 'Server/**'
+      - 'GameDesign/Excel/**'
       - '.github/workflows/server-ci.yml'
   pull_request:
     paths:
       - 'Server/**'
+      - 'GameDesign/Excel/**'
       - '.github/workflows/server-ci.yml'
   workflow_dispatch:   # 수동 실행
 
@@ -46,6 +48,10 @@ jobs:
           path: ~/.nuget/packages
           key: nuget-${{ runner.os }}-${{ hashFiles('Server/**/*.csproj') }}
           restore-keys: nuget-${{ runner.os }}-
+
+      # 생성물은 PR에 없다 — main의 봇(generate-data.yml)이 커밋한다. PR의 엑셀로 여기서 만들어 빌드한다 (T-232).
+      - name: 데이터 생성
+        run: bash GameDesign/generate-tables.sh
 
       - name: 복원
         run: dotnet restore Server/WSGameServer.Tests/WSGameServer.Tests.csproj
