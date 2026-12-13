@@ -96,5 +96,11 @@ namespace GameData
 
         /// <summary>경매장 개방 계정 레벨</summary>
         public static long AuctionMinAccountLevel => GameTable.ConstantsTable["AuctionMinAccountLevel"].Value;
+
+        /// <summary>레이드 보스 스킬 첫 사용 시각 최소(ms) — 전투마다 최소~최대에서 10ms 단위로 하나 뽑아 모든 스킬이 같이 쓴다</summary>
+        public static long RaidSkillFirstUseMinMs => GameTable.ConstantsTable["RaidSkillFirstUseMinMs"].Value;
+
+        /// <summary>레이드 보스 스킬 첫 사용 시각 최대(ms) — 10ms 단위</summary>
+        public static long RaidSkillFirstUseMaxMs => GameTable.ConstantsTable["RaidSkillFirstUseMaxMs"].Value;
     }
 }

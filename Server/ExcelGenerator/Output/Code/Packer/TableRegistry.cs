@@ -50,6 +50,7 @@ namespace GameData
             ["MailTemplateTable"] = new(MailTemplateTablePacker.Pack, MailTemplateTablePacker.Verify, MailTemplateTablePacker.Preview, MailTemplateTablePacker.Dump),
             ["RaidBossTable"] = new(RaidBossTablePacker.Pack, RaidBossTablePacker.Verify, RaidBossTablePacker.Preview, RaidBossTablePacker.Dump),
             ["RaidStatTable"] = new(RaidStatTablePacker.Pack, RaidStatTablePacker.Verify, RaidStatTablePacker.Preview, RaidStatTablePacker.Dump),
+            ["RaidSkillTable"] = new(RaidSkillTablePacker.Pack, RaidSkillTablePacker.Verify, RaidSkillTablePacker.Preview, RaidSkillTablePacker.Dump),
             ["ShopTable"] = new(ShopTablePacker.Pack, ShopTablePacker.Verify, ShopTablePacker.Preview, ShopTablePacker.Dump),
             ["UnlockTable"] = new(UnlockTablePacker.Pack, UnlockTablePacker.Verify, UnlockTablePacker.Preview, UnlockTablePacker.Dump),
             ["AccountLevelTable"] = new(AccountLevelTablePacker.Pack, AccountLevelTablePacker.Verify, AccountLevelTablePacker.Preview, AccountLevelTablePacker.Dump),

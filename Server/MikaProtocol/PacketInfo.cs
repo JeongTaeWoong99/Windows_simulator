@@ -314,5 +314,6 @@ namespace MikaProtocol
         public int TargetIndex   { get; set; }
         public int Damage        { get; set; }
         public int TargetHealth  { get; set; }
+        public int SkillTID      { get; set; }  // 0이면 평타, 아니면 RaidSkillTable의 스킬
     }
 }

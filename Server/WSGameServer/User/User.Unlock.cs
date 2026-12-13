@@ -111,7 +111,7 @@ public partial class User
     }
 
     /// <summary>
-    /// 차감 없는 조건(이미 열림 · 선행 · 계정 레벨)을 본다. 해금 요청과 특성 찍기가 같은 판정을 쓴다 —
+    /// 차감 없는 조건(이미 열림 · 선행 · 계정 레벨 · 건물 레벨)을 본다. 해금 요청과 특성 찍기가 같은 판정을 쓴다 —
     /// 조건은 <c>UnlockTable</c> 한 곳에 있고 컬럼끼리는 AND다(해금 2.1).
     /// </summary>
     private (EResultCode Code, string Reason) CheckUnlockConditions(int unlockTid, UnlockTableRow row)
@@ -132,6 +132,11 @@ public partial class User
         if (AccountLevel < row.AccountLevel)
         {
             return (EResultCode.UnlockLocked, $"계정 레벨 {AccountLevel} < {row.AccountLevel}");
+        }
+
+        if (row.BuildingTID != 0 && GetBuildingLevel(row.BuildingTID) < row.BuildingLevel)
+        {
+            return (EResultCode.UnlockLocked, $"건물 {row.BuildingTID} Lv{GetBuildingLevel(row.BuildingTID)} < {row.BuildingLevel}");
         }
 
         return (EResultCode.Ok, "");

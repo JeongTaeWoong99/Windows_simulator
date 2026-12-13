@@ -45,9 +45,9 @@ public partial class User
         SaveAccount(notify);
 
         // 시각을 받지 않는 경로라 게임 시계를 읽는다 — 레이드 해금은 시각을 쓰지 않는다.
-        if (AccountLevel > levelBefore && _raid is not null)
+        if (AccountLevel > levelBefore)
         {
-            GrantReachedRaidUnlocks(_clock.UtcNow, notify);
+            RefreshRaidUnlocks(_clock.UtcNow, notify);
         }
     }
 

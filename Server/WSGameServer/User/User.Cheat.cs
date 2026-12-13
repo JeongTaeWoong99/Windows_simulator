@@ -56,6 +56,7 @@ public partial class User
             ECheatCommand.SimulateBoxOpen  => GachaService.Instance.SimulateBoxOpen(req.Arg1, req.Arg2),
             ECheatCommand.SetCharacterLevel => CheatSetCharacterLevel(req.Arg1, req.Arg2, now),
             ECheatCommand.ClearItems       => CheatClearItems(req.Arg1, req.Arg2),
+            ECheatCommand.SimulateRaid     => CheatSimulateRaid(req.Arg1, req.Arg2),
             _                              => (EResultCode.InvalidCheatCommand, "정의되지 않은 명령"),
         };
 
