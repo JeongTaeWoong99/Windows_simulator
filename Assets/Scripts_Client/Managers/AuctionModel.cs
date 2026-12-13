@@ -727,6 +727,17 @@ public class AuctionModel : MonoService<AuctionModel>
 
     #endregion
 
+    #region 개방 조건 (안내용 — 판정은 서버가 한다)
+
+    // 계정 레벨이 경매장 개방 레벨에 닿았는가 (#175). 메뉴 버튼 잠금 · Ctrl+우클릭 등록이 함께 본다.
+    // ※ 로그인 직후의 배지 조회('RequestHistoryBadge')는 막지 않는다 — 서버가 거절해도 조용히 흘러간다.
+    public bool IsUnlocked => _data != null && _data.AccountLevel >= Constants.AuctionMinAccountLevel;
+
+    // 잠겨 있을 때의 안내 — 서버 거절 문구와 같은 줄이다.
+    public static string LockedMessage => ResultMessages.ToText(EResultCode.AuctionAccountLevelLocked);
+
+    #endregion
+
     #region 가격 (표시용 — 판정은 서버가 한다)
 
     // "방금 받음" · "3분 전에 받음" · "2시간 전에 받음" — 목록이 얼마나 낡았는지 적는다. 받은 적 없으면 빈 문자열.

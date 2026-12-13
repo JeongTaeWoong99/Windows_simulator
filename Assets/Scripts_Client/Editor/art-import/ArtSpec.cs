@@ -52,6 +52,7 @@ namespace DesktopWindowControl.EditorTools
 
         // 캐릭터 한 칸. 발이 아래 가운데(112, 0)에 온다 — 공격 사거리·이펙트가 왼쪽으로 뻗으므로 가로를 넉넉히 둔다
         // (160 → 224, 2026-10-05: 이펙트 든 공격이 발에서 왼쪽으로 105px까지 뻗는다)
+        // 이보다 큰 캐릭터는 레시피의 'cellSize'로 그 캐릭터만 넓힌다 — 화면은 스프라이트 크기를 그대로 읽어 칸이 달라도 된다(2026-12-13)
         public static readonly Vector2Int CharacterCell = new Vector2Int(224, 96);
 
         // 이 값보다 불투명하면 그림이 있는 픽셀로 본다 (테두리·발 위치 계산)

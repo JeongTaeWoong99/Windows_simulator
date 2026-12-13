@@ -813,6 +813,44 @@ namespace MikaNetwork
 
         #endregion
 
+        #region 레이드 (#136)
+
+        // 레이드 상태 수신 — 도전권 · 충전 시각 · 저장된 편성 · 도전할 수 있는 보스 (구독: RaidModel)
+        public static event Action<S_RaidStatusResponse>? RaidStatusReceived;
+
+        // 편성 저장 결과 수신 — 거절이어도 서버에 저장된 현재 편성이 함께 온다 (구독: RaidModel)
+        public static event Action<S_RaidSavePartyResponse>? RaidPartySaved;
+
+        // 도전 결과 수신 — 전투가 끝까지 계산된 기록이 한 번에 온다 (구독: RaidModel)
+        public static event Action<S_RaidChallengeResponse>? RaidChallenged;
+
+        // 레이드 상태 (S_RaidStatusResponse 수신 시 자동 호출) — 화면을 열 때 청한 답이다. 푸시는 없다.
+        [PacketHandler]
+        public static void Handle_S_RaidStatusResponse(ISession session, S_RaidStatusResponse res)
+        {
+            ClientLogger.Info(ClientLogger.Recv, $"레이드 상태 결과={res.Result}, 열림={res.Unlocked}, 도전권 {res.TicketCount}장, 편성 {res.PartyCharacterIds?.Count ?? 0}명, 보스 {res.Bosses?.Count ?? 0}종");
+            RaidStatusReceived?.Invoke(res);
+        }
+
+        // 레이드 편성 저장 결과 (S_RaidSavePartyResponse 수신 시 자동 호출)
+        [PacketHandler]
+        public static void Handle_S_RaidSavePartyResponse(ISession session, S_RaidSavePartyResponse res)
+        {
+            ClientLogger.Info(ClientLogger.Recv, $"레이드 편성 저장 결과={res.Result}, {res.CharacterIds?.Count ?? 0}명");
+            RaidPartySaved?.Invoke(res);
+        }
+
+        // 레이드 도전 결과 (S_RaidChallengeResponse 수신 시 자동 호출)
+        // ※ 거절이면 Result · BossTID · RequestId만 채워진다. 승리 보상 상자는 우편으로 따로 온다.
+        [PacketHandler]
+        public static void Handle_S_RaidChallengeResponse(ISession session, S_RaidChallengeResponse res)
+        {
+            ClientLogger.Info(ClientLogger.Recv, $"레이드 도전 결과={res.Result}, 보스={res.BossTID}, {res.Outcome}, {res.DurationMs}ms, 타격 {res.Hits?.Count ?? 0}번");
+            RaidChallenged?.Invoke(res);
+        }
+
+        #endregion
+
         #region 테스트용 (연결 확인) — 추후 필요 없어지면 삭제
 
         // 에코 응답 — 왕복 연결 테스트용 (S_EchoResponse 수신 시 자동 호출)

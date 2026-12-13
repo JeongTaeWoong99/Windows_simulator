@@ -103,6 +103,10 @@ public class UIManager : MonoService<UIManager>
     [SerializeField, Tooltip("마을 화면 — !Overlay Canvas 안의 #Outpost Canvas. 하단 메뉴 [마을]로 열고 안쪽 [X]로 닫는다")]
     private OutpostCanvasView outpostCanvas = null!;
 
+    // ※ 마을 바로 다음 형제다 — 같은 넓이 · 같은 차단이고, 넷은 함께 열리지 않는다.
+    [SerializeField, Tooltip("레이드 화면 — !Overlay Canvas 안의 #Raid Canvas. 하단 메뉴 [레이드]로 열고 안쪽 [X]로 닫는다")]
+    private RaidCanvasView raidCanvas = null!;
+
     [CenterHeader("사이드 2개 캔버스")]
     [SerializeField, Tooltip("상태 캔버스 — 위젯의 반대편. 메인 캔버스와 함께 여닫힌다")]
     private StateCanvasView stateCanvas = null!;
@@ -145,7 +149,9 @@ public class UIManager : MonoService<UIManager>
         inventoryCanvas.IsShown ||
         guildCanvas.IsShown       ||
         auctionCanvas.IsOpen    ||
-        artifactCanvas.IsOpen;
+        artifactCanvas.IsOpen   ||
+        outpostCanvas.IsOpen    ||
+        raidCanvas.IsOpen;
 
     // 필수 참조 검증 → 메인 화면 불변식 정리 (Unity 메시지)
     // ※ 이 매니저는 다른 서비스를 조회하지 않는다 — 인스펙터 참조만 쓰므로 확보 단계가 없다.
@@ -158,6 +164,8 @@ public class UIManager : MonoService<UIManager>
         this.RequireRef(guildCanvas,     nameof(guildCanvas));
         this.RequireRef(auctionCanvas, nameof(auctionCanvas));
         this.RequireRef(artifactCanvas, nameof(artifactCanvas));
+        this.RequireRef(outpostCanvas, nameof(outpostCanvas));
+        this.RequireRef(raidCanvas,    nameof(raidCanvas));
         this.RequireRef(widgetCanvas,  nameof(widgetCanvas));
         this.RequireRef(amountInput,   nameof(amountInput));
         this.RequireRef(confirm,       nameof(confirm));
@@ -343,6 +351,8 @@ public class UIManager : MonoService<UIManager>
         guildCanvas.Show(false);
         auctionCanvas.Show(false);
         artifactCanvas.Show(false);
+        outpostCanvas.Show(false);
+        raidCanvas.Show(false);
         stateCanvas.Show(false);
         mainCanvas.Show(false);
 
@@ -381,13 +391,14 @@ public class UIManager : MonoService<UIManager>
 
     // 경매장을 열고 닫는다 (하단 메뉴 [경매장] · 경매장 안 [X]).
     // ※ 토글이 아니다 — 열리면 하단 메뉴가 가려져 같은 버튼을 다시 누를 수 없다. 닫기는 경매장 안에서 한다.
-    // ※ 아티팩트 · 거점 화면이 열려 있으면 닫는다 — 같은 자리를 덮는 화면이라 겹치면 아래 것이 가려진 채 남는다.
+    // ※ 아티팩트 · 거점 · 레이드 화면이 열려 있으면 닫는다 — 같은 자리를 덮는 화면이라 겹치면 아래 것이 가려진 채 남는다.
     public void ShowAuction(bool on)
     {
         if (on)
         {
             artifactCanvas.Show(false);
             outpostCanvas.Show(false);
+            raidCanvas.Show(false);
         }
 
         auctionCanvas.Show(on);
@@ -398,13 +409,14 @@ public class UIManager : MonoService<UIManager>
     #region 아티팩트 — 화면 전체
 
     // 아티팩트 화면을 열고 닫는다 (하단 메뉴 [아티팩트] · 화면 안 [X]). 경매장과 같은 이유로 토글이 아니다.
-    // ※ 경매장 · 거점 화면이 열려 있으면 닫는다 — 'ShowAuction'과 짝이다.
+    // ※ 경매장 · 거점 · 레이드 화면이 열려 있으면 닫는다 — 'ShowAuction'과 짝이다.
     public void ShowArtifact(bool on)
     {
         if (on)
         {
             auctionCanvas.Show(false);
             outpostCanvas.Show(false);
+            raidCanvas.Show(false);
         }
 
         artifactCanvas.Show(on);
@@ -415,16 +427,35 @@ public class UIManager : MonoService<UIManager>
     #region 거점 — 화면 전체
 
     // 거점 화면을 열고 닫는다 (하단 메뉴 [거점] · 화면 안 [X]). 경매장과 같은 이유로 토글이 아니다.
-    // ※ 경매장 · 아티팩트 화면이 열려 있으면 닫는다 — 'ShowAuction'과 짝이다.
+    // ※ 경매장 · 아티팩트 · 레이드 화면이 열려 있으면 닫는다 — 'ShowAuction'과 짝이다.
     public void ShowOutpost(bool on)
     {
         if (on)
         {
             auctionCanvas.Show(false);
             artifactCanvas.Show(false);
+            raidCanvas.Show(false);
         }
 
         outpostCanvas.Show(on);
+    }
+
+    #endregion
+
+    #region 레이드 — 화면 전체
+
+    // 레이드 화면을 열고 닫는다 (하단 메뉴 [레이드] · 화면 안 [X]). 경매장과 같은 이유로 토글이 아니다.
+    // ※ 다른 전체 화면이 열려 있으면 닫는다 — 'ShowAuction'과 짝이다.
+    public void ShowRaid(bool on)
+    {
+        if (on)
+        {
+            auctionCanvas.Show(false);
+            artifactCanvas.Show(false);
+            outpostCanvas.Show(false);
+        }
+
+        raidCanvas.Show(on);
     }
 
     #endregion

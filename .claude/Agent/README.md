@@ -23,6 +23,12 @@
 
 ## INDEX
 
+- [2026-12-13 레이드 보스 2종 그림 · 자원 아이콘 · 숙소 트리](2026-12-13-raid-bosses-icons-lodge-tree.md) — `#client` `#ui` `#editor` 고목 골렘 옛 배율은 깨진 칸에서 나온 값 · 트리 효과는 `LevelValues` 먼저 · 배경 검사 기준
+- [2026-12-13 픽셀이 굵던 캐릭터 10종 리마스터](2026-12-13-character-remaster.md) — `#client` `#editor` 굵기 = `characterScale` · 화면 크기는 두고 원본을 촘촘하게 · 그림자 마법사는 `downscale`이 범인 · 캐릭터별 칸 크기 `cellSize` · 돌문 수호자 바탕은 옛 골렘 사본
+- [2026-12-13 레이드권 알림 · 전체 공격 · 그림 없는 보스 · 상자 글자 빠짐](2026-12-13-raid-ticket-sweep-standin.md) — `#client` `#ui` `#data` `SlotView` 초기화 순서 버그 · 같은 시각 타격 묶기 · 보스 해금 버튼은 안 만듦
+- [2026-12-13 레이드 전투 — 아군 다 같이 ↔ 보스 재생 · 상자 결과 8열](2026-12-13-raid-turn-playback.md) — `#client` `#ui` 서버 기록은 그대로 · 화면 시각만 새로 매김 · 한 명씩 돌리면 시계가 끊겨 버림 · 돌려쓴 결과 칸 배지 잔상
+- [2026-12-13 클라 레이드 화면 4개](2026-12-13-raid-client.md) — `#client` `#ui` `#data` 서버 기록을 전투 시각 하나로 재생 · 보스 그림 목록을 캐릭터와 나눔 · `UIManager` 마을 누락 세 곳
+- [2026-12-13 경매장 계정 Lv30 잠금 표시](2026-12-13-auction-level-lock.md) — `#client` `#ui` 아이콘 흐리게 + 누르면 안내 · 입구 셋이 `AuctionModel.IsUnlocked` 하나를 본다
 - [2026-12-03 새 계정 시작 구성](2026-12-03-starter-two-characters.md) — `#server` 캐릭터 2명(농사·채굴) 배치 · 산업마다 첫 자원 10개 · 가입 트랜잭션 한 번에
 - [2026-12-03 테마 상자 열기 보상 확정](2026-12-03-theme-box-open-reward-final.md) — `#data` `#design` 판정 10번어치 · 칸 비율 7.1 · 장비 행은 두고 나머지를 맞춘다(정확 비율 테스트)
 - [2026-12-03 나침반 2종 정리](2026-12-03-compass-two-kinds.md) — `#data` `#server` 1개 = 판정 1번 · 은빛 삭제 → 마이그레이션 0018로 황금 · 상자 풀 ×20
