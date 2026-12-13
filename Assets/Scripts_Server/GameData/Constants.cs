@@ -102,5 +102,11 @@ namespace GameData
 
         /// <summary>레이드 보스 스킬 첫 사용 시각 최대(ms) — 10ms 단위</summary>
         public static long RaidSkillFirstUseMaxMs => GameTable.ConstantsTable["RaidSkillFirstUseMaxMs"].Value;
+
+        /// <summary>레이드 한 전투에 가져가는 물약 상한(개) — 숙소 물약 주머니가 더한다 (T-221)</summary>
+        public static long RaidPotionBaseCap => GameTable.ConstantsTable["RaidPotionBaseCap"].Value;
+
+        /// <summary>레이드 물약 자동 사용 기준(‰) — 맞은 뒤 체력이 최대 체력의 이 비율 이하면 마신다 · 숙소·아티팩트가 더한다 (T-221)</summary>
+        public static long RaidPotionThresholdPermille => GameTable.ConstantsTable["RaidPotionThresholdPermille"].Value;
     }
 }

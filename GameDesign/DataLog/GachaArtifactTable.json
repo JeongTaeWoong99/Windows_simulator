@@ -246,5 +246,21 @@
     "Count": 1,
     "Weight": 3078706,
     "Description": "왕실 상자 · 왕실의 홀"
+  },
+  {
+    "GachaArtifactTID": 12347,
+    "GachaId": 12,
+    "ArtifactTID": 47,
+    "Count": 1,
+    "Weight": 0,
+    "Description": "산골 상자 · 약초꾼의 물약 허리띠 — 칸 안에서 등급 가중치로 (T-221)"
+  },
+  {
+    "GachaArtifactTID": 15348,
+    "GachaId": 15,
+    "ArtifactTID": 48,
+    "Count": 1,
+    "Weight": 0,
+    "Description": "광부의 상자 · 요새 군의관의 가방 — 칸 안에서 등급 가중치로 (T-221)"
   }
 ]

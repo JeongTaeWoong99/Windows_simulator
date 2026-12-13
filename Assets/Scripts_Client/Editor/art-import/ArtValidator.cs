@@ -103,7 +103,9 @@ namespace DesktopWindowControl.EditorTools
                 return;
             }
 
-            Vector2Int cell = ArtSpec.CharacterCell;
+            // 칸은 캐릭터마다 다를 수 있다 — 레시피의 'cellSize'
+            CharacterRecipe? recipe = ArtBaker.FindRecipe(visual);
+            Vector2Int       cell   = recipe != null ? recipe.CellSize : ArtSpec.CharacterCell;
 
             foreach (Sprite? frame in visual.IdleFrames.Concat(visual.RunFrames).Concat(visual.Attacks.SelectMany(a => a.frames.Concat(a.effectFrames ?? System.Array.Empty<Sprite>()))))
             {
@@ -138,14 +140,23 @@ namespace DesktopWindowControl.EditorTools
                 return;
             }
 
+            // 무대 높이는 사람이 SO에서 다듬는 값이라 그림 높이와 달라도 된다(층을 그 높이로 늘려 그린다).
+            // 층끼리 높이가 다르면 층마다 다른 비율로 늘어나 어긋난다 — 그것만 잡는다.
+            int artHeight = visual.Layers.Select(layer => layer.texture).FirstOrDefault(t => t != null)?.height ?? 0;
+
             for (int i = 0; i < visual.Layers.Length; i++)
             {
                 Texture2D texture = visual.Layers[i].texture;
 
-                if (texture == null || texture.height != visual.StageHeight)
+                if (texture == null)
                 {
-                    report.AppendLine($"❌ 배경 {visual.name}: L{i}이 비었거나 높이가 {visual.StageHeight}이 아니다");
+                    report.AppendLine($"❌ 배경 {visual.name}: L{i}이 비었다");
                     continue;
+                }
+
+                if (texture.height != artHeight)
+                {
+                    report.AppendLine($"❌ 배경 {visual.name}: L{i}의 높이 {texture.height}이 다른 층({artHeight})과 다르다");
                 }
 
                 if (texture.wrapModeU != TextureWrapMode.Repeat)
@@ -168,6 +179,11 @@ namespace DesktopWindowControl.EditorTools
             if (visual.GroundHeight <= 0 || visual.GroundHeight >= visual.StageHeight)
             {
                 report.AppendLine($"⚠️ 배경 {visual.name}: 땅 높이 {visual.GroundHeight}이 무대 안에 있지 않다");
+            }
+
+            if (artHeight > 0 && visual.StageHeight != artHeight)
+            {
+                report.AppendLine($"ℹ️ 배경 {visual.name}: 무대 높이를 다듬었다 — 그림 {artHeight} → {visual.StageHeight} (세로 ×{(float)visual.StageHeight / artHeight:0.##})");
             }
 
             ArtImage.ClearCache();

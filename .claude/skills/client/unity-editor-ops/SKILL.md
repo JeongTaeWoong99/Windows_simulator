@@ -3,7 +3,7 @@ name: unity-editor-ops
 description: 유니티 에디터를 조작해야 할 때 연다 — 씬·프리팹·인스펙터·컴포넌트 변경, SO 생성, 플레이 모드·테스트·빌드, 콘솔 확인. 어떤 경로로 실행할지(Unity CLI → MCP → 사람 인계)와, 복구가 불가능해 실행 전 확인이 필요한 작업을 정한다. 코드 파일만 고치고 끝나면 해당 없음.
 ---
 
-> 최종 업데이트: 2026-11-05 (C#은 `unity cmd eval` 우선 · 재컴파일 뒤 씬 더티의 원인과 대처) · 2026-11-02 (AI 에셋 생성을 `unity-ai-assets`로 분리) · 2026-10-03
+> 최종 업데이트: 2026-12-12 (창에 포커스를 주는 호출 금지 — `GetWindow` 기본값 · `Focus` 대신 `FindObjectsOfTypeAll` + `Repaint`) · 2026-12-06 (창을 앞으로 올리지 않는 플레이 시험 — 게임 창 Play Unfocused · 가상 키보드 · 카메라 렌더 · 결과 파일 대기) · 2026-11-05 (C#은 `unity cmd eval` 우선 · 재컴파일 뒤 씬 더티의 원인과 대처) · 2026-11-02 (AI 에셋 생성을 `unity-ai-assets`로 분리) · 2026-10-03
 
 # 유니티 에디터 작업
 
@@ -13,7 +13,7 @@ description: 유니티 에디터를 조작해야 할 때 연다 — 씬·프리�
 > C# 작성은 등록된 명령에 없을 때만 한다.
 > 이 문서는 **어느 경로로 실행할지**와 **어디서 멈춰 물어볼지**를 정한다.
 
-> 🔵 **Unity CLI가 없는 프로젝트라면 1·2절은 해당 없다.** 5·6절(핸드오프·에디터 동기화)만 본다.
+> 🔵 **Unity CLI가 없는 프로젝트라면 1·2절은 해당 없다.** 5·6·7절(핸드오프·에디터 동기화·창을 올리지 않는 시험)만 본다.
 > 붙었는지는 `unity status`로 확인한다 — 연결된 에디터가 없으면 안 붙은 것이다.
 
 ---
@@ -201,3 +201,90 @@ CLI로 조작했다면 에디터가 이미 갱신했으므로 해당 없음.
 > **배경:** 과거에 씬 파일을 유니티 밖에서 `Assets/Scenes/`로 옮긴 뒤
 > `EditorBuildSettings.asset`의 경로 갱신을 빼먹고 커밋해, 협업자 커밋과
 > 동일한 한 줄 수정이 충돌하며 stash가 발생한 사례가 있었다.
+
+---
+
+## 7. 창을 앞으로 올리지 않고 플레이 시험하기
+
+사용자가 다른 일을 하는 동안 자동화로 플레이 시험을 돌리면, 플레이에 들어갈 때마다 유니티 창이
+맨 앞으로 올라와 작업을 가로챈다. **창이 앞에 없어도 시험은 된다** — 아래대로 하면 창은 그대로 두고
+입력 · 캡처 · 결과 읽기를 모두 할 수 있다. 알림 · 작업 표시줄 깜빡임 같은 다른 알림 설정은 건드리지 않는다.
+
+### 창이 올라오는 원인 — 게임 창의 "플레이 시작 동작"
+
+게임 창 도구 막대의 플레이 시작 동작(`GameView.m_EnterPlayModeBehavior`)이 기본값 `0 = Play Focused`이면
+플레이에 들어갈 때 게임 창에 포커스를 주면서 에디터 창이 앞으로 온다.
+
+| 값 | 뜻 |
+|----|----|
+| 0 | Play Focused — 기본. 창이 앞으로 온다 |
+| 1 | Play Maximized |
+| 2 | **Play Unfocused** — 포커스를 주지 않는다. 시험 동안 이 값 |
+
+시험 전에 2로 바꾸고, **끝나면 원래 값(보통 0)으로 되돌린다** — 사람이 직접 플레이할 때는 포커스가 가야 키가 먹는다.
+
+```csharp
+var type = System.Type.GetType("UnityEditor.GameView,UnityEditor");
+foreach (var view in Resources.FindObjectsOfTypeAll(type))
+{
+    var so = new SerializedObject(view);
+    so.FindProperty("m_EnterPlayModeBehavior").intValue = 2;   // 끝나면 0
+    so.ApplyModifiedPropertiesWithoutUndo();
+}
+```
+
+### ⛔ 창에 포커스를 주는 호출을 쓰지 않는다
+
+플레이 시작 동작을 2로 둬도, **C# 실행 도구에서 창을 여는 호출 하나가 에디터 전체를 앞으로 올린다.**
+에디터 창(직접 만든 도구 창 · 인스펙터 등)을 찍거나 다시 그리려고 열 때 특히 걸린다.
+
+| 쓰지 않는다 | 대신 |
+|-------------|------|
+| `EditorWindow.GetWindow<T>()` (기본값 `focus = true`) | 이미 열린 창을 찾는다 — `Resources.FindObjectsOfTypeAll<T>()` 후 `Repaint()` |
+| `window.Focus()` · `Show()` · `ShowUtility()` · 메뉴 실행으로 창 열기(`[MenuItem]`이 `GetWindow`를 부르는 것) | 꼭 열어야 하면 `GetWindow<T>(false, null, false)` — 마지막 인자 `focus = false` |
+| 창을 앞으로 가져와서 화면 캡처 | 창 그림이 필요하면 사용자에게 부탁한다 — 시험 결과는 카메라 렌더 · 로그로 본다 |
+
+> 경위 — 플레이 시작 동작을 2로 두는 규칙을 만든 뒤에도 창이 가끔 올라왔다. 도구 창을 확인하려고
+> `GetWindow` · `Focus()`를 부른 것이 원인이었다 (2026-12-12).
+
+### 포커스 없이 키 넣기 — 가상 키보드 (Input System)
+
+창이 뒤에 있으면 에디터가 게임 루프를 덜 돌리고, 실제 키보드 입력은 게임 창 포커스를 따른다.
+가상 장치를 붙여 상태를 직접 넣는다.
+
+| 단계 | 할 일 |
+|------|-------|
+| 시작 | `Application.runInBackground = true` · `InputSystem.settings.backgroundBehavior = IgnoreFocus` · `editorInputBehaviorInPlayMode = AllDeviceInputAlwaysGoesToGameView` · `InputSystem.AddDevice<Keyboard>("SimKeyboard")` |
+| 매 갱신 (`EditorApplication.update`) | `EditorApplication.QueuePlayerLoopUpdate()` 로 게임 루프를 돌리고 · `Time.frameCount`가 바뀐 프레임에만 `InputSystem.QueueStateEvent(kb, new KeyboardState(눌린 키들))` |
+| 끝 | 빈 상태 한 번 · `RemoveDevice` · 두 설정을 기본값(`ResetAndDisableNonBackgroundDevices` · `PointersAndKeyboardsRespectGameViewFocus`)으로 · 구독 해제 |
+
+- ⚠️ **갱신 훅은 스스로 구독을 푼다.** 첫 줄에서 `!EditorApplication.isPlaying` 이거나 장치가 빠졌으면
+  `update -= 훅` 하고 나간다. 안 그러면 플레이를 멈춘 뒤에도 훅이 남아 매 갱신 예외를 쏟는다.
+- 게임 쪽 객체가 아직 준비되지 않은 프레임(씬 재구성 직후 등)은 건너뛴다 — 준비 여부를 알려 주는 속성을 두면 편하다.
+
+### 화면 확인 — 화면 캡처 대신 카메라 렌더
+
+사용자 화면을 캡처하지 않는다. 카메라를 잠깐 옮겨 렌더 텍스처에 그리고 PNG로 쓴 뒤 되돌린다.
+
+```csharp
+cam.targetTexture = rt; cam.Render(); cam.targetTexture = null;   // 위치 · 크기는 찍은 뒤 원래대로
+RenderTexture.active = rt; tex.ReadPixels(...); File.WriteAllBytes(path, tex.EncodeToPNG());
+```
+
+### 결과 기다리기 — 결과 파일 + 셸 폴링
+
+C# 실행 도구는 훅을 걸고 바로 돌아온다. 훅이 끝날 때 결과를 파일에 쓰고, 셸에서 그 파일을 기다린다.
+
+```bash
+for i in $(seq 1 90); do grep -q running out.txt || break; sleep 1; done; cat out.txt
+```
+
+- 시작할 때 파일을 **지우지 말고** `running` 한 줄로 **덮어쓴다** — C# 실행 도구 안의 `File.Delete`는
+  "User interactions are not supported" 오류로 실행이 멈췄다.
+- 재컴파일이 끝났는지는 `Temp/pipeline_recompile_status.json`과 `Library/ScriptAssemblies/Assembly-CSharp.dll`의
+  수정 시각으로 본다.
+
+### C# 실행 도구에서 걸리는 것
+
+- 유니티 C#은 9 — 확장 속성 패턴(`{ A.B: x }`)은 컴파일되지 않는다. `{ A: { B: x } }`로 쓴다.
+- 플레이 중 스크립트 파일을 고치지 않는다 — 재컴파일이 플레이 상태를 흔든다. 멈춘 뒤 고친다.

@@ -630,7 +630,7 @@ public class PlayerDataModel : MonoService<PlayerDataModel>
 
     // 이 효과를 가진 특성 중 **이 산업에 붙는** 것의 가산 합(천분율).
     //
-    // ⚠️ 서버 'User.SumTraitEffect'의 사본이다 — 레벨당 효과 × (지금 레벨 − 기본 레벨).
+    // ⚠️ 서버 'User.SumTraitEffect'의 사본이다 — 한 특성의 효과는 'GameDataLoader.GetTraitEffectAt'.
     //   대상 산업이 'None'인 특성(공통)은 모든 산업에 붙는다. 표를 고치면 화면만 틀리고 조용하다.
     public int GetTraitEffectSum(UserTraitEffect effect, EIndustryType industry)
     {
@@ -648,7 +648,7 @@ public class PlayerDataModel : MonoService<PlayerDataModel>
                 continue;
             }
 
-            sum += trait.EffectValue * (GetTraitLevel(trait.UserTraitTID) - trait.BaseLevel);
+            sum += GameDataLoader.GetTraitEffectAt(trait, GetTraitLevel(trait.UserTraitTID));
         }
 
         return sum;

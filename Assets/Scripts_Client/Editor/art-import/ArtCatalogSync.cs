@@ -10,6 +10,7 @@ namespace DesktopWindowControl.EditorTools
     //
     // ■ 목록은 손으로 채우지 않는다
     //   캐릭터 = 레시피의 'characterTids'(CharacterTable TID). TID 0을 넣은 그림이 그림 없는 캐릭터의 대체 그림이다.
+    //   레이드 보스 = 레시피의 'raidBossTids'(RaidBossTable TID). 없는 보스는 목록이 첫 글자, 상세·전투가 첫 보스의 실루엣을 쓴다.
     //   아이콘 = 'icons/items/item_<TID>.png' · 'icons/equips/equip_<TID>.png' — 파일 이름의 TID가 곧 ItemTable·EquipTable TID.
     //            'item_0' · 'equip_0'이 아이콘 없는 것의 대체 아이콘이다. 아티팩트('icons/artifacts/artifact_<TID>')는 대체가 없다 — 칸이 이름 첫 글자로 그린다.
     //   이펙트 = 'fx/**/<키>_<부위>.png' — 파일 이름 그대로가 찾는 이름('VisualCatalog.FxOf').
@@ -42,6 +43,7 @@ namespace DesktopWindowControl.EditorTools
 
             // 캐릭터 — 레시피 옆의 '<키>.asset'
             var characters = new List<(int tid, CharacterVisual visual)>();
+            var raidBosses = new List<(int tid, CharacterVisual visual)>();
             CharacterVisual? fallback = null;
 
             foreach (string guid in AssetDatabase.FindAssets($"t:{nameof(CharacterRecipe)}", new[] { ArtSpec.CharactersRoot }))
@@ -67,6 +69,8 @@ namespace DesktopWindowControl.EditorTools
                         characters.Add((tid, visual));
                     }
                 }
+
+                raidBosses.AddRange(recipe.RaidBossTids.Distinct().Select(tid => (tid, visual)));
             }
 
             SerializedProperty characterArray = so.FindProperty("characters");
@@ -77,6 +81,16 @@ namespace DesktopWindowControl.EditorTools
                 SerializedProperty entry = characterArray.GetArrayElementAtIndex(i);
                 entry.FindPropertyRelative("characterTid").intValue        = characters[i].tid;
                 entry.FindPropertyRelative("visual").objectReferenceValue = characters[i].visual;
+            }
+
+            SerializedProperty bossArray = so.FindProperty("raidBosses");
+            bossArray.arraySize = raidBosses.Count;
+
+            for (int i = 0; i < raidBosses.Count; i++)
+            {
+                SerializedProperty entry = bossArray.GetArrayElementAtIndex(i);
+                entry.FindPropertyRelative("bossTid").intValue            = raidBosses[i].tid;
+                entry.FindPropertyRelative("visual").objectReferenceValue = raidBosses[i].visual;
             }
 
             // 대체 그림을 정한 레시피가 없으면 지금 값을 둔다
@@ -98,7 +112,7 @@ namespace DesktopWindowControl.EditorTools
 
             int sounds = WriteSounds();
 
-            return $"✅ 목록: 캐릭터 {characters.Count} (대체 {fallbackName}) · 자원 아이콘 {items} · 장비 아이콘 {equips} · 산업 아이콘 {industries} · 아티팩트 아이콘 {artifacts} · 이펙트 {fxs} · 소리 {sounds}";
+            return $"✅ 목록: 캐릭터 {characters.Count} (대체 {fallbackName}) · 레이드 보스 {raidBosses.Count} · 자원 아이콘 {items} · 장비 아이콘 {equips} · 산업 아이콘 {industries} · 아티팩트 아이콘 {artifacts} · 이펙트 {fxs} · 소리 {sounds}";
         }
 
         // 'audio/' 아래 소리를 전부 훑어 파일 이름으로 소리 목록에 쓴다. 목록이 없으면 만든다

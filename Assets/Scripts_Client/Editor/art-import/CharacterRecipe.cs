@@ -40,6 +40,9 @@ namespace DesktopWindowControl.EditorTools
         [SerializeField, Tooltip("이 그림을 쓰는 CharacterTable TID들 — 굽기가 목록에 등록한다. 0을 넣으면 그림 없는 캐릭터의 대체 그림이 된다")]
         private int[] characterTids = System.Array.Empty<int>();
 
+        [SerializeField, Tooltip("이 그림을 쓰는 RaidBossTable TID들 — 레이드 보스 전용 그림은 위 칸을 비우고 여기만 채운다")]
+        private int[] raidBossTids = System.Array.Empty<int>();
+
         [CenterHeader("원본")]
         [SerializeField] private AnimationClip? runClip;
         [SerializeField] private Sprite[] runSprites = System.Array.Empty<Sprite>();
@@ -63,16 +66,20 @@ namespace DesktopWindowControl.EditorTools
         [SerializeField, Min(1), Tooltip("정수 배 축소. 1이면 원본 픽셀 그대로")]
         private int downscale = 1;
 
-        [SerializeField, Tooltip("몸 영역 — 결과 칸 좌표(왼쪽 아래 0,0 · 발은 x=112). 너비 0이면 대기 첫 프레임의 불투명 테두리. 지팡이 연기·큰 무기처럼 몸이 아닌 것이 테두리를 키우면 적는다 — 크기 템플릿 배율·자동 크롭이 이 영역을 기준으로 한다")]
+        [SerializeField, Tooltip("결과 칸 크기 — (0,0)이면 기본(224×96). 공격이 길거나 키가 커서 굽기가 '칸 밖으로 잘렸다'고 알릴 때만 적는다. 발은 언제나 칸 아래 가운데라 **칸을 바꾸면 아래 세 영역의 x도 같이 옮긴다**")]
+        private Vector2Int cellSize;
+
+        [SerializeField, Tooltip("몸 영역 — 결과 칸 좌표(왼쪽 아래 0,0 · 발은 칸 가운데 — 기본 x=112). 너비 0이면 대기 첫 프레임의 불투명 테두리. 지팡이 연기·큰 무기처럼 몸이 아닌 것이 테두리를 키우면 적는다 — 크기 템플릿 배율·자동 크롭이 이 영역을 기준으로 한다")]
         private RectInt bodyRect;
 
-        [SerializeField, Tooltip("인벤토리 상반신 크롭 — 결과 칸 좌표(왼쪽 아래 0,0 · 발은 x=112). 정사각형. 너비 0이면 자동")]
+        [SerializeField, Tooltip("인벤토리 상반신 크롭 — 결과 칸 좌표(왼쪽 아래 0,0 · 발은 칸 가운데 — 기본 x=112). 정사각형. 너비 0이면 자동")]
         private RectInt portraitRect;
 
         [SerializeField, Tooltip("위젯 머리 크롭 — 결과 칸 좌표. 정사각형. 너비 0이면 자동")]
         private RectInt headRect;
 
         public int[]          CharacterTids    => characterTids;
+        public int[]          RaidBossTids     => raidBossTids;
         public AnimationClip? RunClip          => runClip;
         public Sprite[]       RunSprites       => runSprites;
         public AttackSource[] Attacks          => attacks;
@@ -80,6 +87,7 @@ namespace DesktopWindowControl.EditorTools
         public Sprite[]       IdleSprites      => idleSprites;
         public bool           SourceFacesRight => sourceFacesRight;
         public int            Downscale        => downscale;
+        public Vector2Int     CellSize         => cellSize.x > 0 && cellSize.y > 0 ? cellSize : ArtSpec.CharacterCell;
         public RectInt        BodyRect         => bodyRect;
         public RectInt        PortraitRect     => portraitRect;
         public RectInt        HeadRect         => headRect;

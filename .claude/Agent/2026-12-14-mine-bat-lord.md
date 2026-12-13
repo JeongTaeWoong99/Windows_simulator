@@ -10,7 +10,7 @@ tags: [data, raid, skill, balance]
 - 라인업 Lv40 보스. 흡혈은 T-228 공용 스킬의 첫 실데이터 패시브.
 
 ## 변경 내용
-- 엑셀: `RaidBossTable` 4 · `UnlockTable` 2004 · `GachaInfoTable` 40 · `ItemTable.Special` 100090/100091 · `ArtifactTable` 047~050 · `SkillTable` 2 흡혈 · `SkillOwnerTable` 2 · Loc EN
+- 엑셀: `RaidBossTable` 4 · `UnlockTable` 2004 · `GachaInfoTable` 40 · `ItemTable.Special` 100093/100094 · `ArtifactTable` 050~053 · `SkillTable` 2 흡혈 · `SkillOwnerTable` 2 · Loc EN
 - 테스트: `RaidBossUnlockTest`(Lv40) · `UnlockCatalogTest`(12개) · `RaidSheetTest`(4번 보스 등급) · `SkillCatalogTest`(실데이터 흡혈 300) — 1455 통과
 - 문서: 레이드 README · 유물감정 · 아이템 README · 게임기획코어
 

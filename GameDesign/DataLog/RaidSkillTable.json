@@ -1,0 +1,10 @@
+[
+  {
+    "RaidSkillTID": 1,
+    "Name": "포효",
+    "Target": "All",
+    "DamagePermille": 600,
+    "CooldownMs": 12000,
+    "Description": "회색곰 우두머리 전체 공격 (임시값)"
+  }
+]

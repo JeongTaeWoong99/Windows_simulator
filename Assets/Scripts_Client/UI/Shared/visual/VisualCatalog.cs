@@ -61,6 +61,15 @@ public class VisualCatalog : ScriptableObject
     }
 
     [Serializable]
+    public struct RaidBossEntry
+    {
+        [Tooltip("RaidBossTable의 TID")]
+        public int bossTid;
+
+        public CharacterVisual visual;
+    }
+
+    [Serializable]
     public struct IndustryBackground
     {
         public EIndustryType industry;
@@ -80,6 +89,9 @@ public class VisualCatalog : ScriptableObject
 
     [SerializeField]
     private CharacterEntry[] characters = Array.Empty<CharacterEntry>();
+
+    [SerializeField, Tooltip("레이드 보스 — 레시피의 'raidBossTids'. 없는 보스는 맨 앞 그림을 실루엣으로 빌린다")]
+    private RaidBossEntry[] raidBosses = Array.Empty<RaidBossEntry>();
 
     [CenterHeader("배경")]
     [SerializeField, Tooltip("산업 배경이 없을 때 쓰는 배경")]
@@ -171,6 +183,23 @@ public class VisualCatalog : ScriptableObject
 
     // 캐릭터 머리 (위젯) — 그림 없는 캐릭터는 대체 캐릭터의 것, 대체 그림도 없으면 null
     public static Sprite? HeadOf(int characterTid) => Current != null ? Current.GetCharacter(characterTid)?.Head : null;
+
+    // 레이드 보스 그림 — 없거나 목록이 없으면 null(화면이 자리 표시로 그린다)
+    public static CharacterVisual? RaidBossOf(int bossTid) => Current != null ? Current.GetRaidBoss(bossTid) : null;
+
+    // 몸을 그려야 하는 자리(상세 초상 · 전투 무대)의 보스 그림. 아직 그림이 없는 보스면 첫 보스 그림을 빌리고 'isStandIn'이 켜진다 —
+    // 빌린 그림은 'StandInTint'로 칠해 실루엣으로만 보인다(다른 보스로 읽히지 않게).
+    public static CharacterVisual? RaidBossBodyOf(int bossTid, out bool isStandIn)
+    {
+        CharacterVisual? own = RaidBossOf(bossTid);
+
+        isStandIn = own == null;
+
+        return own != null ? own : Current != null && Current.raidBosses.Length > 0 ? Current.raidBosses[0].visual : null;
+    }
+
+    // 빌린 그림(실루엣)의 색
+    public static readonly Color StandInTint = new Color(0.09f, 0.10f, 0.15f, 1f);
 
     // 이펙트 그림 — 파일 이름('reveal_glow')으로 찾는다. 없거나 목록이 없으면 null
     public static Sprite? FxOf(string key) => Current != null ? Current.GetFx(key) : null;
@@ -293,6 +322,20 @@ public class VisualCatalog : ScriptableObject
         }
 
         return fallbackCharacter != null ? fallbackCharacter : null;
+    }
+
+    // 이 레이드 보스의 그림. 없으면 null
+    public CharacterVisual? GetRaidBoss(int bossTid)
+    {
+        foreach (RaidBossEntry entry in raidBosses)
+        {
+            if (entry.bossTid == bossTid && entry.visual != null)
+            {
+                return entry.visual;
+            }
+        }
+
+        return null;
     }
 
     // 이 종류에 전용 그림이 있는가 (에디터 검사가 대체 그림으로 버티는 캐릭터를 셀 때)
