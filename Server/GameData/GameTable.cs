@@ -45,6 +45,7 @@ namespace GameData
         public static TableSet<int, MailTemplateTableRow> MailTemplateTable { get; private set; } = null!;
         public static TableSet<int, RaidBossTableRow> RaidBossTable { get; private set; } = null!;
         public static TableSet<int, RaidStatTableRow> RaidStatTable { get; private set; } = null!;
+        public static TableSet<int, RaidSkillTableRow> RaidSkillTable { get; private set; } = null!;
         public static TableSet<int, ShopTableRow> ShopTable { get; private set; } = null!;
         public static TableSet<int, UnlockTableRow> UnlockTable { get; private set; } = null!;
         public static TableSet<int, AccountLevelTableRow> AccountLevelTable { get; private set; } = null!;
@@ -89,6 +90,7 @@ namespace GameData
             MailTemplateTable = TableSet<int, MailTemplateTableRow>.From(read("MailTemplateTable.bytes"), r => r.MailTemplateTID);
             RaidBossTable = TableSet<int, RaidBossTableRow>.From(read("RaidBossTable.bytes"), r => r.RaidBossTID);
             RaidStatTable = TableSet<int, RaidStatTableRow>.From(read("RaidStatTable.bytes"), r => r.RaidStatTID);
+            RaidSkillTable = TableSet<int, RaidSkillTableRow>.From(read("RaidSkillTable.bytes"), r => r.RaidSkillTID);
             ShopTable = TableSet<int, ShopTableRow>.From(read("ShopTable.bytes"), r => r.ShopTID);
             UnlockTable = TableSet<int, UnlockTableRow>.From(read("UnlockTable.bytes"), r => r.UnlockTID);
             AccountLevelTable = TableSet<int, AccountLevelTableRow>.From(read("AccountLevelTable.bytes"), r => r.AccountLevelTID);

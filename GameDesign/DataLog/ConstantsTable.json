@@ -143,5 +143,15 @@
     "Name": "AuctionMinAccountLevel",
     "Value": 30,
     "Description": "경매장 개방 계정 레벨"
+  },
+  {
+    "Name": "RaidSkillFirstUseMinMs",
+    "Value": 0,
+    "Description": "레이드 보스 스킬 첫 사용 시각 최소(ms) — 전투마다 최소~최대에서 10ms 단위로 하나 뽑아 모든 스킬이 같이 쓴다"
+  },
+  {
+    "Name": "RaidSkillFirstUseMaxMs",
+    "Value": 1000,
+    "Description": "레이드 보스 스킬 첫 사용 시각 최대(ms) — 10ms 단위"
   }
 ]

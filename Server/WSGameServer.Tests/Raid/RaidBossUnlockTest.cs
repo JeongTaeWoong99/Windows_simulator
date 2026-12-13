@@ -8,8 +8,13 @@ namespace WSGameServer;
 /// </summary>
 public class RaidBossUnlockTest
 {
+    private const int GreyBearUnlock   = 2002;
+    private const int GreyBearBoss     = 2;
     private const int PineSpiritUnlock = 2003;
     private const int PineSpiritBoss   = 3;
+
+    // AccountLevelTable Lv2~20 RequiredExp 합 = 12,296 → 정확히 Lv20 · 남은 경험치 0
+    private const long ExpToLevel20 = 12_296;
 
     // AccountLevelTable Lv2~30 RequiredExp 합 = 78,600 → 정확히 Lv30 · 남은 경험치 0
     private const long ExpToLevel30 = 78_600;
@@ -44,9 +49,10 @@ public class RaidBossUnlockTest
 
         user.GainAccountExp(ExpToLevel30, notify: true);
 
-        var unlocked = builder.Channel.SentOf<S_UnlockResponse>().ShouldHaveSingleItem();
-        (user.AccountLevel, unlocked.UnlockTID, string.Join(",", BossesInStatus(user, builder)))
-            .ShouldBe((30, PineSpiritUnlock, $"1,{PineSpiritBoss}"));
+        // Lv1 → 30을 한 번에 넘으면 Lv20 회색곰과 Lv30 소나무 정령이 함께 열린다.
+        var unlocked = builder.Channel.SentOf<S_UnlockResponse>().Select(r => r.UnlockTID).Order();
+        (user.AccountLevel, string.Join(",", unlocked), string.Join(",", BossesInStatus(user, builder)))
+            .ShouldBe((30, $"{GreyBearUnlock},{PineSpiritUnlock}", $"1,{GreyBearBoss},{PineSpiritBoss}"));
     }
 
     [Fact]
@@ -58,6 +64,19 @@ public class RaidBossUnlockTest
         user.GainAccountExp(ExpToLevel30 - 1, notify: true);
 
         (user.AccountLevel, user.IsUnlocked(PineSpiritUnlock), string.Join(",", BossesInStatus(user, builder)))
-            .ShouldBe((29, false, "1"));
+            .ShouldBe((29, false, $"1,{GreyBearBoss}"));
+    }
+
+    [Fact]
+    public void 계정_Lv20에_닿으면_회색곰_우두머리만_열린다()
+    {
+        var (user, builder, db) = LoggedIn();
+        using var _ = db;
+
+        user.GainAccountExp(ExpToLevel20, notify: true);
+
+        var unlocked = builder.Channel.SentOf<S_UnlockResponse>().ShouldHaveSingleItem();
+        (user.AccountLevel, unlocked.UnlockTID, string.Join(",", BossesInStatus(user, builder)))
+            .ShouldBe((20, GreyBearUnlock, $"1,{GreyBearBoss}"));
     }
 }
