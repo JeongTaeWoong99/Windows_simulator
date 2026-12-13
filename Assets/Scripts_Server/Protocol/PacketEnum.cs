@@ -204,6 +204,7 @@ namespace MikaProtocol
         SimulateBoxOpen  = 20, // Arg1 = 상자 ItemTID · Arg2 = 개수 — 추첨만 하고 지급·차감하지 않는다
         SetCharacterLevel = 21, // Arg1 = CharacterId(0이면 전체) · Arg2 = 레벨 — 해당 레벨의 경험치 0
         ClearItems       = 22, // Arg1 = 0 전체·1 자원·2 장비·3 캐릭터 · Arg2 = 0 인벤토리·1 창고·2 둘 다
+        SimulateRaid     = 23, // Arg1 = BossTID · Arg2 = RaidSkillTID(0이면 보스 데이터의 스킬) — 저장된 편성으로 계산만 한다 (T-220)
     }
 
     public enum EItemChangeKind : byte

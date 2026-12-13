@@ -10340,6 +10340,11 @@
     "EN": "Stonegate Guardian"
   },
   {
+    "Key": "RaidSkill.1.Name",
+    "KR": "포효",
+    "EN": "Roar"
+  },
+  {
     "Key": "Unlock.1002.Name",
     "KR": "작업슬롯 2번",
     "EN": "Work Slot 2"

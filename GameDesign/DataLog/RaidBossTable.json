@@ -11,6 +11,7 @@
     "RewardGold": 250,
     "RewardArtifactTID": 23,
     "ArtifactChancePermille": 5,
+    "SkillTIDs": [],
     "Description": "입문 레이드"
   }
 ]
