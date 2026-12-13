@@ -18,5 +18,15 @@
     "Target": "None",
     "CooldownMs": 0,
     "Description": "갱도 박쥐 군주 — 평타 피해의 30% 회복 (T-229)"
+  },
+  {
+    "SkillTID": 3,
+    "Name": "땅굴 기습",
+    "Kind": "Active",
+    "Effect": "Damage",
+    "ValuePermille": 1500,
+    "Target": "Back",
+    "CooldownMs": 6000,
+    "Description": "황금 탐욕의 두더지 군주 — 맨 뒤 생존자 기습 (임시값 · T-231)"
   }
 ]

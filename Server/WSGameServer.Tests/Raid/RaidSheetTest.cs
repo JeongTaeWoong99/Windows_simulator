@@ -42,12 +42,13 @@ public class RaidSheetTest
     [Fact]
     public void 보스_아티팩트는_보스마다_일반부터_한_등급씩_있다()
     {
-        // Lv1 돌문 수호자 · Lv20 회색곰 우두머리 = 일반·고급·희귀 · Lv30 백년 소나무 정령 · Lv40 갱도 박쥐 군주 = + 영웅 (T-225 · T-229)
+        // Lv1 돌문 수호자 · Lv20 회색곰 우두머리 = 일반·고급·희귀 · Lv30 백년 소나무 정령 · Lv40 갱도 박쥐 군주 · Lv50 두더지 군주 = + 영웅 (T-225 · T-229 · T-231)
         string RaritiesOf(int bossTid) => string.Join(",",
             GameTable.RaidBossTable[bossTid].RewardArtifactTIDs.Select(tid => GameTable.ArtifactTable[tid].GlobalRarity));
 
-        (RaritiesOf(1), RaritiesOf(2), RaritiesOf(3), RaritiesOf(4))
-            .ShouldBe(("Common,Uncommon,Rare", "Common,Uncommon,Rare", "Common,Uncommon,Rare,Epic", "Common,Uncommon,Rare,Epic"));
+        (RaritiesOf(1), RaritiesOf(2), RaritiesOf(3), RaritiesOf(4), RaritiesOf(5))
+            .ShouldBe(("Common,Uncommon,Rare", "Common,Uncommon,Rare", "Common,Uncommon,Rare,Epic", "Common,Uncommon,Rare,Epic",
+                       "Common,Uncommon,Rare,Epic"));
     }
 
     [Fact]

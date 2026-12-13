@@ -14,6 +14,8 @@ public class RaidBossUnlockTest
     private const int PineSpiritBoss   = 3;
     private const int BatLordUnlock    = 2004;
     private const int BatLordBoss      = 4;
+    private const int MoleLordUnlock   = 2005;
+    private const int MoleLordBoss     = 5;
 
     // AccountLevelTable Lv2~20 RequiredExp 합 = 12,296 → 정확히 Lv20 · 남은 경험치 0
     private const long ExpToLevel20 = 12_296;
@@ -23,6 +25,9 @@ public class RaidBossUnlockTest
 
     // AccountLevelTable Lv2~40 RequiredExp 합 = 489,360 → 정확히 Lv40 · 남은 경험치 0
     private const long ExpToLevel40 = 489_360;
+
+    // AccountLevelTable Lv2~50 RequiredExp 합 = 3,032,880 → 정확히 Lv50 · 남은 경험치 0
+    private const long ExpToLevel50 = 3_032_880;
 
     private static (User User, TestUserBuilder Builder, IDisposable Db) LoggedIn()
     {
@@ -73,6 +78,20 @@ public class RaidBossUnlockTest
 
         (openedAt39, user.AccountLevel, string.Join(",", BossesInStatus(user, builder)))
             .ShouldBe((false, 40, $"1,{GreyBearBoss},{PineSpiritBoss},{BatLordBoss}"));
+    }
+
+    [Fact]
+    public void 계정_Lv50에_닿으면_황금_탐욕의_두더지_군주까지_열린다()
+    {
+        var (user, builder, db) = LoggedIn();
+        using var _ = db;
+
+        user.GainAccountExp(ExpToLevel50 - 1, notify: true);
+        bool openedAt49 = user.IsUnlocked(MoleLordUnlock);
+        user.GainAccountExp(1, notify: true);
+
+        (openedAt49, user.AccountLevel, string.Join(",", BossesInStatus(user, builder)))
+            .ShouldBe((false, 50, $"1,{GreyBearBoss},{PineSpiritBoss},{BatLordBoss},{MoleLordBoss}"));
     }
 
     [Fact]

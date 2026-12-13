@@ -98,5 +98,31 @@
       1
     ],
     "Description": "갱도 레이드 — 빠른 흡혈형 (임시값 · T-229)"
+  },
+  {
+    "RaidBossTID": 5,
+    "Name": "황금 탐욕의 두더지 군주",
+    "UnlockTID": 2005,
+    "Level": 50,
+    "Attack": 32,
+    "Health": 2100,
+    "AttackIntervalMs": 2500,
+    "RewardBoxItemTID": 100092,
+    "RewardGold": 9000,
+    "RewardMaterialTID": 100093,
+    "RewardMaterialCount": 1,
+    "RewardArtifactTIDs": [
+      51,
+      52,
+      53,
+      54
+    ],
+    "ArtifactChancePermilles": [
+      4,
+      3,
+      2,
+      1
+    ],
+    "Description": "갱도 아래 레이드 — 뒷줄 기습형 (임시값 · T-231)"
   }
 ]
