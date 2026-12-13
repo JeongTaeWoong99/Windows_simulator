@@ -21,12 +21,14 @@ on:
       - 'Assets/**'
       - 'Packages/**'
       - 'ProjectSettings/**'
+      - 'GameDesign/Excel/**'
       - '.github/workflows/client-ci.yml'
   pull_request:
     paths:
       - 'Assets/**'
       - 'Packages/**'
       - 'ProjectSettings/**'
+      - 'GameDesign/Excel/**'
       - '.github/workflows/client-ci.yml'
   workflow_dispatch:
 
@@ -54,6 +56,20 @@ jobs:
           else
             echo "ready=true" >> "$GITHUB_OUTPUT"
           fi
+
+      # 생성물은 PR에 없다 — main의 봇(generate-data.yml)이 커밋한다. PR의 엑셀로 여기서 만들어 미러까지 채운다 (T-232).
+      # 아래 디스크 정리가 사전 설치 .NET을 지우므로 그 전에 돌린다.
+      - name: .NET 설치
+        if: steps.guard.outputs.ready == 'true'
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            9.0.x
+            10.0.x
+
+      - name: 데이터 생성
+        if: steps.guard.outputs.ready == 'true'
+        run: bash GameDesign/generate-tables.sh
 
       # Unity 에디터 이미지가 크다(수 GB). 러너 기본 디스크로는 모자랄 때가 있어
       # 쓰지 않는 사전 설치 도구를 먼저 지운다.

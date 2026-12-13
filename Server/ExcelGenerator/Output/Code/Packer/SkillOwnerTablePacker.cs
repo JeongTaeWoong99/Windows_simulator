@@ -6,26 +6,25 @@ using MemoryPack;
 
 namespace GameData
 {
-    /// <summary>RaidSkillTable 시트의 셀 문자열을 RaidSkillTableRow로 변환하고 MemoryPack으로 직렬화한다. (패커 전용 — 클라/서버 배포 대상 아님)</summary>
-    public static class RaidSkillTablePacker
+    /// <summary>SkillOwnerTable 시트의 셀 문자열을 SkillOwnerTableRow로 변환하고 MemoryPack으로 직렬화한다. (패커 전용 — 클라/서버 배포 대상 아님)</summary>
+    public static class SkillOwnerTablePacker
     {
-        private const string Table = "RaidSkillTable";
+        private const string Table = "SkillOwnerTable";
 
         /// <summary>셀 배열(파싱된 컬럼 순서)을 강타입 Row로 변환한다.</summary>
-        public static RaidSkillTableRow Parse(string[] cells) => new()
+        public static SkillOwnerTableRow Parse(string[] cells) => new()
         {
-            RaidSkillTID   = PackerUtil.ParseInt(cells[0], Table, "RaidSkillTID", 1, null),
-            Name           = PackerUtil.RequireString(cells[1], Table, "Name"),
-            Target         = PackerUtil.ParseEnum<RaidSkillTarget>(cells[2], Table, "Target"),
-            DamagePermille = PackerUtil.ParseInt(cells[3], Table, "DamagePermille", 1, null),
-            CooldownMs     = PackerUtil.ParseInt(cells[4], Table, "CooldownMs", 100, 60000),
-            Description    = cells[5].Length > 0 ? PackerUtil.RequireString(cells[5], Table, "Description") : "",
+            SkillOwnerTID = PackerUtil.ParseInt(cells[0], Table, "SkillOwnerTID", 1, null),
+            OwnerType     = PackerUtil.ParseEnum<SkillOwnerType>(cells[1], Table, "OwnerType"),
+            OwnerTID      = PackerUtil.ParseInt(cells[2], Table, "OwnerTID", 0, null),
+            SkillTID      = PackerUtil.ParseInt(cells[3], Table, "SkillTID", 1, null),
+            Description   = cells[4].Length > 0 ? PackerUtil.RequireString(cells[4], Table, "Description") : "",
         };
 
         /// <summary>모든 행을 파싱해 MemoryPack 바이너리로 직렬화한다. 실패 시 행 번호를 포함해 예외를 던진다.</summary>
         public static byte[] Pack(IReadOnlyList<string[]> rows)
         {
-            var list = new List<RaidSkillTableRow>(rows.Count);
+            var list = new List<SkillOwnerTableRow>(rows.Count);
             for (var i = 0; i < rows.Count; i++)
             {
                 try { list.Add(Parse(rows[i])); }
@@ -40,7 +39,7 @@ namespace GameData
         /// <summary>바이너리를 역직렬화해 행 수를 확인하고, 재직렬화 결과가 원본과 같은지 검증한다(라운드트립).</summary>
         public static int Verify(byte[] bytes)
         {
-            var list = MemoryPackSerializer.Deserialize<List<RaidSkillTableRow>>(bytes)
+            var list = MemoryPackSerializer.Deserialize<List<SkillOwnerTableRow>>(bytes)
                        ?? throw new InvalidDataException($"[{Table}] 역직렬화 결과가 null입니다.");
             var again = MemoryPackSerializer.Serialize(list);
             if (!again.AsSpan().SequenceEqual(bytes))
@@ -51,7 +50,7 @@ namespace GameData
         /// <summary>첫 행을 사람이 읽을 수 있는 형태로 덤프한다(콘솔 검증용).</summary>
         public static string Preview(byte[] bytes)
         {
-            var list = MemoryPackSerializer.Deserialize<List<RaidSkillTableRow>>(bytes);
+            var list = MemoryPackSerializer.Deserialize<List<SkillOwnerTableRow>>(bytes);
             return list is { Count: > 0 }
                 ? System.Text.Json.JsonSerializer.Serialize(list[0], new System.Text.Json.JsonSerializerOptions { IgnoreReadOnlyProperties = true })
                 : "(빈 테이블)";
@@ -60,7 +59,7 @@ namespace GameData
         /// <summary>모든 행을 사람이 읽을 JSON으로 덤프한다(enum=이름, 들여쓰기, 한글 그대로). 엑셀 대조/리뷰용 사이드카.</summary>
         public static string Dump(byte[] bytes)
         {
-            var list = MemoryPackSerializer.Deserialize<List<RaidSkillTableRow>>(bytes) ?? new();
+            var list = MemoryPackSerializer.Deserialize<List<SkillOwnerTableRow>>(bytes) ?? new();
             var options = new System.Text.Json.JsonSerializerOptions
             {
                 WriteIndented = true,

@@ -1,0 +1,40 @@
+# 생성물 지킴이 — PR이 엑셀 파이프라인 생성물을 건드리면 실패한다 (T-232)
+#
+# 생성물은 main에서 generate-data.yml(봇)만 커밋한다. PR에 섞이면 PR끼리 바이너리 충돌이 난다.
+# 로컬에서 파이프라인을 돌려 생긴 변경은 작업 트리에 두고 커밋에서만 뺀다 — 명령은 GameDesign/CLAUDE.md "작업 규칙".
+# 이미 커밋했으면: git rm -r --cached -- <아래 경로> 대신 base 쪽으로 되돌린다
+#   git checkout origin/main -- <아래 경로> && git commit
+name: 생성물 지킴이
+
+on:
+  pull_request:
+
+jobs:
+  guard:
+    name: PR에 생성물 없음
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 생성물 경로 검사
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          merge_base="$(git merge-base "$BASE" "$HEAD")"
+          hits="$(git diff --name-only "$merge_base" "$HEAD" -- \
+            Server/GameData \
+            Server/Shared/Data \
+            Server/ExcelGenerator/Output \
+            GameDesign/DataLog \
+            Assets/Scripts_Server/GameData \
+            Assets/StreamingAssets/Data || true)"
+          if [ -n "$hits" ]; then
+            echo "::error::PR에 엑셀 생성물이 들어 있습니다. 생성물은 main에서 봇이 만듭니다 — PR에서 빼 주세요."
+            printf '%s\n' "$hits"
+            exit 1
+          fi
+          echo "ok — 생성물 없음"

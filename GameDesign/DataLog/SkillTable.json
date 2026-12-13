@@ -1,9 +1,11 @@
 [
   {
-    "RaidSkillTID": 1,
+    "SkillTID": 1,
     "Name": "포효",
+    "Kind": "Active",
+    "Effect": "Damage",
+    "ValuePermille": 600,
     "Target": "All",
-    "DamagePermille": 600,
     "CooldownMs": 12000,
     "Description": "회색곰 우두머리 전체 공격 (임시값)"
   }
