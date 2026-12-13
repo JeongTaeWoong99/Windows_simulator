@@ -172,4 +172,15 @@ namespace GameData
 
         Max   ,
     };
+
+    public enum RaidSkillTarget : byte
+    {
+        None  = 0,
+
+        All   = 1,  // 전체
+        Front = 2,  // 맨 앞 생존자
+        Back  = 3,  // 맨 뒤 생존자
+
+        Max  ,
+    };
 }

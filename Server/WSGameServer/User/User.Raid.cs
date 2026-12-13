@@ -246,7 +246,8 @@ public partial class User
             TryGetCharacter(id, out var character);
             return BuildRaidFighterStats(character);
         }).ToArray();
-        var battle = RaidBattleSimulator.Simulate(fighterStats, new RaidFighterStats(boss.Attack, boss.Health, boss.AttackIntervalMs));
+        var battle = RaidBattleSimulator.Simulate(fighterStats, new RaidFighterStats(boss.Attack, boss.Health, boss.AttackIntervalMs),
+                                                  _raids.SkillsOf(bossTid), _raids.RollSkillFirstUseMs());
         bool won = battle.Outcome == RaidBattleOutcome.Victory;
         MailAttachment? reward = null;
         if (won)
@@ -284,7 +285,7 @@ public partial class User
             Hits = battle.Hits.Select(hit => new RaidHitInfo
             {
                 ElapsedMs = hit.ElapsedMs, AttackerIndex = hit.AttackerIndex, TargetIndex = hit.TargetIndex,
-                Damage = hit.Damage, TargetHealth = hit.TargetHealth,
+                Damage = hit.Damage, TargetHealth = hit.TargetHealth, SkillTID = hit.SkillTid,
             }).ToList(),
         };
 
@@ -325,6 +326,47 @@ public partial class User
             _raidBusy = false;
             SendRaidFailure(result, bossTid, requestId);
         }
+    }
+
+    // 티켓·해금·보상 없이 저장된 편성으로 계산만 한다. 스킬 TID를 주면 보스 데이터의 스킬 대신 그것만 쓴다.
+    private (EResultCode, string) CheatSimulateRaid(long bossTid, long skillTid)
+    {
+        if (!_raids.TryGetBoss((int)bossTid, out var boss))
+        {
+            return (EResultCode.InvalidRaidBossTID, $"없는 보스 {bossTid}");
+        }
+
+        IReadOnlyList<RaidBossSkill> skills = _raids.SkillsOf(boss.RaidBossTID);
+        if (skillTid != 0)
+        {
+            if (!GameTable.RaidSkillTable.Contains((int)skillTid))
+            {
+                return (EResultCode.InvalidCheatArgs, $"없는 스킬 {skillTid}");
+            }
+
+            var row = GameTable.RaidSkillTable[(int)skillTid];
+            skills = [new RaidBossSkill(row.RaidSkillTID, row.Target, row.DamagePermille, row.CooldownMs)];
+        }
+
+        var partyIds = _raid?.PartyCharacterIds ?? [];
+        var error = ValidateRaidParty(partyIds);
+        if (error != EResultCode.Ok)
+        {
+            return (error, "저장된 편성이 없거나 잘못됨");
+        }
+
+        var party = partyIds.Select(id =>
+        {
+            TryGetCharacter(id, out var character);
+            return BuildRaidFighterStats(character);
+        }).ToArray();
+        int firstUseMs = _raids.RollSkillFirstUseMs();
+        var battle = RaidBattleSimulator.Simulate(party, new RaidFighterStats(boss.Attack, boss.Health, boss.AttackIntervalMs),
+                                                  skills, firstUseMs);
+        int skillHits = battle.Hits.Count(hit => hit.SkillTid != 0);
+        return (EResultCode.Ok, $"결과={battle.Outcome} 시간={battle.DurationMs}ms 첫스킬={firstUseMs}ms " +
+                                $"타격={battle.Hits.Count} 스킬타격={skillHits} " +
+                                $"남은체력={string.Join(',', battle.RemainingPartyHealth)} 보스={battle.RemainingBossHealth}");
     }
 
     private void SendRaidFailure(EResultCode result, int bossTid, Guid requestId)

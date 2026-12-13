@@ -122,6 +122,20 @@
     "Description": "숙소 Lv1 이상이면 서버가 자동 해금 (T-222)"
   },
   {
+    "UnlockTID": 2002,
+    "Name": "회색곰 우두머리",
+    "Gold": 0,
+    "AccountLevel": 20,
+    "BuildingTID": 0,
+    "BuildingLevel": 0,
+    "RequiredUnlockTIDs": [
+      2001
+    ],
+    "ItemTIDs": [],
+    "ItemCounts": [],
+    "Description": "레이드 Lv20 보스 · 조건을 채우면 자동 해금 (임시값 · T-219)"
+  },
+  {
     "UnlockTID": 2003,
     "Name": "백년 소나무 정령",
     "Gold": 0,
