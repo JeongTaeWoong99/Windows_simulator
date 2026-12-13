@@ -86,5 +86,13 @@
     "EffectCount": 1,
     "SlotCount": 3,
     "Description": "황금 나침반 — 상자·유물 확률 (#168)"
+  },
+  {
+    "ItemTID": 100076,
+    "UseEffect": "RaidTicket",
+    "EffectValue": 1,
+    "EffectCount": 0,
+    "SlotCount": 0,
+    "Description": "레이드권 — 레이드 티켓 +1 (T-217)"
   }
 ]

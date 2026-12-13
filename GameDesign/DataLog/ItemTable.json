@@ -2544,6 +2544,18 @@
     "OpenCostGold": 0
   },
   {
+    "ItemTID": 100076,
+    "Name": "레이드권",
+    "ItemType": "Consumable",
+    "GlobalRarity": "Rare",
+    "MaxStack": 9999,
+    "BasePrice": 500,
+    "OpenGachaId": 0,
+    "Description": "레이드 티켓 +1 · 테마 상자에서 나온다 (T-217)",
+    "Tooltip": "사용하면 레이드 도전 티켓 1장을 얻는다. 최대치를 넘겨도 쌓인다",
+    "OpenCostGold": 0
+  },
+  {
     "ItemTID": 100061,
     "Name": "흙 묻은 유물",
     "ItemType": "Relic",
