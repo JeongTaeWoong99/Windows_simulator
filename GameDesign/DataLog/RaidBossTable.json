@@ -26,6 +26,7 @@
     "RewardGold": 250,
     "RewardArtifactTID": 39,
     "ArtifactChancePermille": 5,
+    "SkillTIDs": [],
     "Description": "장기전형 — 화력 시험 (T-223 · 수치 임시)"
   }
 ]
