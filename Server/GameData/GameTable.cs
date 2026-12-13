@@ -12,6 +12,7 @@ namespace GameData
     public static class GameTable
     {
         public static TableSet<int, ArtifactTableRow> ArtifactTable { get; private set; } = null!;
+        public static TableSet<int, ArtifactRarityTableRow> ArtifactRarityTable { get; private set; } = null!;
         public static TableSet<int, BuildingTableRow> BuildingTable { get; private set; } = null!;
         public static TableSet<int, BuildingLevelTableRow> BuildingLevelTable { get; private set; } = null!;
         public static TableSet<int, CharacterTableRow> CharacterTable { get; private set; } = null!;
@@ -57,6 +58,7 @@ namespace GameData
         public static void LoadAll(Func<string, byte[]> read)
         {
             ArtifactTable = TableSet<int, ArtifactTableRow>.From(read("ArtifactTable.bytes"), r => r.ArtifactTID);
+            ArtifactRarityTable = TableSet<int, ArtifactRarityTableRow>.From(read("ArtifactRarityTable.bytes"), r => r.ArtifactRarityTID);
             BuildingTable = TableSet<int, BuildingTableRow>.From(read("BuildingTable.bytes"), r => r.BuildingTID);
             BuildingLevelTable = TableSet<int, BuildingLevelTableRow>.From(read("BuildingLevelTable.bytes"), r => r.BuildingLevelTID);
             CharacterTable = TableSet<int, CharacterTableRow>.From(read("CharacterTable.bytes"), r => r.CharacterTID);

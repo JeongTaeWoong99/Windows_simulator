@@ -2616,6 +2616,42 @@
     "OpenCostGold": 0
   },
   {
+    "ItemTID": 100090,
+    "Name": "작은 회복 물약",
+    "ItemType": "Consumable",
+    "GlobalRarity": "Common",
+    "MaxStack": 9999,
+    "BasePrice": 250,
+    "OpenGachaId": 0,
+    "Description": "레이드 물약 — 최대 체력 15% 회복 · 상점 500골드 (T-221)",
+    "Tooltip": "레이드에서 체력이 기준 아래로 떨어지면 자동으로 마셔 최대 체력의 15%를 회복한다.",
+    "OpenCostGold": 0
+  },
+  {
+    "ItemTID": 100091,
+    "Name": "회복 물약",
+    "ItemType": "Consumable",
+    "GlobalRarity": "Uncommon",
+    "MaxStack": 9999,
+    "BasePrice": 750,
+    "OpenGachaId": 0,
+    "Description": "레이드 물약 — 최대 체력 30% 회복 · 상점 1,500골드 (T-221)",
+    "Tooltip": "레이드에서 체력이 기준 아래로 떨어지면 자동으로 마셔 최대 체력의 30%를 회복한다.",
+    "OpenCostGold": 0
+  },
+  {
+    "ItemTID": 100092,
+    "Name": "큰 회복 물약",
+    "ItemType": "Consumable",
+    "GlobalRarity": "Rare",
+    "MaxStack": 9999,
+    "BasePrice": 2000,
+    "OpenGachaId": 0,
+    "Description": "레이드 물약 — 최대 체력 50% 회복 · 상점 4,000골드 (T-221)",
+    "Tooltip": "레이드에서 체력이 기준 아래로 떨어지면 자동으로 마셔 최대 체력의 50%를 회복한다.",
+    "OpenCostGold": 0
+  },
+  {
     "ItemTID": 100061,
     "Name": "흙 묻은 유물",
     "ItemType": "Relic",

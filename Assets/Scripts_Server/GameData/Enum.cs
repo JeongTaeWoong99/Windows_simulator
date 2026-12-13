@@ -97,18 +97,19 @@ namespace GameData
 
     public enum UserTraitEffect : byte
     {
-        None                 = 0,
+        None                   = 0,
 
-        SpeedAdd             = 1,  // 작업속도 가산 — EffectValue 천분율, Industry None=전 산업
-        IndustryUnlock       = 2,  // 산업 개척 — 특성 레벨 N이면 그 산업 Lv N까지 열린다 (기본 레벨 1)
-        YieldAdd             = 3,  // 산출량 가산 — 레벨당 EffectValue 천분율, Industry None=전 산업
-        AppraiseCostDiscount = 4,  // 감정 비용 할인 — EffectValue 천분율, 합계 500‰까지 (아티팩트 전용 — T-150)
-        RelicChanceAdd       = 5,  // 유물 발견 확률 — EffectValue 천분율, 유물 롤 확률에 곱한다 (아티팩트 전용 — T-150)
-        CharacterExpAdd      = 6,  // 캐릭터 경험치 가산 — 레벨당 EffectValue 천분율, 인챈트 경험치 칸과 더한다 (숙소 — T-224)
-        RaidStatAdd          = 7,  // 레이드 체력·공격력 배율 가산 — 레벨당 EffectValue 천분율, 편성 전원 (숙소 — T-224)
-        RaidPotionCapAdd     = 8,  // 한 전투 최대 물약 사용 횟수 가산(개) — LevelValues 누적값 (숙소 — T-224)
+        SpeedAdd               = 1,  // 작업속도 가산 — EffectValue 천분율, Industry None=전 산업
+        IndustryUnlock         = 2,  // 산업 개척 — 특성 레벨 N이면 그 산업 Lv N까지 열린다 (기본 레벨 1)
+        YieldAdd               = 3,  // 산출량 가산 — 레벨당 EffectValue 천분율, Industry None=전 산업
+        AppraiseCostDiscount   = 4,  // 감정 비용 할인 — EffectValue 천분율, 합계 500‰까지 (아티팩트 전용 — T-150)
+        RelicChanceAdd         = 5,  // 유물 발견 확률 — EffectValue 천분율, 유물 롤 확률에 곱한다 (아티팩트 전용 — T-150)
+        CharacterExpAdd        = 6,  // 캐릭터 경험치 가산 — 레벨당 EffectValue 천분율, 인챈트 경험치 칸과 더한다 (숙소 — T-224)
+        RaidStatAdd            = 7,  // 레이드 체력·공격력 배율 가산 — 레벨당 EffectValue 천분율, 편성 전원 (숙소 — T-224)
+        RaidPotionCapAdd       = 8,  // 한 전투 최대 물약 사용 횟수 가산(개) — LevelValues 누적값 (숙소 — T-224)
+        RaidPotionThresholdAdd = 9,  // 레이드 물약 사용 기준 가산 — 레벨당 EffectValue 천분율, 체력이 기준 이하면 마신다 (숙소·아티팩트 — T-221)
 
-        Max                 ,
+        Max                   ,
     };
 
     public enum EnchantOptionType : byte
@@ -150,6 +151,7 @@ namespace GameData
         SlotBoxChance      = 6,  // 상자 확률 가산 — EffectValue 천분율, EffectCount회 판정, 슬롯 SlotCount개까지 (#111)
         SlotBoxRelicChance = 7,  // 상자·유물 확률 가산 — EffectValue 천분율, EffectCount회 판정, 슬롯 SlotCount개까지 (#111)
         RaidTicket         = 8,  // 레이드 티켓 획득 — EffectValue장 × 개수, 최대치를 넘겨 쌓인다 (대상 없음 · T-217)
+        RaidHeal           = 9,  // 레이드 물약 회복 — 최대 체력 × EffectValue 천분율, 레이드 전투 안에서만 자동 사용 (T-221)
 
         Max               ,
     };
