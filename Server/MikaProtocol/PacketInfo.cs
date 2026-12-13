@@ -314,6 +314,7 @@ namespace MikaProtocol
         public int TargetIndex   { get; set; }
         public int Damage        { get; set; }
         public int TargetHealth  { get; set; }
-        public int SkillTID      { get; set; }  // 0이면 평타, 아니면 RaidSkillTable의 스킬
+        public int SkillTID      { get; set; }  // 0이면 평타, 아니면 SkillTable의 스킬
+        public int AttackerHeal  { get; set; }  // 때린 쪽이 흡혈로 회복한 양 — 0이면 회복 없음 (T-228)
     }
 }
