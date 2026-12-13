@@ -38,6 +38,15 @@ public class SkillCatalogTest
     }
 
     [Fact]
+    public void 실데이터의_두더지_군주는_맨_뒤를_노리는_땅굴_기습을_가진다()
+    {
+        var catalog = new SkillCatalog();
+        catalog.LoadAll();
+
+        catalog.ActiveSkillsOf(SkillOwnerType.RaidBoss, 5).ShouldHaveSingleItem().ShouldBe(new ActiveSkill(3, SkillTarget.Back, 1_500, 6_000));
+    }
+
+    [Fact]
     public void 흡혈은_더하고_액티브는_보유_TID_순서다()
     {
         var catalog = new SkillCatalog();
