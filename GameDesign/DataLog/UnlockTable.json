@@ -102,5 +102,17 @@
     "ItemTIDs": [],
     "ItemCounts": [],
     "Description": "첫 접속 시 자동 해금"
+  },
+  {
+    "UnlockTID": 2002,
+    "Name": "회색곰 우두머리",
+    "Gold": 0,
+    "AccountLevel": 20,
+    "RequiredUnlockTIDs": [
+      2001
+    ],
+    "ItemTIDs": [],
+    "ItemCounts": [],
+    "Description": "레이드 2번째 보스 — 계정 레벨 + 레이드 해금 (임시값 · T-219)"
   }
 ]

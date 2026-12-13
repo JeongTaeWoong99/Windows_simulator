@@ -190,5 +190,13 @@
     "CostSingle": 0,
     "CostMulti": 0,
     "Description": "상자 전용 · 장비 Lv90(70%) / Lv100(30%)"
+  },
+  {
+    "GachaInfoTID": 38,
+    "Name": "회색곰 우두머리 상자",
+    "CostCurrency": "None",
+    "CostSingle": 0,
+    "CostMulti": 0,
+    "Description": "레이드 전용 상자 — 내용물은 RaidBossTable 참조"
   }
 ]
