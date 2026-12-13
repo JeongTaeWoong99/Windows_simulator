@@ -22,6 +22,7 @@ namespace GameData
         public int             Column            { get; set; }                               // int [0..-]
         public int             Row               { get; set; }                               // int [0..-]
         public int[]           RequiredTraitTIDs { get; set; } = System.Array.Empty<int>();  // int[] 기본=""
+        public int[]           LevelValues       { get; set; } = System.Array.Empty<int>();  // int[] 기본=""
         public string          Description       { get; set; } = "";                         // string 기본="" [기획 메모 — 로직에서 읽지 않는다]
 
         /// <summary>Name의 번역 키 — Loc.Get(row.NameLocKey)</summary>

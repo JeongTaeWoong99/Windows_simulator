@@ -87,8 +87,8 @@ public partial class User
             return;
         }
 
-        // 속도·산출량은 판정에 붙는다 — 레벨을 바꾸기 전에 정산해야 이전 구간에 소급되지 않는다.
-        if (trait.EffectType is UserTraitEffect.SpeedAdd or UserTraitEffect.YieldAdd)
+        // 속도·산출량·경험치는 판정에 붙는다 — 레벨을 바꾸기 전에 정산해야 이전 구간에 소급되지 않는다.
+        if (trait.EffectType is UserTraitEffect.SpeedAdd or UserTraitEffect.YieldAdd or UserTraitEffect.CharacterExpAdd)
         {
             SettleWorkStation(now);
         }
@@ -121,7 +121,7 @@ public partial class User
             .ToList();
 
         // 정상 경로(TryLearnTrait)와 같다 — 레벨을 바꾸기 전에 정산해야 이전 구간에 소급되지 않는다.
-        if (changes.Any(c => c.Trait.EffectType is UserTraitEffect.SpeedAdd or UserTraitEffect.YieldAdd))
+        if (changes.Any(c => c.Trait.EffectType is UserTraitEffect.SpeedAdd or UserTraitEffect.YieldAdd or UserTraitEffect.CharacterExpAdd))
         {
             SettleWorkStation(now);
         }
@@ -161,7 +161,12 @@ public partial class User
     /// <summary>산출량 특성의 가산 합(천분율). 공통(<c>None</c>)과 그 산업을 더한다.</summary>
     public int GetTraitYieldAdd(IndustryType industry) => SumTraitEffect(_traitCatalog.YieldAdds, industry);
 
-    // 레벨당 효과 × (지금 레벨 − 기본 레벨)
+    /// <summary>산업 구분이 없는 효과의 합 — 캐릭터 경험치(‰) · 레이드 체력·공격력(‰) · 물약 주머니(개).</summary>
+    public int GetTraitEffect(UserTraitEffect effect) => SumTraitEffect(_traitCatalog.OfEffect(effect), IndustryType.None);
+
+    /// <summary>숙소 물약 주머니 — 한 전투 최대 물약 사용 횟수에 더하는 개수(T-224). 물약(T-221)이 이 값을 읽는다.</summary>
+    public int RaidPotionCapBonus => GetTraitEffect(UserTraitEffect.RaidPotionCapAdd);
+
     private int SumTraitEffect(IReadOnlyList<UserTraitTableRow> traits, IndustryType industry)
     {
         var sum = 0;
@@ -169,10 +174,22 @@ public partial class User
         {
             if (trait.Industry == IndustryType.None || trait.Industry == industry)
             {
-                sum += trait.EffectValue * (GetTraitLevel(trait.UserTraitTID) - trait.BaseLevel);
+                sum += TraitEffectAt(trait, GetTraitLevel(trait.UserTraitTID));
             }
         }
 
         return sum;
+    }
+
+    // 레벨별 값이 있으면 그 레벨의 누적값, 없으면 레벨당 효과 × (지금 레벨 − 기본 레벨).
+    private static int TraitEffectAt(UserTraitTableRow trait, int level)
+    {
+        var gained = level - trait.BaseLevel;
+        if (gained <= 0)
+        {
+            return 0;
+        }
+
+        return trait.LevelValues.Length > 0 ? trait.LevelValues[gained - 1] : trait.EffectValue * gained;
     }
 }

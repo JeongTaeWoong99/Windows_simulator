@@ -13,6 +13,7 @@ public sealed class UserTraitCatalog : Singleton<UserTraitCatalog>
     private readonly Dictionary<IndustryType, UserTraitTableRow> _industryUnlocks = new();
     private readonly List<UserTraitTableRow> _speedAdds = new();
     private readonly List<UserTraitTableRow> _yieldAdds = new();
+    private readonly Dictionary<UserTraitEffect, List<UserTraitTableRow>> _byEffect = new();
     private readonly Dictionary<int, BuildingTableRow> _buildings = new();
     private readonly Dictionary<(int Building, int Level), BuildingLevelTableRow> _buildingLevels = new();
     private readonly Dictionary<int, List<UserTraitTableRow>> _nodesByBuilding = new();
@@ -28,6 +29,10 @@ public sealed class UserTraitCatalog : Singleton<UserTraitCatalog>
 
     /// <summary>산출량 가산 특성 전부. 판정의 자원 개수를 낼 때 레벨만큼 더한다.</summary>
     public IReadOnlyList<UserTraitTableRow> YieldAdds => _yieldAdds;
+
+    /// <summary>효과 종류별 노드. 없는 종류면 빈 목록이다.</summary>
+    public IReadOnlyList<UserTraitTableRow> OfEffect(UserTraitEffect effect)
+        => _byEffect.TryGetValue(effect, out var rows) ? rows : Array.Empty<UserTraitTableRow>();
 
     /// <summary>모든 행을 <c>GameTable</c>에서 읽어 등록한다. 반드시 <c>GameTable.LoadAll</c> 이후에 부른다.</summary>
     public void LoadAll()
@@ -49,6 +54,7 @@ public sealed class UserTraitCatalog : Singleton<UserTraitCatalog>
         _industryUnlocks.Clear();
         _speedAdds.Clear();
         _yieldAdds.Clear();
+        _byEffect.Clear();
         _buildings.Clear();
         _buildingLevels.Clear();
         _nodesByBuilding.Clear();
@@ -68,6 +74,20 @@ public sealed class UserTraitCatalog : Singleton<UserTraitCatalog>
             }
 
             _nodesByBuilding[row.BuildingTID].Add(row);
+
+            // 레벨별 값(계단)은 기본 레벨 다음부터 최대 레벨까지 한 칸씩이다 — 모자라면 높은 레벨에서 터진다.
+            if (row.LevelValues.Length > 0 && row.LevelValues.Length != row.MaxLevel - row.BaseLevel)
+            {
+                throw new InvalidOperationException(
+                    $"특성 {row.UserTraitTID}의 LevelValues {row.LevelValues.Length}개 ≠ 레벨 수 {row.MaxLevel - row.BaseLevel}");
+            }
+
+            if (!_byEffect.TryGetValue(row.EffectType, out var sameEffect))
+            {
+                _byEffect[row.EffectType] = sameEffect = new List<UserTraitTableRow>();
+            }
+
+            sameEffect.Add(row);
 
             switch (row.EffectType)
             {

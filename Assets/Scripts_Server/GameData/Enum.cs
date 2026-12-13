@@ -104,6 +104,9 @@ namespace GameData
         YieldAdd             = 3,  // 산출량 가산 — 레벨당 EffectValue 천분율, Industry None=전 산업
         AppraiseCostDiscount = 4,  // 감정 비용 할인 — EffectValue 천분율, 합계 500‰까지 (아티팩트 전용 — T-150)
         RelicChanceAdd       = 5,  // 유물 발견 확률 — EffectValue 천분율, 유물 롤 확률에 곱한다 (아티팩트 전용 — T-150)
+        CharacterExpAdd      = 6,  // 캐릭터 경험치 가산 — 레벨당 EffectValue 천분율, 인챈트 경험치 칸과 더한다 (숙소 — T-224)
+        RaidStatAdd          = 7,  // 레이드 체력·공격력 배율 가산 — 레벨당 EffectValue 천분율, 편성 전원 (숙소 — T-224)
+        RaidPotionCapAdd     = 8,  // 한 전투 최대 물약 사용 횟수 가산(개) — LevelValues 누적값 (숙소 — T-224)
 
         Max                 ,
     };
