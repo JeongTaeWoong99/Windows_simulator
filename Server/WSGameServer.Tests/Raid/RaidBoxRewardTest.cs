@@ -55,6 +55,6 @@ public class RaidBoxRewardTest
         service.OpenBox(user, 100075, 1, TestUserBuilder.Base);
 
         builder.Channel.SentOf<S_ItemUseResponse>().ShouldHaveSingleItem().Result.ShouldBe(EResultCode.Ok);
-        (user.Gold - goldBefore, user.GetItemCount(Material)).ShouldBe((250L, 1));
+        (user.Gold - goldBefore, user.GetItemCount(Material)).ShouldBe((1000L, 1));
     }
 }

@@ -8,7 +8,7 @@
     "Health": 230,
     "AttackIntervalMs": 3200,
     "RewardBoxItemTID": 100075,
-    "RewardGold": 250,
+    "RewardGold": 1000,
     "RewardMaterialTID": 100087,
     "RewardMaterialCount": 1,
     "RewardArtifactTIDs": [
@@ -32,7 +32,7 @@
     "Health": 2450,
     "AttackIntervalMs": 4000,
     "RewardBoxItemTID": 100078,
-    "RewardGold": 250,
+    "RewardGold": 5000,
     "RewardMaterialTID": 100088,
     "RewardMaterialCount": 1,
     "RewardArtifactTIDs": [
