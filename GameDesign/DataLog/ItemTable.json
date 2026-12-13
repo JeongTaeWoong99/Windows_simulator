@@ -2544,6 +2544,30 @@
     "OpenCostGold": 0
   },
   {
+    "ItemTID": 100076,
+    "Name": "레이드권",
+    "ItemType": "Consumable",
+    "GlobalRarity": "Rare",
+    "MaxStack": 9999,
+    "BasePrice": 500,
+    "OpenGachaId": 0,
+    "Description": "레이드 티켓 +1 · 테마 상자에서 나온다 (T-217)",
+    "Tooltip": "사용하면 레이드 도전 티켓 1장을 얻는다. 최대치를 넘겨도 쌓인다",
+    "OpenCostGold": 0
+  },
+  {
+    "ItemTID": 100078,
+    "Name": "백년 소나무 정령 상자",
+    "ItemType": "Box",
+    "GlobalRarity": "Rare",
+    "MaxStack": 1000,
+    "BasePrice": 0,
+    "OpenGachaId": 39,
+    "Description": "레이드 Lv30 보상 (T-223)",
+    "Tooltip": "골드를 받고 낮은 확률로 아티팩트를 얻는다.",
+    "OpenCostGold": 0
+  },
+  {
     "ItemTID": 100061,
     "Name": "흙 묻은 유물",
     "ItemType": "Relic",

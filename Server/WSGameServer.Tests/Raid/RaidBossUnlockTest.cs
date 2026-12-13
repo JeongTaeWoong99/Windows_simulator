@@ -1,0 +1,63 @@
+using MikaProtocol;
+
+namespace WSGameServer;
+
+/// <summary>
+/// 후속 레이드 보스는 조건(계정 레벨 · 선행 해금)을 채우면 서버가 자동으로 연다(T-223).
+/// 레이드 목록은 해금한 보스만 보내므로, 자동으로 열지 않으면 클라는 그 보스를 볼 수도 열 수도 없다.
+/// </summary>
+public class RaidBossUnlockTest
+{
+    private const int PineSpiritUnlock = 2003;
+    private const int PineSpiritBoss   = 3;
+
+    // AccountLevelTable Lv2~30 RequiredExp 합 = 78,600 → 정확히 Lv30 · 남은 경험치 0
+    private const long ExpToLevel30 = 78_600;
+
+    private static (User User, TestUserBuilder Builder, IDisposable Db) LoggedIn()
+    {
+        var db = new SqliteFixture();
+        db.CreateSchema();
+        GameTableFixture.EnsureLoaded();
+        var raids = new RaidCatalog();
+        raids.LoadAll();
+        var logic = new FakeLogicExecutor { RunImmediately = true };
+        var queue = new SqliteDBQueue(db, logic);
+        var builder = new TestUserBuilder { Raids = raids, QueueOverride = queue, ExecutorOverride = logic };
+        var user = builder.Build();
+        queue.Post(new LoginRepository(user));
+        builder.Channel.Sent.Clear();
+        return (user, builder, db);
+    }
+
+    private static List<int> BossesInStatus(User user, TestUserBuilder builder)
+    {
+        user.SendRaidStatus(GameClock.Instance.UtcNow);
+        return builder.Channel.SentOf<S_RaidStatusResponse>().Last().Bosses!.Select(b => b.BossTID).ToList();
+    }
+
+    [Fact]
+    public void 계정_Lv30에_닿으면_백년_소나무_정령이_열리고_목록에_뜬다()
+    {
+        var (user, builder, db) = LoggedIn();
+        using var _ = db;
+
+        user.GainAccountExp(ExpToLevel30, notify: true);
+
+        var unlocked = builder.Channel.SentOf<S_UnlockResponse>().ShouldHaveSingleItem();
+        (user.AccountLevel, unlocked.UnlockTID, string.Join(",", BossesInStatus(user, builder)))
+            .ShouldBe((30, PineSpiritUnlock, $"1,{PineSpiritBoss}"));
+    }
+
+    [Fact]
+    public void 계정_Lv29에서는_열리지_않는다()
+    {
+        var (user, builder, db) = LoggedIn();
+        using var _ = db;
+
+        user.GainAccountExp(ExpToLevel30 - 1, notify: true);
+
+        (user.AccountLevel, user.IsUnlocked(PineSpiritUnlock), string.Join(",", BossesInStatus(user, builder)))
+            .ShouldBe((29, false, "1"));
+    }
+}

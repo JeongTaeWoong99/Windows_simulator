@@ -368,5 +368,15 @@
     "EffectValue": 6,
     "BasePrice": 96000,
     "Description": "왕실 상자 전용"
+  },
+  {
+    "ArtifactTID": 39,
+    "Name": "백년 송진 호박",
+    "GlobalRarity": "Special",
+    "EffectType": "YieldAdd",
+    "Industry": "None",
+    "EffectValue": 3,
+    "BasePrice": 3600,
+    "Description": "백년 소나무 정령 상자 전용 (T-223)"
   }
 ]

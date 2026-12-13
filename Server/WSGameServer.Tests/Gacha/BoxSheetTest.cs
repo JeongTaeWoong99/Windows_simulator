@@ -109,31 +109,38 @@ public class BoxSheetTest
         }
     }
 
+    private const int RaidTicketItem = 100076;
+
     [Theory]
-    [InlineData(100081)]
-    [InlineData(100082)]
-    [InlineData(100083)]
-    [InlineData(100084)]
-    [InlineData(100085)]
-    [InlineData(100086)]
-    public void 테마_상자의_칸_비율은_레벨테마_7_1을_따른다(int boxTid)
+    // 7.1 — 레이드권 2~12%를 아티팩트(0.8% 고정)를 뺀 칸에서 비례로 뺀다(T-217).
+    // 기준 장비 32.66 · 캐릭터 16.33 · 재료 20 · 골드 20 · 소모품 10.21 (%) × (99.2 − 레이드권) / 99.2
+    [InlineData(100081, 20_000, new[] { 320_015.32, 160_007.66, 195_967.74, 195_967.74, 100_041.53 })]
+    [InlineData(100082, 40_000, new[] { 313_430.65, 156_715.32, 191_935.48, 191_935.48, 97_983.06 })]
+    [InlineData(100083, 60_000, new[] { 306_845.97, 153_422.98, 187_903.23, 187_903.23, 95_924.60 })]
+    [InlineData(100084, 80_000, new[] { 300_261.29, 150_130.65, 183_870.97, 183_870.97, 93_866.13 })]
+    [InlineData(100085, 100_000, new[] { 293_676.61, 146_838.31, 179_838.71, 179_838.71, 91_807.66 })]
+    [InlineData(100086, 120_000, new[] { 287_091.94, 143_545.97, 175_806.45, 175_806.45, 89_749.19 })]
+    public void 테마_상자의_칸_비율은_레벨테마_7_1을_따른다(int boxTid, int raidTicketPerMillion, double[] restPerMillion)
     {
-        // 7.1 — 장비·장신구 32.66 · 캐릭터 16.33 · 재료 20 · 골드 20 · 소모품 10.21 · 아티팩트 0.8 (%)
         var poolId = GameTable.ItemTable[boxTid].OpenGachaId;
         var items = GameTable.GachaItemTable.All.Where(r => r.GachaId == poolId).ToArray();
+        bool IsConsumable(GachaItemTableRow r) => GameTable.ItemTable[r.ItemTID].ItemType == ItemType.Consumable;
         var shares = new Dictionary<string, long>
         {
             ["장비"]   = GameTable.GachaEquipTable.All.Where(r => r.GachaId == poolId).Sum(r => (long)r.Weight),
             ["캐릭터"] = GameTable.GachaCharacterTable.All.Where(r => r.GachaId == poolId).Sum(r => (long)r.Weight),
-            ["재료"]   = items.Where(r => GameTable.ItemTable[r.ItemTID].ItemType != ItemType.Consumable).Sum(r => (long)r.Weight),
+            ["재료"]   = items.Where(r => !IsConsumable(r)).Sum(r => (long)r.Weight),
             ["골드"]   = GameTable.GachaGoldTable.All.Where(r => r.GachaId == poolId).Sum(r => (long)r.Weight),
-            ["소모품"] = items.Where(r => GameTable.ItemTable[r.ItemTID].ItemType == ItemType.Consumable).Sum(r => (long)r.Weight),
+            ["소모품"] = items.Where(r => IsConsumable(r) && r.ItemTID != RaidTicketItem).Sum(r => (long)r.Weight),
             ["아티팩트"] = GameTable.GachaArtifactTable.All.Where(r => r.GachaId == poolId).Sum(r => (long)r.Weight),
+            ["레이드권"] = items.Where(r => r.ItemTID == RaidTicketItem).Sum(r => (long)r.Weight),
         };
         var total = shares.Values.Sum();
-        var expectedPerMillion = new Dictionary<string, int>
+        var expectedPerMillion = new Dictionary<string, decimal>
         {
-            ["장비"] = 326_600, ["캐릭터"] = 163_300, ["재료"] = 200_000, ["골드"] = 200_000, ["소모품"] = 102_100, ["아티팩트"] = 8_000,
+            ["장비"] = (decimal)restPerMillion[0], ["캐릭터"] = (decimal)restPerMillion[1], ["재료"] = (decimal)restPerMillion[2],
+            ["골드"] = (decimal)restPerMillion[3], ["소모품"] = (decimal)restPerMillion[4],
+            ["아티팩트"] = 8_000, ["레이드권"] = raidTicketPerMillion,
         };
 
         foreach (var (slot, expected) in expectedPerMillion)

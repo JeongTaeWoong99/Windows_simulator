@@ -185,6 +185,11 @@
     "EN": "Royal Scepter"
   },
   {
+    "Key": "Artifact.39.Name",
+    "KR": "백년 송진 호박",
+    "EN": "Century Pine Amber"
+  },
+  {
     "Key": "Building.1.Name",
     "KR": "관리소",
     "EN": "Office"
@@ -7825,6 +7830,11 @@
     "EN": "Royal Chest"
   },
   {
+    "Key": "GachaInfo.39.Name",
+    "KR": "백년 소나무 정령 상자",
+    "EN": "Century Pine Spirit Chest"
+  },
+  {
     "Key": "Industry.Farming.Name",
     "KR": "농사",
     "EN": "Farming"
@@ -10145,6 +10155,26 @@
     "EN": "Contains gold and a small chance of an artifact."
   },
   {
+    "Key": "Item.100076.Name",
+    "KR": "레이드권",
+    "EN": "Raid Ticket"
+  },
+  {
+    "Key": "Item.100076.Tooltip",
+    "KR": "사용하면 레이드 도전 티켓 1장을 얻는다. 최대치를 넘겨도 쌓인다",
+    "EN": "Use to gain 1 raid challenge ticket. Can stack beyond the maximum"
+  },
+  {
+    "Key": "Item.100078.Name",
+    "KR": "백년 소나무 정령 상자",
+    "EN": "Century Pine Spirit Chest"
+  },
+  {
+    "Key": "Item.100078.Tooltip",
+    "KR": "골드를 받고 낮은 확률로 아티팩트를 얻는다.",
+    "EN": "Contains gold and a small chance of an artifact."
+  },
+  {
     "Key": "Item.100061.Name",
     "KR": "흙 묻은 유물",
     "EN": "Muddy Relic"
@@ -10340,6 +10370,11 @@
     "EN": "Stonegate Guardian"
   },
   {
+    "Key": "RaidBoss.3.Name",
+    "KR": "백년 소나무 정령",
+    "EN": "Century Pine Spirit"
+  },
+  {
     "Key": "RaidSkill.1.Name",
     "KR": "포효",
     "EN": "Roar"
@@ -10388,6 +10423,11 @@
     "Key": "Unlock.2001.Name",
     "KR": "레이드",
     "EN": "Raid"
+  },
+  {
+    "Key": "Unlock.2003.Name",
+    "KR": "백년 소나무 정령",
+    "EN": "Century Pine Spirit"
   },
   {
     "Key": "UserTrait.101.Name",

@@ -30,6 +30,25 @@ public partial class User
             _raid = profile;
             SaveRaidProfile(profile);
         }
+
+        GrantReachedRaidUnlocks(now, notify: false);
+    }
+
+    // 비용 없는 레이드 보스 해금은 조건을 채우면 서버가 연다(T-223) — 목록이 해금한 보스만 보내 클라가 열 길이 없다.
+    private void GrantReachedRaidUnlocks(DateTime now, bool notify)
+    {
+        foreach (var boss in _raids.Bosses.OrderBy(boss => boss.Level).ThenBy(boss => boss.RaidBossTID))
+        {
+            if (!_unlockCatalog.TryGetUnlock(boss.UnlockTID, out var row) || row.Gold > 0 || row.ItemTIDs.Length > 0)
+            {
+                continue;
+            }
+
+            if (CheckUnlockConditions(boss.UnlockTID, row).Code == EResultCode.Ok)
+            {
+                ApplyUnlock(boss.UnlockTID, now, notify);
+            }
+        }
     }
 
     public void SendRaidStatus(DateTime now)
@@ -110,6 +129,36 @@ public partial class User
         }
 
         return EResultCode.Ok;
+    }
+
+    // 레이드권 — 티켓을 EffectValue × 개수만큼 더한다. 최대치를 넘겨 쌓인다(T-217).
+    private void UseRaidTicket(ItemUseTableRow use, int count, DateTime now)
+    {
+        if (_raid is not { } raid)
+        {
+            RejectUse(use.ItemTID, EResultCode.UnlockLocked, "레이드 미해금");
+            return;
+        }
+
+        // 도전 결과가 저장되면 그때의 티켓으로 덮어쓴다 — 그 사이에 더한 몫이 사라진다.
+        if (_raidBusy)
+        {
+            RejectUse(use.ItemTID, EResultCode.RaidInProgress, "레이드 진행 중");
+            return;
+        }
+
+        if (!TryConsumeItems(new Dictionary<int, int> { [use.ItemTID] = count }, out var consumed))
+        {
+            RejectUse(use.ItemTID, EResultCode.NotEnoughItem, "차감 실패");
+            return;
+        }
+
+        var tickets = raid.Tickets.Recharge(new DateTimeOffset(now, TimeSpan.Zero)).AddFromItem(use.EffectValue * count);
+        var updated = raid with { Tickets = tickets };
+        _raid = updated;
+        SaveRaidProfile(updated);
+        ReplyUsed(use.ItemTID, count, consumed);
+        SendRaidStatus(now);
     }
 
     private void SaveRaidProfile(RaidProfile profile, Action? afterSave = null)

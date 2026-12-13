@@ -13,5 +13,19 @@
     "ArtifactChancePermille": 5,
     "SkillTIDs": [],
     "Description": "입문 레이드"
+  },
+  {
+    "RaidBossTID": 3,
+    "Name": "백년 소나무 정령",
+    "UnlockTID": 2003,
+    "Level": 30,
+    "Attack": 8,
+    "Health": 2450,
+    "AttackIntervalMs": 4000,
+    "RewardBoxItemTID": 100078,
+    "RewardGold": 250,
+    "RewardArtifactTID": 39,
+    "ArtifactChancePermille": 5,
+    "Description": "장기전형 — 화력 시험 (T-223 · 수치 임시)"
   }
 ]

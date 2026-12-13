@@ -1326,5 +1326,53 @@
     "Count": 20,
     "Weight": 1169867,
     "Description": "상자 전용 낡은 나침반 x20 (#111 · #168)"
+  },
+  {
+    "GachaItemTID": 9021,
+    "GachaId": 9,
+    "ItemTID": 100076,
+    "Count": 1,
+    "Weight": 3823292,
+    "Description": "레이드권 x1 — 2% (T-217)"
+  },
+  {
+    "GachaItemTID": 12021,
+    "GachaId": 12,
+    "ItemTID": 100076,
+    "Count": 1,
+    "Weight": 14099916,
+    "Description": "레이드권 x1 — 4% (T-217)"
+  },
+  {
+    "GachaItemTID": 15021,
+    "GachaId": 15,
+    "ItemTID": 100076,
+    "Count": 1,
+    "Weight": 12002084,
+    "Description": "레이드권 x1 — 6% (T-217)"
+  },
+  {
+    "GachaItemTID": 18021,
+    "GachaId": 18,
+    "ItemTID": 100076,
+    "Count": 1,
+    "Weight": 29436732,
+    "Description": "레이드권 x1 — 8% (T-217)"
+  },
+  {
+    "GachaItemTID": 21021,
+    "GachaId": 21,
+    "ItemTID": 100076,
+    "Count": 1,
+    "Weight": 37620980,
+    "Description": "레이드권 x1 — 10% (T-217)"
+  },
+  {
+    "GachaItemTID": 37021,
+    "GachaId": 37,
+    "ItemTID": 100076,
+    "Count": 1,
+    "Weight": 46180576,
+    "Description": "레이드권 x1 — 12% (T-217)"
   }
 ]
