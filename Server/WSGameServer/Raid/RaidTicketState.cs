@@ -23,8 +23,16 @@ public readonly record struct RaidTicketState(int Count, DateOnly LastRechargeDa
             return this;
         }
 
-        // 이미 최대치여도 오늘까지의 충전은 처리한 것으로 기록한다.
-        return new RaidTicketState(Math.Min(Capacity, Count + elapsedDays), today);
+        // 이미 최대치여도 오늘까지의 충전은 처리한 것으로 기록한다. 레이드권으로 넘긴 몫은 깎지 않는다.
+        int recharged = Count >= Capacity ? Count : Math.Min(Capacity, Count + elapsedDays);
+        return new RaidTicketState(recharged, today);
+    }
+
+    // 레이드권 사용 — 최대치를 넘겨 쌓인다 (T-217).
+    public RaidTicketState AddFromItem(int amount)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(amount);
+        return this with { Count = checked(Count + amount) };
     }
 
     public RaidTicketState ConsumeAfterVictory()

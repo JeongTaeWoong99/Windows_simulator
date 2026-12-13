@@ -146,6 +146,7 @@ namespace GameData
         InstantJudge       = 5,  // 판정 즉시 완료 — EffectValue번, 슬롯 SlotCount개까지 (#111)
         SlotBoxChance      = 6,  // 상자 확률 가산 — EffectValue 천분율, EffectCount회 판정, 슬롯 SlotCount개까지 (#111)
         SlotBoxRelicChance = 7,  // 상자·유물 확률 가산 — EffectValue 천분율, EffectCount회 판정, 슬롯 SlotCount개까지 (#111)
+        RaidTicket         = 8,  // 레이드 티켓 획득 — EffectValue장 × 개수, 최대치를 넘겨 쌓인다 (대상 없음 · T-217)
 
         Max               ,
     };
