@@ -18,6 +18,7 @@ public class RaidCheatTest
         var builder = new TestUserBuilder { Raids = raids, QueueOverride = queue, ExecutorOverride = logic };
         var user = builder.Build();
         queue.Post(new LoginRepository(user));
+        RaidTestUsers.BuildLodge(user);
         user.AdminLevel = 1;
         var starter = builder.Channel.SentOf<S_CharacterListResponse>().Last().Characters!.ShouldHaveSingleItem();
         var now = GameClock.Instance.UtcNow;
