@@ -81,11 +81,11 @@ public class OutpostBuildingView : MonoBehaviour
         levelText.text    = $"Lv{level}";
         categoryText.text = category;
 
-        Sprite sprite = tierSprites[OutpostArtStage.BuildingTier(level)];
-        art.sprite    = sprite;
+        Sprite? sprite = tierSprites[OutpostArtStage.BuildingTier(level)];
+        art.sprite     = sprite;
 
-        // 이름판 x — 그림 가운데(스프라이트 피벗 x)
-        float center = sprite.pivot.x / sprite.rect.width;
+        // 이름판 x — 그림 가운데(스프라이트 피벗 x). 그림 저장소가 없는 빌드(CI)에서는 칸 가운데에 둔다
+        float center = sprite != null ? sprite.pivot.x / sprite.rect.width : 0.5f;
         namePlate.anchoredPosition = new Vector2((center - 0.5f) * ((RectTransform)transform).rect.width, namePlate.anchoredPosition.y);
 
         noticeDot.SetActive(hasNotice);

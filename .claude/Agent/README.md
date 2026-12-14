@@ -23,6 +23,7 @@
 
 ## INDEX
 
+- [2026-12-15 손 빌드 버전 · 버튼 옆선 자글거림 · 스팀 티켓 취소](2026-12-15-build-version-ui-jaggies.md) — `#client` `#ui` `#editor` `#ci` CI 빌드는 그림이 없어 하얗다 · Sliced 틀 배율 0.52 · 버전은 `OnPostprocessBuild`에서 되돌린다
 - [2026-12-14 보스전 소리 · 물약 이펙트 · 특성 한 번에 올리기](2026-12-14-raid-sound-heal-trait-bulk.md) — `#client` `#ui` `#audio` 특성은 요청을 레벨 수만큼 보냄 · 타격 소리는 보스전만 · 영어가 작아진 세 곳
 - [2026-12-14 레이드 보스 재조정 — 장비 포함 기준 (T-240 · #202)](2026-12-14-raid-boss-rebalance-gear.md) — `#data` `#design` 등급 평균 캐릭터 정의 · 레벨 장비 레이드 스탯 가정 · 두더지 군주 Lv87 첫 승리
 - [2026-12-14 레이드 물약 · 잠긴 보스 미리 보기 · 프레임 튐 · 빌드 버전](2026-12-14-raid-potion-locked-boss-version.md) — `#client` `#ui` `#editor` `#ci` 프레임 튐은 에디터 치트 창의 다시 그리기 · 잠긴 보스는 클라 표로 채움 · 물약 개수는 PlayerPrefs

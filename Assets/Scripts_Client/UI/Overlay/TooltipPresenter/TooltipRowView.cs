@@ -168,8 +168,8 @@ public class TooltipRowView : MonoBehaviour
         backgroundImage.color                   = Color.Lerp(_defaultColor, Color.white, blend);
     }
 
-    // 그림 한 픽셀 = 캔버스 2칸 ('UiSkin'과 같은 배율)
-    private const float SpritePpuMultiplier = 0.5f;
+    // 그림 한 픽셀 = 캔버스 2칸 ('UiSkin'의 늘리는 틀과 같은 배율)
+    private const float SpritePpuMultiplier = UiSkin.SlicedMultiplier;
 
     // 바탕을 프리팹 모양으로 되돌린다 — 풀에서 재사용될 때 무지개 띠가 남지 않게 (Bind · BindHeader에서 호출)
     private void RestoreBackground()

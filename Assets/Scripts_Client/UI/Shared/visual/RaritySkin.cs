@@ -19,8 +19,8 @@ using UnityEngine.UI;
 // 그림 저장소가 없으면 'Dress'가 아무것도 하지 않고 바탕은 예전처럼 단색이다.
 public static class RaritySkin
 {
-    // 그림 한 칸 = 화면 2칸 — 'UiSkin'과 같은 픽셀 크기
-    public const float PixelScale = 0.5f;
+    // 그림 한 칸 = 화면 2칸 — 'UiSkin'의 늘리는 틀과 같은 픽셀 크기
+    public const float PixelScale = UiSkin.SlicedMultiplier;
 
     // 바탕에 등급 그림을 깐다. 두 번 불러도 같다(풀 재사용).
     //   background : 등급색을 입힐 Image (칸·줄의 바탕)

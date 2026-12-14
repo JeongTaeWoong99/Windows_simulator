@@ -23,7 +23,8 @@ public static class SteamAuth
 
     private const int TicketTimeoutSeconds = 10;
 
-    private static bool _isInitialized;
+    private static bool        _isInitialized;
+    private static HAuthTicket _ticket = HAuthTicket.Invalid;   // 지금 살아 있는 로그인 티켓 — 다 쓰면 취소한다
 
     // 스팀이 붙었나 — 실패 문구를 가른다(꺼져 있음 ↔ 인증 실패).
     public static bool IsInitialized => _isInitialized;
@@ -75,7 +76,8 @@ public static class SteamAuth
 
         using var callback = Callback<GetTicketForWebApiResponse_t>.Create(r => response = r);
 
-        SteamUser.GetAuthTicketForWebApi(Identity);
+        CancelTicket();   // 재시도 — 거절된 앞 티켓을 남기지 않는다
+        _ticket = SteamUser.GetAuthTicketForWebApi(Identity);
 
         float deadline = Time.realtimeSinceStartup + TicketTimeoutSeconds;
 
@@ -112,12 +114,25 @@ public static class SteamAuth
         return sb.ToString();
     }
 
+    // 게임을 끌 때와 티켓을 다시 받을 때 부른다. 로그인 직후에는 부르지 않는다 — 서버가 확인하는 중이면 로그인이 거절될 수 있다.
+    private static void CancelTicket()
+    {
+        if (_ticket == HAuthTicket.Invalid)
+        {
+            return;
+        }
+
+        SteamUser.CancelAuthTicket(_ticket);
+        _ticket = HAuthTicket.Invalid;
+    }
+
     private static void Shutdown()
     {
         Application.quitting -= Shutdown;
 
         if (_isInitialized)
         {
+            CancelTicket();
             SteamAPI.Shutdown();
             _isInitialized = false;
         }
