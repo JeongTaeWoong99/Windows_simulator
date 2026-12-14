@@ -23,6 +23,7 @@
 
 ## INDEX
 
+- [2026-12-15 관리소 트리 8노드 (T-240)](2026-12-15-management-office-tree.md) — `#server` `#data` `#design` 칸 3종(넘친 칸 보존 · 트리를 인벤토리보다 먼저 적재) · 레이드 티켓 상한 · 부스트 4종(하루 2회 공용 · 끝남은 정산 뒤)
 - [2026-12-14 레이드 물약 · 잠긴 보스 미리 보기 · 프레임 튐 · 빌드 버전](2026-12-14-raid-potion-locked-boss-version.md) — `#client` `#ui` `#editor` `#ci` 프레임 튐은 에디터 치트 창의 다시 그리기 · 잠긴 보스는 클라 표로 채움 · 물약 개수는 PlayerPrefs
 - [2026-12-14 캐릭터 아티팩트 (T-233)](2026-12-14-character-artifacts.md) — `#server` `#data` `#design` 테마 상자에서 나온 캐릭터에 아티팩트 판정 (무작위 8명 1% · 전설 이상 ★4 100%)
 - [2026-12-13 레이드 보스 2종 그림 · 자원 아이콘 · 숙소 트리](2026-12-13-raid-bosses-icons-lodge-tree.md) — `#client` `#ui` `#editor` 고목 골렘 옛 배율은 깨진 칸에서 나온 값 · 트리 효과는 `LevelValues` 먼저 · 배경 검사 기준
