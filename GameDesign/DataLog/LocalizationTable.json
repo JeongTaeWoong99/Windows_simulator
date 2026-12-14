@@ -15406,7 +15406,7 @@
   },
   {
     "Key": "UI.Common.AmountOne",
-    "KR": "1개",
+    "KR": "1",
     "EN": "1"
   },
   {
@@ -15631,8 +15631,8 @@
   },
   {
     "Key": "UI.Raid.Rule",
-    "KR": "60초 안에 쓰러뜨리면 승리합니다. 전멸하거나 시간이 다 되면 패배이고, 도전권은 줄지 않습니다.",
-    "EN": "Defeat it within 60 seconds to win. If your party falls or time runs out you lose, but no ticket is spent."
+    "KR": "60초 안에 쓰러뜨리면 승리 · 져도 도전권은 줄지 않습니다",
+    "EN": "Defeat it within 60s to win · No ticket lost on defeat"
   },
   {
     "Key": "UI.Raid.EmptySlot",
@@ -15893,5 +15893,20 @@
     "Key": "UI.Result.RaidPotionOverCap",
     "KR": "가져갈 수 있는 물약 수를 넘었습니다.",
     "EN": "You are bringing too many potions."
+  },
+  {
+    "Key": "UI.Trait.AskLevels",
+    "KR": "몇 레벨 올릴까?",
+    "EN": "How many levels?"
+  },
+  {
+    "Key": "UI.Trait.LearnPreview",
+    "KR": "Lv{0} ▶ Lv{1} · {2} · {3}점 사용",
+    "EN": "Lv{0} ▶ Lv{1} · {2} · uses {3} pt"
+  },
+  {
+    "Key": "UI.Raid.DpsLabel",
+    "KR": "초당 피해",
+    "EN": "DPS"
   }
 ]
