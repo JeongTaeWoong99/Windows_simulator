@@ -77,7 +77,7 @@ public static class Sounds
     // 작업 슬롯 해금 — 자물쇠 '딸깍' + 하프 ('WorkStationListPresenter.OnUnlockCompleted')
     public static AudioClip? SlotUnlock => SoundCatalog.Of("slot_unlock");
 
-    // 경매 — 등록(양피지 + 도장) · 취소(양피지 걷기) · 구매(금화 + 종) ('AuctionRegisterPresenter' · 'AuctionMyListingPresenter' · 'AuctionSearchPresenter')
+    // 경매 — 등록(양피지 + 도장) · 취소(양피지 걷기) · 구매(금화 + 종) ('AuctionRegisterPresenter' · 'AuctionMyListingPresenter' · 'AuctionSearchPresenter'). 구매음은 상점도 쓴다('ShopPresenter')
     public static AudioClip? AuctionRegister => SoundCatalog.Of("auction_register");
     public static AudioClip? AuctionCancel   => SoundCatalog.Of("auction_cancel");
     public static AudioClip? AuctionBuy      => SoundCatalog.Of("auction_buy");

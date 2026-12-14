@@ -3,6 +3,7 @@ using GameData;
 using MikaProtocol;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 // 레이드 화면 오른쪽의 물약 칸 — 종류마다 가져갈 개수를 고른다 (#189).
 // 고른 수는 'RaidModel'이 이 컴퓨터에 기억하고 도전할 때 함께 보낸다. 마시는 것은 서버가 정한다 — 체력이 기준 아래로 떨어지면 큰 회복부터 하나씩.
@@ -18,6 +19,9 @@ public class RaidPotionPresenter : MonoBehaviour
     [SerializeField, Tooltip("물약 칸 — 왼쪽부터 회복이 적은 것. 종류보다 많으면 남는 칸은 꺼진다")]
     private RaidPotionSlotView[] slots = null!;
 
+    [SerializeField, Tooltip("[물약 사기] — 길드 열의 상점 탭을 연다. OnClick은 코드가 연결하므로 인스펙터에서 비워 둔다")]
+    private Button shopButton = null!;
+
     private RaidModel       _raid = null!;
     private PlayerDataModel _data = null!;
 
@@ -29,6 +33,7 @@ public class RaidPotionPresenter : MonoBehaviour
     {
         this.RequireRef(titleText,  nameof(titleText));
         this.RequireRef(noticeText, nameof(noticeText));
+        this.RequireRef(shopButton, nameof(shopButton));
 
         _raid = Services.Get<RaidModel>();
         _data = Services.Get<PlayerDataModel>();
@@ -39,6 +44,8 @@ public class RaidPotionPresenter : MonoBehaviour
         {
             slot.StepClicked += _raid.ChangePotion;
         }
+
+        shopButton.onClick.AddListener(() => Services.Get<UIManager>().OpenShop());
 
         Redraw();
 
