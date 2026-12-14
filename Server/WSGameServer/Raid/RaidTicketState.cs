@@ -2,19 +2,18 @@ namespace WSGameServer;
 
 public readonly record struct RaidTicketState(int Count, DateOnly LastRechargeDate)
 {
-    public const int Capacity = 3;
-
+    // 매일 충전 상한은 유저마다 다르다 — 기본 + 관리소 노드(T-240). 부르는 쪽이 넘긴다.
     private static readonly TimeSpan KoreaStandardTimeOffset = TimeSpan.FromHours(9);
 
     public DateTimeOffset NextRechargeAt
         => new(LastRechargeDate.AddDays(1).ToDateTime(TimeOnly.MinValue), KoreaStandardTimeOffset);
 
-    public static RaidTicketState FirstUnlock(DateTimeOffset now)
+    public static RaidTicketState FirstUnlock(DateTimeOffset now, int capacity)
     {
-        return new RaidTicketState(Capacity, KoreanDate(now));
+        return new RaidTicketState(capacity, KoreanDate(now));
     }
 
-    public RaidTicketState Recharge(DateTimeOffset now)
+    public RaidTicketState Recharge(DateTimeOffset now, int capacity)
     {
         DateOnly today = KoreanDate(now);
         int elapsedDays = today.DayNumber - LastRechargeDate.DayNumber;
@@ -24,7 +23,7 @@ public readonly record struct RaidTicketState(int Count, DateOnly LastRechargeDa
         }
 
         // 이미 최대치여도 오늘까지의 충전은 처리한 것으로 기록한다. 레이드권으로 넘긴 몫은 깎지 않는다.
-        int recharged = Count >= Capacity ? Count : Math.Min(Capacity, Count + elapsedDays);
+        int recharged = Count >= capacity ? Count : Math.Min(capacity, Count + elapsedDays);
         return new RaidTicketState(recharged, today);
     }
 

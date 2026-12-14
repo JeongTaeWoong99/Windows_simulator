@@ -8,7 +8,7 @@ public partial class User
     /// <summary>같은 격자 안에서 칸을 옮긴다. 목적지가 비었으면 이동, 차 있으면 교환.</summary>
     public void MoveStorageSlot(EContainer container, EStorageTab tab, int fromSlot, int toSlot)
     {
-        if (!IsInGrid(container, fromSlot) || !IsInGrid(container, toSlot) || !HasTab(container, tab))
+        if (!IsKeptSlot(container, tab, fromSlot) || !IsInGrid(container, tab, toSlot) || !HasTab(container, tab))
         {
             SendSlots(EResultCode.StorageSlotOutOfRange, container, tab, new List<SlotChange>());
             return;
@@ -275,11 +275,16 @@ public partial class User
     private static bool IsContainer(EContainer container)
         => container is EContainer.Inventory or EContainer.Warehouse;
 
-    private static int CapacityOf(EContainer container)
-        => container == EContainer.Warehouse ? WarehouseCapacity : StorageCapacity;
+    private int CapacityOf(EContainer container, EStorageTab tab)
+        => container == EContainer.Warehouse ? WarehouseCapacity : StorageCapacityOf(tab);
 
-    private static bool IsInGrid(EContainer container, int slot)
-        => IsContainer(container) && slot >= 0 && slot < CapacityOf(container);
+    // 물건을 새로 놓을 수 있는 칸.
+    private bool IsInGrid(EContainer container, EStorageTab tab, int slot)
+        => IsContainer(container) && slot >= 0 && slot < CapacityOf(container, tab);
+
+    // 물건이 남아 있을 수 있는 칸 — 칸 노드가 내려가 넘친 칸(T-240)에서 꺼내 옮길 수는 있다.
+    private bool IsKeptSlot(EContainer container, EStorageTab tab, int slot)
+        => IsInGrid(container, tab, slot) || (container == EContainer.Inventory && slot >= 0 && slot < MaxStorageCapacityOf(tab));
 
     // 아티팩트 탭은 인벤토리에만 있다(T-181).
     private static bool HasTab(EContainer container, EStorageTab tab)

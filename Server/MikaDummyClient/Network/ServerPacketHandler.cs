@@ -381,6 +381,12 @@ namespace MikaDummyClient
         }
 
         [PacketHandler]
+        public static void Handle_S_ActiveBoostResponse(ISession session, S_ActiveBoostResponse res)
+        {
+            Console.WriteLine($"[Client] Recv 부스트: {res.Result} 켜짐={res.ActiveTraitTID} 남은 횟수={res.RemainingUses}");
+        }
+
+        [PacketHandler]
         public static void Handle_S_RaidStatusResponse(ISession session, S_RaidStatusResponse res)
         {
             Console.WriteLine($"[Client] Recv 레이드 상태: {res.Result}");

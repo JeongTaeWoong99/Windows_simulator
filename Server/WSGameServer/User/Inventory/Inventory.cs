@@ -12,14 +12,18 @@ public sealed class Inventory
     // 같은 격자를 함께 쓰는 남의 칸(아티팩트 탭이면 장비 칸 — T-188). 빈 칸·남은 칸 수를 셀 때 찬 것으로 본다.
     private readonly Func<IEnumerable<int>> _reserved;
 
+    // 칸이 줄어도(관리소 노드 초기화 — T-240) 이 칸 번호 안의 묶음은 제자리에 둔다. 새 묶음은 Capacity 안에만 놓는다.
+    private readonly Func<int> _gridLimit;
+
     private Dictionary<int, Item> _slots = new();
 
     // 칸 수는 쓸 때 읽는다 — User가 표(Constants)보다 먼저 만들어질 수 있다.
-    public Inventory(EContainer container, Func<int> capacity, Func<IEnumerable<int>>? reserved = null)
+    public Inventory(EContainer container, Func<int> capacity, Func<IEnumerable<int>>? reserved = null, Func<int>? gridLimit = null)
     {
-        Container = container;
-        _capacity = capacity;
-        _reserved = reserved ?? Array.Empty<int>;
+        Container  = container;
+        _capacity  = capacity;
+        _reserved  = reserved ?? Array.Empty<int>;
+        _gridLimit = gridLimit ?? capacity;
     }
 
     public Inventory(EContainer container = EContainer.Inventory, int capacity = int.MaxValue)
@@ -41,7 +45,7 @@ public sealed class Inventory
         var misplaced = new List<Item>();
         foreach (var item in items)
         {
-            if (!IsInGrid(item.Slot) || reserved.Contains(item.Slot) || !_slots.TryAdd(item.Slot, item))
+            if (!IsKeptSlot(item.Slot) || reserved.Contains(item.Slot) || !_slots.TryAdd(item.Slot, item))
             {
                 misplaced.Add(item);
             }
@@ -297,12 +301,14 @@ public sealed class Inventory
     /// <summary>칸 수 검사용 사본 — 지급을 미리 넣어 보고 버린다.</summary>
     public Inventory Clone()
     {
-        var copy = new Inventory(Container, _capacity, _reserved);
+        var copy = new Inventory(Container, _capacity, _reserved, _gridLimit);
         copy._slots = _slots.Values.ToDictionary(i => i.Slot, i => new Item(i.Id, i.Count, i.Slot));
         return copy;
     }
 
     private bool IsInGrid(int slot) => slot >= 0 && slot < Capacity;
+
+    private bool IsKeptSlot(int slot) => slot >= 0 && slot < Math.Max(Capacity, _gridLimit());
 
     private ItemChangeInfo ToChange(Item item, EItemChangeKind kind)
         => new() { ItemId = item.Id, Count = item.Count, Kind = kind, Container = Container, Slot = item.Slot };

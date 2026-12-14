@@ -227,6 +227,7 @@ public partial class User
         }
 
         // GainGold를 쓰지 않는다 — 그쪽은 저장까지 해서 DB 작업이 칸 차감과 둘로 갈라진다.
+        gold  = ApplySellBoost(gold);
         _gold = checked(_gold + gold);
         PostDBTask(new SellArtifactsRepository(this, changes, _gold));
 
