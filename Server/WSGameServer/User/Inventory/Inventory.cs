@@ -12,7 +12,7 @@ public sealed class Inventory
     // 같은 격자를 함께 쓰는 남의 칸(아티팩트 탭이면 장비 칸 — T-188). 빈 칸·남은 칸 수를 셀 때 찬 것으로 본다.
     private readonly Func<IEnumerable<int>> _reserved;
 
-    // 칸이 줄어도(관리소 노드 초기화 — T-240) 이 칸 번호 안의 묶음은 제자리에 둔다. 새 묶음은 Capacity 안에만 놓는다.
+    // 칸이 줄어도(관리소 노드 초기화 — T-241) 이 칸 번호 안의 묶음은 제자리에 둔다. 새 묶음은 Capacity 안에만 놓는다.
     private readonly Func<int> _gridLimit;
 
     private Dictionary<int, Item> _slots = new();

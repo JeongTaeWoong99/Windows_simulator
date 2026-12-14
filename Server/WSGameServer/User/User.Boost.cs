@@ -21,7 +21,7 @@ public partial class User
     }
 
     /// <summary>
-    /// 관리소 부스트를 켠다(T-240). 노드 Lv1 이상 · 켜진 부스트 없음 · 오늘 횟수가 남아야 한다.
+    /// 관리소 부스트를 켠다(T-241). 노드 Lv1 이상 · 켜진 부스트 없음 · 오늘 횟수가 남아야 한다.
     /// 속도가 바뀌는 지점이라 켜기 전에 정산한다.
     /// </summary>
     public void TryActivateBoost(int userTraitTid, DateTime now)

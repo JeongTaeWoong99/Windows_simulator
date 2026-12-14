@@ -3,7 +3,7 @@ using MikaProtocol;
 namespace WSGameServer;
 
 /// <summary>
-/// 관리소 액티브 부스트(T-240) — 4종이 하루 2회를 함께 쓰고, 한 번에 하나만 켜진다. 횟수는 한국시간 00시에 돌아온다.
+/// 관리소 액티브 부스트(T-241) — 4종이 하루 2회를 함께 쓰고, 한 번에 하나만 켜진다. 횟수는 한국시간 00시에 돌아온다.
 /// 틀리면 하루 횟수가 새거나(같은 날 3회) 부스트가 겹쳐 효과가 두 배가 된다.
 /// </summary>
 public class ActiveBoostStateTest

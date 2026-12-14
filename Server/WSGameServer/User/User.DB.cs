@@ -42,7 +42,7 @@ public partial class User
     /// </summary>
     private void LoadPlayerData(PlayerLoginData data, DateTime startedAt)
     {
-        // 관리소 칸 노드가 인벤토리 칸 수의 근거라 인벤토리보다 먼저 적재한다(T-240).
+        // 관리소 칸 노드가 인벤토리 칸 수의 근거라 인벤토리보다 먼저 적재한다(T-241).
         LoadTraits(data.TraitRows ?? new List<UserTraitRow>());
         LoadInventory(data.InventoryRows);
         LoadItemLocks(data.ItemLockRows ?? new List<UserItemLockRow>());

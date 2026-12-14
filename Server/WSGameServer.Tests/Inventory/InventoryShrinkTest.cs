@@ -3,7 +3,7 @@ using MikaProtocol;
 namespace WSGameServer;
 
 /// <summary>
-/// 칸이 줄었을 때(관리소 칸 노드 초기화 — T-240). 넘친 칸의 묶음은 지우거나 옮기지 않고 제자리에 두며,
+/// 칸이 줄었을 때(관리소 칸 노드 초기화 — T-241). 넘친 칸의 묶음은 지우거나 옮기지 않고 제자리에 두며,
 /// 빈 칸이 생길 때까지 새 묶음을 받지 않는다. 틀리면 망각의 묘약 한 번에 물건이 사라지거나 칸이 끝없이 늘어난다.
 /// </summary>
 public class InventoryShrinkTest

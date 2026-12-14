@@ -1,6 +1,6 @@
 namespace WSGameServer;
 
-/// <summary>재접속해도 부스트의 오늘 횟수 · 켜진 노드 · 끝나는 시각이 그대로 돌아와야 한다(T-240). 틀리면 재접속으로 횟수가 되살아난다.</summary>
+/// <summary>재접속해도 부스트의 오늘 횟수 · 켜진 노드 · 끝나는 시각이 그대로 돌아와야 한다(T-241). 틀리면 재접속으로 횟수가 되살아난다.</summary>
 public class ActiveBoostDbTest : IDisposable
 {
     private const long UserId = 7;

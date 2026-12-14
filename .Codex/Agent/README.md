@@ -2,6 +2,7 @@
 
 ## INDEX
 
+- [2026-12-14 서울 EC2 게임 서버 배포](2026-12-14-seoul-ec2-game-deploy.md) — `#infra` `#server` 게임·경매장 배포와 클라 주소 전환
 - [2026-11-27 거래소 계정 Lv30 개방](2026-11-27-auction-account-level.md) — `#server` 서버 접근 제한 · 클라 표시는 인계
 - [2026-11-27 테마 상자 전용 아티팩트](2026-11-27-theme-box-artifacts.md) — `#data` `#test` 상자별 전용 보상과 Special 아티팩트 분해
 

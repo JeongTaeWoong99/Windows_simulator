@@ -226,7 +226,7 @@ public static class ClientPacketHandler
         user.TryLearnTrait(req.UserTraitTID, GameClock.Instance.UtcNow);
     }
 
-    /// <summary>관리소 액티브 부스트를 켠다(T-240). 해금 · 횟수 · 겹침은 User가 본다.</summary>
+    /// <summary>관리소 액티브 부스트를 켠다(T-241). 해금 · 횟수 · 겹침은 User가 본다.</summary>
     [PacketHandler]
     public static void Handle_C_ActiveBoostUseRequest(ISession session, C_ActiveBoostUseRequest req)
     {

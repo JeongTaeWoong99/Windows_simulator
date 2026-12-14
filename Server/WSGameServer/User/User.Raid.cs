@@ -54,7 +54,7 @@ public partial class User
         }
     }
 
-    /// <summary>레이드 티켓 매일 충전 상한 — 기본 + 관리소 노드(T-240). 레이드권은 이 상한을 넘겨 쌓인다.</summary>
+    /// <summary>레이드 티켓 매일 충전 상한 — 기본 + 관리소 노드(T-241). 레이드권은 이 상한을 넘겨 쌓인다.</summary>
     public int RaidTicketCap => (int)Constants.RaidTicketBaseCap + GetTraitEffect(UserTraitEffect.RaidTicketCapAdd);
 
     public void SendRaidStatus(DateTime now)

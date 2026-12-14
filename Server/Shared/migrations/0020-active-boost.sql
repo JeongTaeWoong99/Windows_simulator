@@ -1,4 +1,4 @@
--- T-240 관리소 액티브 부스트 — 4종이 하루 횟수를 함께 쓰고 한 번에 하나만 켜진다. 한 번도 켠 적 없으면 행이 없다.
+-- T-241 관리소 액티브 부스트 — 4종이 하루 횟수를 함께 쓰고 한 번에 하나만 켜진다. 한 번도 켠 적 없으면 행이 없다.
 CREATE TABLE t_user_active_boost (
     user_id          INTEGER PRIMARY KEY,                              -- 소유 유저 (t_user.user_id)
     used_count       INTEGER NOT NULL CHECK (used_count >= 0),         -- used_date에 쓴 횟수

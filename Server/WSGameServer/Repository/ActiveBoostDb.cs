@@ -2,7 +2,7 @@ using System.Globalization;
 
 namespace WSGameServer;
 
-/// <summary>관리소 액티브 부스트 저장(T-240). 행이 없으면 켠 적 없는 유저다.</summary>
+/// <summary>관리소 액티브 부스트 저장(T-241). 행이 없으면 켠 적 없는 유저다.</summary>
 public static class ActiveBoostDb
 {
     private const string DateFormat = "yyyy-MM-dd";

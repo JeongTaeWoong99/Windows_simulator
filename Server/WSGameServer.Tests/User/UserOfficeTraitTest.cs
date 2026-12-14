@@ -4,7 +4,7 @@ using MikaProtocol;
 namespace WSGameServer;
 
 /// <summary>
-/// 관리소 트리 노드(T-240) — 인벤토리 칸 3종 · 레이드 티켓 상한 · 액티브 부스트 4종.
+/// 관리소 트리 노드(T-241) — 인벤토리 칸 3종 · 레이드 티켓 상한 · 액티브 부스트 4종.
 /// 칸이 틀리면 꽉 찬 인벤토리에 물건이 새거나 사라지고, 부스트가 틀리면 끝난 뒤에도 효과가 남거나 하루 횟수가 샌다.
 /// </summary>
 public class UserOfficeTraitTest

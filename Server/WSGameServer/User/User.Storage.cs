@@ -5,10 +5,10 @@ namespace WSGameServer;
 
 public partial class User
 {
-    /// <summary>인벤토리 탭마다의 기본 칸 수(자원·캐릭터·장비 각각) — Constants.xlsx. 관리소 칸 노드가 더한다(T-240).</summary>
+    /// <summary>인벤토리 탭마다의 기본 칸 수(자원·캐릭터·장비 각각) — Constants.xlsx. 관리소 칸 노드가 더한다(T-241).</summary>
     public static int StorageCapacity => (int)Constants.StorageCapacity;
 
-    /// <summary>인벤토리 탭의 칸 수 — 기본 + 관리소 칸 노드(T-240). 장비 탭은 아티팩트와 한 격자다.</summary>
+    /// <summary>인벤토리 탭의 칸 수 — 기본 + 관리소 칸 노드(T-241). 장비 탭은 아티팩트와 한 격자다.</summary>
     public int StorageCapacityOf(EStorageTab tab) => StorageCapacity + GetTraitEffect(SlotEffectOf(tab));
 
     // 칸 노드를 다 찍었을 때의 칸 수 — 노드가 내려가도 이 안의 물건은 제자리에 둔다.

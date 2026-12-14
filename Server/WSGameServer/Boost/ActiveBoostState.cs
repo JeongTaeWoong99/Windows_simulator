@@ -3,7 +3,7 @@ using MikaProtocol;
 namespace WSGameServer;
 
 /// <summary>
-/// 관리소 액티브 부스트 상태(T-240). 4종이 하루 횟수를 함께 쓰고 한 번에 하나만 켜진다.
+/// 관리소 액티브 부스트 상태(T-241). 4종이 하루 횟수를 함께 쓰고 한 번에 하나만 켜진다.
 /// 횟수는 켠 날(한국시간)로 센다 — 자정을 넘겨 켜져 있어도 다음 날 횟수를 쓰지 않는다.
 /// </summary>
 /// <param name="UsedCount">그 날 쓴 횟수.</param>

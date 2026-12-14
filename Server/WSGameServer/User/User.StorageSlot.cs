@@ -282,7 +282,7 @@ public partial class User
     private bool IsInGrid(EContainer container, EStorageTab tab, int slot)
         => IsContainer(container) && slot >= 0 && slot < CapacityOf(container, tab);
 
-    // 물건이 남아 있을 수 있는 칸 — 칸 노드가 내려가 넘친 칸(T-240)에서 꺼내 옮길 수는 있다.
+    // 물건이 남아 있을 수 있는 칸 — 칸 노드가 내려가 넘친 칸(T-241)에서 꺼내 옮길 수는 있다.
     private bool IsKeptSlot(EContainer container, EStorageTab tab, int slot)
         => IsInGrid(container, tab, slot) || (container == EContainer.Inventory && slot >= 0 && slot < MaxStorageCapacityOf(tab));
 

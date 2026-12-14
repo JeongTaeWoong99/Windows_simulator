@@ -35,6 +35,7 @@
 
 | ID | 제목 | 담당 | 상태 | 우선순위 | 목표 |
 |----|------|------|------|----------|------|
+| [T-238](T-238-스팀빌드EC2접속확인.md) | 클라 — **스팀 빌드로 서울 EC2 접속 확인** · 시험 AppID 480 · 스팀 계정 로그인과 게임 진입 · [이슈 #200](https://github.com/JeongTaeWoong99/Windows_simulator/issues/200) | 태웅 | New | 높음 | 261219 |
 | [T-210](T-210-스팀파트너가입앱등록.md) | 배포 — **스팀 파트너 가입 · 앱 등록** · 개인 명의 · 서류 → $100 → 은행·세금·신원 → AppID · Web API 키(T-207) · $100 결제·세금 제출 ✅ · **신원 확인 대기(최대 45영업일)** · 대기 중 여권 · 480 연동 · [이슈 #144](https://github.com/JeongTaeWoong99/Windows_simulator/issues/144) | 태웅 | In Progress | 높음 | 261219 |
 | [T-209](T-209-테마상자열기보상.md) | 기획·데이터 — **테마 상자 열기 보상** ✅ 확정 2026-12-03 · 상자 1개 = 판정 10번어치 · 판정당 2% · 칸 비율 장비 32.66 · 캐릭터 16.33 · 자원 20 · 골드 20 · 소모품 10.21 · 아티팩트 0.8(%) · [PR #173](https://github.com/JeongTaeWoong99/Windows_simulator/pull/173) · 클라 상자 열기 실측 ✅ 2026-12-13 · [이슈 #149](https://github.com/JeongTaeWoong99/Windows_simulator/issues/149) | 진우 | Resolve | 높음 | 261219 |
 | [T-218](T-218-클라레이드.md) | 클라 — **레이드 화면 4개 · 전투 기록 재생** · 보스 5종 그림 · 잠긴 보스 미리 보기 · 물약 · 도감 레이드 줄 ✅ · 남은 것: 태웅 눈 확인 → [이슈 #136](https://github.com/JeongTaeWoong99/Windows_simulator/issues/136) · [#189](https://github.com/JeongTaeWoong99/Windows_simulator/issues/189) 닫기 | 태웅 | Resolve | 높음 | 261219 |
@@ -65,6 +66,7 @@
 | [T-232](T-232-데이터생성봇.md) | 인프라 — 엑셀 생성물은 main 봇이 생성 · PR에서 빼기 (바이너리 머지 충돌 제거) | 진우 | Resolve | 높음 | 261219 |
 | [T-233](T-233-캐릭터아티팩트.md) | 기획·서버 — 캐릭터 아티팩트 (테마 상자에서 캐릭터가 나올 때 함께) · 아이콘 15장 ✅([#192](https://github.com/JeongTaeWoong99/Windows_simulator/issues/192)) | 진우 | Resolve | 보통 | 261219 |
 | [T-239](T-239-클라버전표시.md) | 클라 — 클라 버전 표기 · 빌드마다 버전 넣기 · 화면 하단 표시 | 태웅 | New | 보통 | 261219 |
+| [T-240](T-240-레이드보스체력상향.md) | 데이터 — 레이드 보스 재조정 · 기준에 레벨대 장비 포함 · 소나무 정령 공격 8 → 35 (#202) | 진우 | Resolve | 보통 | 261219 |
 
 ### ⏸ 남이 먼저 해야 한다
 

@@ -2,7 +2,7 @@ namespace WSGameServer;
 
 public readonly record struct RaidTicketState(int Count, DateOnly LastRechargeDate)
 {
-    // 매일 충전 상한은 유저마다 다르다 — 기본 + 관리소 노드(T-240). 부르는 쪽이 넘긴다.
+    // 매일 충전 상한은 유저마다 다르다 — 기본 + 관리소 노드(T-241). 부르는 쪽이 넘긴다.
     private static readonly TimeSpan KoreaStandardTimeOffset = TimeSpan.FromHours(9);
 
     public DateTimeOffset NextRechargeAt

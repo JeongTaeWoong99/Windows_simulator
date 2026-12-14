@@ -34,7 +34,7 @@ public class UserTraitCatalogTest
         catalog.Buildings.Count().ShouldBe(5);
         catalog.NodesOf(TestBuildings.Workshop).Count.ShouldBe(16);
         catalog.NodesOf(4).Count.ShouldBe(4);   // 숙소 — 경험치 · 레이드 체력·공격력 · 물약 주머니 (T-224) · 물약 사용 기준 (T-221)
-        catalog.NodesOf(TestBuildings.Office).Count.ShouldBe(8);   // 관리소 — 칸 3 · 레이드 티켓 · 부스트 4 (T-240)
+        catalog.NodesOf(TestBuildings.Office).Count.ShouldBe(8);   // 관리소 — 칸 3 · 레이드 티켓 · 부스트 4 (T-241)
         foreach (var industry in new[] { IndustryType.Farming, IndustryType.Excavation, IndustryType.Mining, IndustryType.Logging, IndustryType.Hunting })
         {
             catalog.TryGetIndustryUnlock(industry, out var pioneer).ShouldBeTrue();

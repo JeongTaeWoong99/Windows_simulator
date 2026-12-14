@@ -150,7 +150,7 @@ namespace MikaProtocol
         InvalidRaidPotion     = 1706, // 레이드 물약이 아니거나 개수 0 이하 · 같은 물약 중복 (T-221)
         RaidPotionOverCap     = 1707, // 가져갈 물약 합계가 상한(기본 + 숙소 물약 주머니)을 넘는다 (T-221)
 
-        // ── 1800~: 관리소 액티브 부스트 (T-240) ──
+        // ── 1800~: 관리소 액티브 부스트 (T-241) ──
         InvalidActiveBoost      = 1800, // 부스트 노드가 아닌 TID
         ActiveBoostLocked       = 1801, // 그 부스트 노드가 Lv0 — 관리소 트리에서 Lv1을 찍어야 열린다
         ActiveBoostRunning      = 1802, // 다른 부스트가 켜져 있다 — 한 번에 하나만
