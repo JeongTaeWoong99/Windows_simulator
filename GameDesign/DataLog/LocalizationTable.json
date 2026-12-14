@@ -13991,23 +13991,23 @@
   },
   {
     "Key": "UI.Shop.Count",
-    "KR": "{0}장",
+    "KR": "{0}개",
     "EN": "x{0}"
   },
   {
     "Key": "UI.Shop.Owned",
-    "KR": "보유 {0}장",
+    "KR": "보유 {0}개",
     "EN": "Owned {0}"
   },
   {
     "Key": "UI.Shop.Wait",
-    "KR": "상점 구매 {0}장",
+    "KR": "상점 구매 {0}개",
     "EN": "Buy x{0}"
   },
   {
     "Key": "UI.Shop.Bought",
-    "KR": "{0} {1}장을 샀습니다. 인벤토리에서 열어 보세요.",
-    "EN": "Bought {0} x{1}. Open it from your inventory."
+    "KR": "{0} {1}개를 샀습니다.",
+    "EN": "Bought {0} x{1}."
   },
   {
     "Key": "UI.Warehouse.Hint",
@@ -15908,5 +15908,20 @@
     "Key": "UI.Raid.DpsLabel",
     "KR": "초당 피해",
     "EN": "DPS"
+  },
+  {
+    "Key": "UI.Shop.PotionTitle",
+    "KR": "레이드 물약",
+    "EN": "Raid Potions"
+  },
+  {
+    "Key": "UI.Shop.PotionHint",
+    "KR": "가져갈 개수는 레이드 화면에서 고릅니다.",
+    "EN": "Choose how many to bring on the Raid screen."
+  },
+  {
+    "Key": "UI.Raid.PotionBuy",
+    "KR": "물약 사기",
+    "EN": "Buy"
   }
 ]
