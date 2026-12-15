@@ -38,7 +38,7 @@ public class MenuPresenter : MonoBehaviour
     private Button? inventoryButton;
 
     // ※ FormerlySerializedAs — 거래(Market) → 거점(Hub, 2026-10-13 · T-147) → 길드(Guild, 2026-10-27 · T-182) 개명 전 씬 값을 잇는다.
-    [SerializeField, Tooltip("길드 열기 버튼(뽑기·창고). OnClick은 코드가 연결하므로 인스펙터에서 비워 둔다")]
+    [SerializeField, Tooltip("길드 열기 버튼(창고·상점). OnClick은 코드가 연결하므로 인스펙터에서 비워 둔다")]
     [FormerlySerializedAs("marketButton")]
     [FormerlySerializedAs("hubButton")]
     private Button? guildButton;

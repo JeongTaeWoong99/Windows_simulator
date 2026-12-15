@@ -48,12 +48,14 @@ public class RaidBattleStage : MonoBehaviour
     private const float RunFrameMs   = 70f;
     private const float FlinchMs     = 220f;
     private const float HitFxMs      = 300f;
+    private const float HealFxMs     = 750f;  // 물약 회복 이펙트
     private const float ShakeMs      = 380f;
     private const float FallMs       = 320f; // 아군이 쓰러지는 시간
     private const float BossFallMs   = 900f; // 보스가 무너지는 시간
     private const float NumberMs     = 850f;
     private const float SkillNameMs  = 1400f; // 스킬 이름 — 맞기 전에 떠서 읽을 틈을 준다
     private const float SinkRate     = 0.4f;  // 땅굴 기습 — 다가가는 시간의 이만큼은 들어가고, 이만큼은 솟는다. 나머지는 땅속이다
+    private const float MaxHealSpeed = 1.5f;  // 물약은 가끔만 마신다 — 빨리 감아도 이 배속까지만 빨라져 놓치지 않는다
     private const float FollowRate   = 0.35f; // 아군이 잇달아 나서는 간격 — 타격 사이 간격의 이만큼. 0이면 똑같이 나서 로봇 같고, 1이면 한 명씩 따로 나선다
 
     private const int BurrowSkillTid = 3; // 땅굴 기습('SkillTable') — 연출 구분이 데이터에 없어 번호로 본다
@@ -117,6 +119,7 @@ public class RaidBattleStage : MonoBehaviour
         public Vector2          Home;      // (x, z)
         public float            MaxHealth;
         public float            LastHitMs; // 마지막으로 맞은 화면 시각
+        public float            LastSipMs; // 마지막으로 물약을 마신 화면 시각
         public float            Depth;     // 이번 프레임의 화면 세로 자리 — 앞뒤 순서를 정한다
     }
 
@@ -129,8 +132,13 @@ public class RaidBattleStage : MonoBehaviour
     private UIRowList<RaidActorView>?           _views;
     private PrefabPool<RaidDamageNumberView>    _numberPool = null!;
 
+    private Sprite[] _healFrames = Array.Empty<Sprite>();
+
     private float _shakeFromMs = float.NegativeInfinity;
     private int   _namedAct; // 스킬 이름을 여기까지 살폈다 — 한 번의 스킬이 이름을 한 번만 띄운다
+
+    // 보스가 스킬을 쓰려고 움직이기 시작했다 — 소리는 'RaidBattlePresenter'가 튼다
+    public event Action? SkillStarted;
 
     // 전투 하나를 무대에 올린다 (RaidBattlePresenter.Play)
     public void Setup(S_RaidChallengeResponse battle, RaidBattleTimeline timeline, PlayerDataModel data)
@@ -143,6 +151,7 @@ public class RaidBattleStage : MonoBehaviour
         _namedAct    = 0;
         _actors      = new Actor[timeline.Count];
         _order       = new int[timeline.Count];
+        _healFrames  = FxSprites.RaidHealFrames;
 
         VisualCatalog? catalog = VisualCatalog.Current;
 
@@ -216,6 +225,7 @@ public class RaidBattleStage : MonoBehaviour
             Home      = home,
             MaxHealth = Mathf.Max(1, maxHealth),
             LastHitMs = float.NegativeInfinity,
+            LastSipMs = float.NegativeInfinity,
         };
     }
 
@@ -279,7 +289,10 @@ public class RaidBattleStage : MonoBehaviour
 
     // 물약 한 모금이 지나갔다 (RaidBattlePresenter가 시각 순서대로 부른다)
     public void OnSip(in RaidSip sip, float speed)
-        => Heal(sip.Use.TargetIndex, sip.Use.TargetHealth, Lang.Format("UI.Raid.PotionHeal", $"{sip.Use.Heal:N0}"), speed);
+    {
+        _actors[sip.Use.TargetIndex].LastSipMs = sip.AtMs;
+        Heal(sip.Use.TargetIndex, sip.Use.TargetHealth, Lang.Format("UI.Raid.PotionHeal", $"{sip.Use.Heal:N0}"), Mathf.Min(MaxHealSpeed, speed));
+    }
 
     // 회복 — 체력 막대를 채우고 머리 위에 숫자를 띄운다. 피해 숫자(몸 가운데)와 겹치지 않게 더 위에서 시작한다
     private void Heal(int index, int health, string content, float speed)
@@ -308,6 +321,7 @@ public class RaidBattleStage : MonoBehaviour
             RaidActorView boss = _actors[act.Hit.AttackerIndex].View;
 
             Float(Loc.Get(skill.NameLocKey), skillNameColor, boss.Rect.anchoredPosition + new Vector2(0f, boss.CenterHeight * 2f + 40f), SkillNameMs, speed);
+            SkillStarted?.Invoke();
         }
     }
 
@@ -350,7 +364,7 @@ public class RaidBattleStage : MonoBehaviour
 
         for (int i = 0; i < _actors.Length; i++)
         {
-            DrawActor(i, t, turn);
+            DrawActor(i, t, speed, turn);
         }
 
         SortByDepth();
@@ -375,7 +389,7 @@ public class RaidBattleStage : MonoBehaviour
 
     // 배우 하나를 그린다.
     //   turn : 지금 턴. 모두 제자리에 서 있으면 null
-    private void DrawActor(int index, float t, in RaidTurn? turn)
+    private void DrawActor(int index, float t, float speed, in RaidTurn? turn)
     {
         ref Actor actor  = ref _actors[index];
         bool      isBoss = index == _timeline.BossIndex;
@@ -419,8 +433,19 @@ public class RaidBattleStage : MonoBehaviour
         actor.View.SetSunk(sunk);
         actor.View.SetHitFx(OnceFrame(actor.HitFrames, t - actor.LastHitMs, HitFxMs), hitFxPixelScale);
 
+        // 빨리 감는 만큼 길게 잡아 실제로 보이는 시간을 지킨다
+        float healMs = HealFxMs * Mathf.Max(1f, speed / MaxHealSpeed);
+
+        actor.View.SetHealFx(OnceFrame(_healFrames, t - actor.LastSipMs, healMs), partyPixelScale);
+
         Fall(actor.View, isBoss, t - _timeline.DeathMsOf(index));
         Project(ref actor, at);
+
+        // 같은 줄에 서면 아군이 앞이다 — 보스가 커서 가운데 사람을 가린다(2026-12-14 사용자)
+        if (isBoss)
+        {
+            actor.Depth -= 1f;
+        }
     }
 
     // 이번 턴에 이 배우가 하는 공격을 찾는다. 이번 턴에 때리지 않으면 false

@@ -102,6 +102,7 @@ jobs:
         env:
           SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
+          # 같은 계산이 에디터의 LocalBuildVersion.cs에도 있다 — 함께 고친다.
           base=$(date -u -d 2026-12-19 +%s)
           today=$(date -u -d "$(TZ=Asia/Seoul date +%F)" +%s)
           days=$(( (today - base) / 86400 ))

@@ -24,6 +24,9 @@
 ## INDEX
 
 - [2026-12-15 관리소 트리 8노드 (T-241)](2026-12-15-management-office-tree.md) — `#server` `#data` `#design` 칸 3종(넘친 칸 보존 · 트리를 인벤토리보다 먼저 적재) · 레이드 티켓 상한 · 부스트 4종(하루 2회 공용 · 끝남은 정산 뒤)
+- [2026-12-15 상점 탭 — 골드로 레이드 물약 사기 (T-242)](2026-12-15-shop-raid-potion.md) — `#client` `#ui` 길드 열 상점 탭 · 레이드 물약 칸 바로가기 · 뽑기권은 클라가 거른다
+- [2026-12-15 손 빌드 버전 · 버튼 옆선 자글거림 · 스팀 티켓 취소](2026-12-15-build-version-ui-jaggies.md) — `#client` `#ui` `#editor` `#ci` CI 빌드는 그림이 없어 하얗다 · Sliced 틀 배율 0.52 · 버전은 `OnPostprocessBuild`에서 되돌린다
+- [2026-12-14 보스전 소리 · 물약 이펙트 · 특성 한 번에 올리기](2026-12-14-raid-sound-heal-trait-bulk.md) — `#client` `#ui` `#audio` 특성은 요청을 레벨 수만큼 보냄 · 타격 소리는 보스전만 · 영어가 작아진 세 곳
 - [2026-12-14 레이드 보스 재조정 — 장비 포함 기준 (T-240 · #202)](2026-12-14-raid-boss-rebalance-gear.md) — `#data` `#design` 등급 평균 캐릭터 정의 · 레벨 장비 레이드 스탯 가정 · 두더지 군주 Lv87 첫 승리
 - [2026-12-14 레이드 물약 · 잠긴 보스 미리 보기 · 프레임 튐 · 빌드 버전](2026-12-14-raid-potion-locked-boss-version.md) — `#client` `#ui` `#editor` `#ci` 프레임 튐은 에디터 치트 창의 다시 그리기 · 잠긴 보스는 클라 표로 채움 · 물약 개수는 PlayerPrefs
 - [2026-12-14 캐릭터 아티팩트 (T-233)](2026-12-14-character-artifacts.md) — `#server` `#data` `#design` 테마 상자에서 나온 캐릭터에 아티팩트 판정 (무작위 8명 1% · 전설 이상 ★4 100%)

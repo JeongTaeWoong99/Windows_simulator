@@ -32,13 +32,20 @@ using UnityEngine.UI;
 public static class UiSkin
 {
     // 픽셀 하나를 캔버스 2칸으로 — 1이면 테두리가 너무 가늘어 픽셀 느낌이 안 난다
-    private const float PixelsPerUnitMultiplier = 0.5f;
+    //
+    // ⚠️ 늘리는 틀(Sliced)은 딱 2칸(0.5)으로 두지 않고 4% 줄인다 (2026-12-15).
+    //   창 크기 배율이 1.25·1.5면 그림 한 칸이 화면 1.25·1.5픽셀이 되어, 화면 픽셀의 가운데가 그림 칸의 경계에 정확히 걸린다.
+    //   그러면 줄마다 다른 칸의 색이 뽑혀 세로 테두리가 점선처럼 자글거린다. 1% 줄이면 'Pixel Perfect' 보정에 상쇄되는 버튼이 남는다.
+    public const float SlicedMultiplier = 0.52f;
+
+    // 되풀이하는 무늬(Tiled — 액자 · 종이 결)는 딱 2칸이라야 이음매가 맞는다
+    private const float TiledMultiplier = 0.5f;
 
     private const string TrimName  = "Ui Trim";
     private const string FrameName = "Ui Frame";
     private const string PaperName = "Ui Paper";
 
-    // 액자 여백(캔버스 픽셀) — 보이는 띠 두께 8(양피지 띠는 그림 4px ÷ PixelsPerUnitMultiplier) + 틈 5.
+    // 액자 여백(캔버스 픽셀) — 보이는 띠 두께 8(양피지 띠는 그림 4px ÷ TiledMultiplier) + 틈 5.
     //   옛 돌 띠(그림 12px = 24)에 맞춘 32가 양피지로 바꾼 뒤에도 남아, 열 안 여백이 37로 넓었다(2026-11-15 사용자 — 절반으로).
     //   ⚠️ 씬에는 구운 값이 들어 있다 — 액자 둘린 창 전부(세 열 · 경매장 · 아티팩트 · 거점 · 팝업)를 5 + 13 = 18로 고쳤다(2026-11-16).
     private const int FramePadding = 13;
@@ -275,7 +282,7 @@ public static class UiSkin
     private static void SetSprite(Image image, Sprite body)
     {
         image.sprite                  = body;
-        image.pixelsPerUnitMultiplier = PixelsPerUnitMultiplier;
+        image.pixelsPerUnitMultiplier = SlicedMultiplier;
     }
 
     // 크기를 아는데(꺼져서 0인 것은 모른다) 틀보다 가는 것
@@ -393,7 +400,7 @@ public static class UiSkin
         image.type                    = tiled ? Image.Type.Tiled : Image.Type.Sliced;
         image.fillCenter              = false;
         image.raycastTarget           = false;
-        image.pixelsPerUnitMultiplier = PixelsPerUnitMultiplier;
+        image.pixelsPerUnitMultiplier = tiled ? TiledMultiplier : SlicedMultiplier;
 
         return image;
     }

@@ -121,4 +121,9 @@ public static class FxSprites
     // 번쩍과 함께 퍼지는 충격파 고리
     public static Sprite? AppraiseRing   => VisualCatalog.FxOf("appraise_ring");
 
+    // ── raid — 레이드 전투 ('RaidBattleStage') · 'Art/_source/fx/pixelfx~'의 'slot/raid-heal' ──
+
+    // 물약 회복 18장 — ⚠️ 흰색 규칙의 예외. 초록이 그림에 들어 있다. 캔버스 가운데가 몸 가운데다.
+    // 부를 때마다 목록에서 모아 배열을 만든다 — 쓰는 쪽이 한 번 받아 들고 있는다
+    public static Sprite[] RaidHealFrames => VisualCatalog.FxFramesOf("raid_heal_");
 }

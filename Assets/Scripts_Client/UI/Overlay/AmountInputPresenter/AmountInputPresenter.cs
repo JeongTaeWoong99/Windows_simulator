@@ -9,6 +9,7 @@ using UnityEngine.UI;
 // ■ 지금 누가 쓰나
 // 인벤토리의 자원 칸 우클릭(판매 담기)과 상자 칸 좌클릭(상자 개봉)이다. 보유량이 2개 이상일 때만 뜬다 —
 // 1개짜리는 물어볼 것이 없어 격자가 바로 처리한다 ('Inventory 규칙.md'의 우클릭·좌클릭 동선).
+// 특성도 2레벨 이상 올릴 수 있으면 여기서 몇 레벨인지 묻는다 ('TraitPresenter').
 // 판매 전용이 아니라 **수량을 묻는 자리면 어디서든** 쓰라고 이 이름·이 캔버스에 둔다.
 // 그래서 묻는 말("몇 개를 팔까?"·"몇 개를 열까?")은 부르는 쪽이 넘긴다 — 팝업이 용도를 모른다.
 //
@@ -106,7 +107,8 @@ public class AmountInputPresenter : MonoBehaviour
         => Open(GameDataLoader.GetItemName(itemId), maxCount, question, onConfirm, preview);
 
     // 자원이 아닌 것의 수량을 묻는다 — 이름을 직접 받는다(아티팩트 판매 담기).
-    public void Open(string subject, int maxCount, string question, Action<int> onConfirm, Func<int, string>? preview = null)
+    //   initial : 처음 채울 수량. 비우면 최대치다 — 되돌리기 어려운 것(특성 포인트)은 1을 넘긴다
+    public void Open(string subject, int maxCount, string question, Action<int> onConfirm, Func<int, string>? preview = null, int? initial = null)
     {
         _maxCount  = Mathf.Max(1, maxCount);
         _onConfirm = onConfirm;
@@ -123,7 +125,8 @@ public class AmountInputPresenter : MonoBehaviour
         }
 
         _maxLabel.text = $"{Lang.Get("UI.Common.AmountMax")} {_maxCount:N0}";
-        amountInput.text = _maxCount.ToString();
+        amountInput.text = "";                        // 같은 값으로 다시 열어도 아래에서 미리보기를 새로 쓰게
+        SetAmount(initial ?? _maxCount);
 
         SetVisible(true);
 

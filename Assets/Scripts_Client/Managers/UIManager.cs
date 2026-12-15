@@ -87,8 +87,11 @@ public class UIManager : MonoService<UIManager>
     // ※ FormerlySerializedAs — 거래(Market) → 거점(Hub, 2026-10-13 · T-147) → 길드(Guild, 2026-10-27 · T-182) 개명 전 씬 값을 잇는다.
     [FormerlySerializedAs("marketCanvas")]
     [FormerlySerializedAs("hubCanvas")]
-    [SerializeField, Tooltip("길드 열의 본체 — @Guild Column 안의 #Guild Canvas (뽑기 · 창고)")]
+    [SerializeField, Tooltip("길드 열의 본체 — @Guild Column 안의 #Guild Canvas (창고 · 상점)")]
     private GuildCanvasView guildCanvas = null!;
+
+    [SerializeField, Tooltip("길드 열의 탭 줄 — 다른 화면에서 상점 탭을 바로 열 때 쓴다 (#Guild Canvas 안의 Tab Presenter)")]
+    private GuildTabPresenter guildTab = null!;
 
     // ※ 열이 아니라 '!Overlay Canvas'의 첫째 자식이다 — 3열 폭 전부를 덮고 화면 전체를 막는다('AuctionCanvasView').
     [CenterHeader("경매장 — 화면 전체")]
@@ -162,6 +165,7 @@ public class UIManager : MonoService<UIManager>
         this.RequireRef(inventoryCanvas, nameof(inventoryCanvas));
         this.RequireRef(stateCanvas,   nameof(stateCanvas));
         this.RequireRef(guildCanvas,     nameof(guildCanvas));
+        this.RequireRef(guildTab,        nameof(guildTab));
         this.RequireRef(auctionCanvas, nameof(auctionCanvas));
         this.RequireRef(artifactCanvas, nameof(artifactCanvas));
         this.RequireRef(outpostCanvas, nameof(outpostCanvas));
@@ -385,6 +389,17 @@ public class UIManager : MonoService<UIManager>
     // 길드 열을 뒤집는다 (작업슬롯 하단 버튼).
     public void ToggleGuild() => ShowGuild(!guildCanvas.IsShown);
 
+    // 길드 열의 상점 탭을 바로 연다 (레이드 물약 칸의 [물약 사기]).
+    // ※ 레이드 화면을 닫고 연다 — 화면 전체를 덮고 있어 그대로 두면 길드 열이 가려진다.
+    //   돌아가는 길은 하단 메뉴 [레이드]다. 고른 보스 · 편성은 그대로 남는다.
+    public void OpenShop()
+    {
+        ShowRaid(false);
+
+        guildTab.ShowTab(GuildTab.Shop);
+        ShowGuild(true);
+    }
+
     #endregion
 
     #region 경매장 — 화면 전체
@@ -478,10 +493,11 @@ public class UIManager : MonoService<UIManager>
         amountInput.Open(itemId, maxCount, question, onConfirm, preview);
     }
 
-    // 자원이 아닌 것(아티팩트)의 수량을 묻는다 — 이름을 직접 넘긴다.
-    public void AskAmount(string subject, int maxCount, string question, Action<int> onConfirm, Func<int, string>? preview = null)
+    // 자원이 아닌 것(아티팩트 · 특성 레벨)의 수량을 묻는다 — 이름을 직접 넘긴다.
+    //   initial : 처음 채울 수량. 비우면 최대치다
+    public void AskAmount(string subject, int maxCount, string question, Action<int> onConfirm, Func<int, string>? preview = null, int? initial = null)
     {
-        amountInput.Open(subject, maxCount, question, onConfirm, preview);
+        amountInput.Open(subject, maxCount, question, onConfirm, preview, initial);
     }
 
     // 예/아니오를 묻고, 확인을 누르면 'onConfirm'을 부른다 (취소면 부르지 않는다).

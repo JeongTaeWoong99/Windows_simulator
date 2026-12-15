@@ -73,6 +73,9 @@ public class RaidModel : MonoService<RaidModel>
     // 고른 보스. 목록이 비었으면 null.
     public RaidBossInfo? SelectedBoss { get; private set; }
 
+    // 마지막 도전에 가져간 물약 — 응답에는 마신 기록만 있어, 전투 화면이 남은 수를 셀 때 쓴다.
+    public IReadOnlyList<RaidPotionInfo> BroughtPotions { get; private set; } = Array.Empty<RaidPotionInfo>();
+
     // 응답 이벤트 — 상태를 먼저 고친 뒤 쏜다.
     public event Action?                          Changed;            // 도전권 · 편성 · 보스 목록이 바뀜
     public event Action?                          SelectionChanged;   // 고른 보스가 바뀜
@@ -351,6 +354,7 @@ public class RaidModel : MonoService<RaidModel>
 
         List<RaidPotionInfo> potions = PotionsToBring();
 
+        BroughtPotions    = potions;
         _pendingRequestId = Guid.NewGuid();
         _network.Send(new C_RaidChallengeRequest { BossTID = SelectedBoss.BossTID, RequestId = _pendingRequestId, Potions = potions });
         ClientLogger.Info(ClientLogger.Send, $"레이드 도전 요청 — 보스 {SelectedBoss.BossTID} · 물약 {potions.Count}종");

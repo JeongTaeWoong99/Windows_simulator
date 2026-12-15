@@ -204,6 +204,8 @@ public class VisualCatalog : ScriptableObject
     // 이펙트 그림 — 파일 이름('reveal_glow')으로 찾는다. 없거나 목록이 없으면 null
     public static Sprite? FxOf(string key) => Current != null ? Current.GetFx(key) : null;
 
+    public static Sprite[] FxFramesOf(string prefix) => Current != null ? Current.GetFxFrames(prefix) : System.Array.Empty<Sprite>();
+
     #endregion
 
     public Sprite? GetFx(string key) => (_fxMap ??= ToFxMap(fxSprites)).TryGetValue(key, out Sprite sprite) ? sprite : null;
@@ -219,15 +221,20 @@ public class VisualCatalog : ScriptableObject
             return cached;
         }
 
-        string prefix = $"hit_{industry.ToString().ToLowerInvariant()}_";
-        var    frames = new List<Sprite>();
+        return _hitFxMap[industry] = GetFxFrames($"hit_{industry.ToString().ToLowerInvariant()}_");
+    }
+
+    // 여러 장짜리 이펙트 — '<앞부분>0' · '<앞부분>1' … 번호가 끊기는 데까지. 없으면 빈 배열
+    public Sprite[] GetFxFrames(string prefix)
+    {
+        var frames = new List<Sprite>();
 
         for (Sprite? frame = GetFx(prefix + 0); frame != null; frame = GetFx(prefix + frames.Count))
         {
             frames.Add(frame);
         }
 
-        return _hitFxMap[industry] = frames.ToArray();
+        return frames.ToArray();
     }
 
     public Sprite? GetItemIcon(int itemTid)

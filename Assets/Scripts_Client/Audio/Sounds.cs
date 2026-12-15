@@ -77,12 +77,25 @@ public static class Sounds
     // 작업 슬롯 해금 — 자물쇠 '딸깍' + 하프 ('WorkStationListPresenter.OnUnlockCompleted')
     public static AudioClip? SlotUnlock => SoundCatalog.Of("slot_unlock");
 
-    // 경매 — 등록(양피지 + 도장) · 취소(양피지 걷기) · 구매(금화 + 종) ('AuctionRegisterPresenter' · 'AuctionMyListingPresenter' · 'AuctionSearchPresenter')
+    // 경매 — 등록(양피지 + 도장) · 취소(양피지 걷기) · 구매(금화 + 종) ('AuctionRegisterPresenter' · 'AuctionMyListingPresenter' · 'AuctionSearchPresenter'). 구매음은 상점도 쓴다('ShopPresenter')
     public static AudioClip? AuctionRegister => SoundCatalog.Of("auction_register");
     public static AudioClip? AuctionCancel   => SoundCatalog.Of("auction_cancel");
     public static AudioClip? AuctionBuy      => SoundCatalog.Of("auction_buy");
 
-    private const int CoinVariants = 3;
+    // 레이드 전투 ('RaidBattlePresenter') — 채취 타격과 달리 화면에 전투 하나뿐이라 때리는 소리까지 낸다(2026-12-14 사용자)
+    //   시작 북 · 아군 타격(세 벌) · 보스 타격 · 스킬 예고 · 물약 · 쓰러짐(아군 · 보스) · 승리 · 패배
+    public static AudioClip? RaidStart    => SoundCatalog.Of("raid_start");
+    public static AudioClip? RaidHit      => Pick("raid_hit", RaidHitVariants);
+    public static AudioClip? RaidBossHit  => SoundCatalog.Of("raid_boss_hit");
+    public static AudioClip? RaidSkill    => SoundCatalog.Of("raid_skill");
+    public static AudioClip? RaidHeal     => SoundCatalog.Of("raid_heal");
+    public static AudioClip? RaidAllyDown => SoundCatalog.Of("raid_ally_down");
+    public static AudioClip? RaidBossDown => SoundCatalog.Of("raid_boss_down");
+    public static AudioClip? RaidVictory  => SoundCatalog.Of("raid_victory");
+    public static AudioClip? RaidDefeat   => SoundCatalog.Of("raid_defeat");
+
+    private const int CoinVariants    = 3;
+    private const int RaidHitVariants = 3;
 
     // '<키>_1' ~ '<키>_n' 중 하나 — 몇 벌이 빠져 있어도 있는 것으로 돌아간다
     private static AudioClip? Pick(string key, int count)

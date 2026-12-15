@@ -35,10 +35,8 @@
 
 | ID | 제목 | 담당 | 상태 | 우선순위 | 목표 |
 |----|------|------|------|----------|------|
-| [T-238](T-238-스팀빌드EC2접속확인.md) | 클라 — **스팀 빌드로 서울 EC2 접속 확인** · 시험 AppID 480 · 스팀 계정 로그인과 게임 진입 · [이슈 #200](https://github.com/JeongTaeWoong99/Windows_simulator/issues/200) | 태웅 | New | 높음 | 261219 |
 | [T-210](T-210-스팀파트너가입앱등록.md) | 배포 — **스팀 파트너 가입 · 앱 등록** · 개인 명의 · 서류 → $100 → 은행·세금·신원 → AppID · Web API 키(T-207) · $100 결제·세금 제출 ✅ · **신원 확인 대기(최대 45영업일)** · 대기 중 여권 · 480 연동 · [이슈 #144](https://github.com/JeongTaeWoong99/Windows_simulator/issues/144) | 태웅 | In Progress | 높음 | 261219 |
 | [T-209](T-209-테마상자열기보상.md) | 기획·데이터 — **테마 상자 열기 보상** ✅ 확정 2026-12-03 · 상자 1개 = 판정 10번어치 · 판정당 2% · 칸 비율 장비 32.66 · 캐릭터 16.33 · 자원 20 · 골드 20 · 소모품 10.21 · 아티팩트 0.8(%) · [PR #173](https://github.com/JeongTaeWoong99/Windows_simulator/pull/173) · 클라 상자 열기 실측 ✅ 2026-12-13 · [이슈 #149](https://github.com/JeongTaeWoong99/Windows_simulator/issues/149) | 진우 | Resolve | 높음 | 261219 |
-| [T-218](T-218-클라레이드.md) | 클라 — **레이드 화면 4개 · 전투 기록 재생** · 보스 5종 그림 · 잠긴 보스 미리 보기 · 물약 · 도감 레이드 줄 ✅ · 남은 것: 태웅 눈 확인 → [이슈 #136](https://github.com/JeongTaeWoong99/Windows_simulator/issues/136) · [#189](https://github.com/JeongTaeWoong99/Windows_simulator/issues/189) 닫기 | 태웅 | Resolve | 높음 | 261219 |
 | [T-207](T-207-스팀로그인인증.md) | 서버 — **스팀 로그인 인증** · Web API 티켓 검증 · 스팀에서 실행하면 바로 게임 · AppID($100)는 출시 준비 때 · 그전엔 480·개발용 로그인 · [이슈 #144](https://github.com/JeongTaeWoong99/Windows_simulator/issues/144) | 진우 | In Progress | 보통 | 261219 |
 | [T-183](T-183-거점건물특성트리개편.md) | 기획·서버 — **거점 개편** · 분류별 건물 5개 · 업그레이드 자원+골드 · 건물별 특성 트리(Lv1당 1점 · 앞 노드 다 찍어야 다음) · 계정 레벨 = 건물 레벨 상한(최대 150) · [목업](../GameDesign/design/ui/거점목업.html) · [이슈 #75](https://github.com/JeongTaeWoong99/Windows_simulator/issues/75) · 빈 트리 3채 [#201](https://github.com/JeongTaeWoong99/Windows_simulator/issues/201) | 진우 | In Progress | 높음 | 261219 |
 | [T-108](T-108-레벨형특성산출량.md) | 특성을 **레벨형**으로 · **산출량** 특성 신설(공통 · 산업별) — 포인트는 계정 레벨마다 1점 · 마일스톤 역산에서 나옴 | 진우 | In Progress | 높음 | 261219 |
@@ -58,14 +56,10 @@
 | [T-076](T-076-성장재료소비처.md) | 기획 — 자원·캐릭터·장비를 성장 재료로 쓸지 (중복 개체의 출구) — ✅ 캐릭터 = **응축 ★** · 장비 = **분해 → 재료** (2026-10-07) · 남은 것: 자원 먹이기 · A안(산업 자원 → 장비 강화) 판단 — [T-125](archive/T-125-산업특성화.md) ✅ 끝남 · [이슈 #42](https://github.com/JeongTaeWoong99/Windows_simulator/issues/42) · 콘텐츠 점검 [#203](https://github.com/JeongTaeWoong99/Windows_simulator/issues/203) | 진우 | In Progress | 보통 | 261219 |
 | [T-150](T-150-발굴유물감정기획.md) | 기획 — **유적 발굴 고유 콘텐츠** · 미감정 유물 → 골드로 감정 → 보상 · 낮은 확률로 아티팩트(보유 = 계정 영구 효과) · 서버 구현까지 끝 | 진우 | In Progress | 보통 | 261219 |
 | [T-216](T-216-나침반2종정리.md) | 데이터·서버 — **나침반 2종 정리** · 1개 = 판정 1번 · 은빛 나침반 삭제 → 황금으로(마이그레이션 0018) · [PR #172](https://github.com/JeongTaeWoong99/Windows_simulator/pull/172) · 클라 실측 ✅ 2026-12-13(T-212) · [이슈 #168](https://github.com/JeongTaeWoong99/Windows_simulator/issues/168) | 진우 | Resolve | 보통 | 261219 |
-| [T-235](T-235-캐릭터픽셀굵기.md) | 아트 — **캐릭터 픽셀 굵기 맞추기** · 골렘 4종 · 뿔쥐 · 동굴 박쥐 · 가시 슬라임 · 전사 · 흑기사 · 백기사 · 그림자 마법사 11종 ✅ (점 크기 1.6~3.15 → 0.80~1.05) · 남은 것: 태웅 눈 확인 | 태웅 | Resolve | 보통 | 261219 |
-| [T-237](T-237-자원아이콘채우기.md) | 아트 — **자원 아이콘 빈칸 채우기** · 없던 42개 새로 · 이름 바뀐 127건 다시 판정 ✅ · 119 크레딧 · 남은 것: 태웅 눈 확인 | 태웅 | Resolve | 보통 | 261219 |
 | [T-228](T-228-공용스킬구조.md) | 서버 — 공용 스킬 구조 (보스·캐릭터 대칭 전투원 · 흡혈 패시브 · Skill.xlsx) | 진우 | Resolve | 높음 | 261219 |
 | [T-229](T-229-갱도박쥐군주추가.md) | 데이터 — 레이드 갱도 박쥐 군주 Lv40 (흡혈 패시브 · 채굴 산출량 아티팩트) | 진우 | Resolve | 보통 | 261219 |
 | [T-231](T-231-두더지군주추가.md) | 데이터 — 레이드 황금 탐욕의 두더지 군주 Lv50 (맨 뒤 기습 스킬 · 채굴 작업속도 아티팩트) | 진우 | Resolve | 보통 | 261219 |
 | [T-232](T-232-데이터생성봇.md) | 인프라 — 엑셀 생성물은 main 봇이 생성 · PR에서 빼기 (바이너리 머지 충돌 제거) | 진우 | Resolve | 높음 | 261219 |
-| [T-233](T-233-캐릭터아티팩트.md) | 기획·서버 — 캐릭터 아티팩트 (테마 상자에서 캐릭터가 나올 때 함께) · 아이콘 15장 ✅([#192](https://github.com/JeongTaeWoong99/Windows_simulator/issues/192)) | 진우 | Resolve | 보통 | 261219 |
-| [T-239](T-239-클라버전표시.md) | 클라 — 클라 버전 표기 · 빌드마다 버전 넣기 · 화면 하단 표시 | 태웅 | New | 보통 | 261219 |
 | [T-240](T-240-레이드보스체력상향.md) | 데이터 — 레이드 보스 재조정 · 기준에 레벨대 장비 포함 · 소나무 정령 공격 8 → 35 (#202) | 진우 | Resolve | 보통 | 261219 |
 
 ### ⏸ 남이 먼저 해야 한다
@@ -74,7 +68,6 @@
 
 | ID | 제목 | 담당 | 상태 | **무엇을 기다리나** | 우선순위 |
 |----|------|------|------|--------------------|----------|
-| [T-211](T-211-스팀로그인클라연동.md) | 클라 — **스팀 로그인 연동** · 에디터 Id 유지 · 빌드는 로그인 화면 없이 바로 게임 · 실행 경로별 환경 표 · 에디터 시험 환경 ✅ (480 실측 2026-11-23) · [이슈 #152](https://github.com/JeongTaeWoong99/Windows_simulator/issues/152) · [#144](https://github.com/JeongTaeWoong99/Windows_simulator/issues/144) | 태웅 | In Progress | AppID(T-210) · 원격 서버 Web API 키(빌드 실측) | 높음 |
 | [T-214](T-214-스팀업적.md) | 클라 — **스팀 업적** · 구조 ✅ `SteamAchievementManager.Unlock` · 480 걸기·되돌리기 에디터 ✅ · 남은 것: 목록(기획) · 판정 위치 · 빌드 시험 | 태웅 | In Progress | 업적 목록(기획) · 등록은 AppID(T-210) | 보통 |
 
 ### 🎨 뒤로 미뤘다
@@ -87,7 +80,7 @@
 > 지금은 비어 있다. 🎨만 남은 **클라** 일감(T-031·T-015·T-052·T-039)은 [`art/`](art/README.md)로, T-051은 [`later/`](later/README.md)로 옮겼다(2026-09-28).
 > 나머지 🎨는 항목 하나로 다른 일감 안에 산다 — 지금은 없다(T-033 연출 2026-10-09 끝).
 
-> 끝난 일감 196건은 [`archive/README.md`](archive/README.md)에 있다.
+> 끝난 일감 204건은 [`archive/README.md`](archive/README.md)에 있다.
 
 ---
 
