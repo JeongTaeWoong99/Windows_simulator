@@ -10,7 +10,7 @@ public static class AuctionRules
 {
     public static TimeSpan ListingDuration => TimeSpan.FromHours(Constants.AuctionListingHours);
 
-    /// <summary>판매 중 매물 상한 — 1인 등록 건수 제한(시세 조작 대응).</summary>
+    /// <summary>판매 중 매물 상한의 기본값 — 1인 등록 건수 제한(시세 조작 대응). 유저별 상한은 상회 노드를 더한 <c>User.MaxActiveListings</c>.</summary>
     public static int MaxActiveListings => (int)Constants.AuctionMaxActiveListings;
 
     // 단가 상한(1조)과 한 번에 올리는 수량 상한(9,999개) — 둘이 한 쌍이다.
