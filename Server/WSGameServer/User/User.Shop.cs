@@ -125,7 +125,8 @@ public partial class User
     }
 
     /// <summary>즉시 판매 대금에 골드 부스트를 얹는다(T-241). 거래소 판매에는 붙지 않는다 — 유저 간 이동이라 골드가 새로 생긴다.</summary>
-    public long ApplySellBoost(long gold) => gold * (1000 + GetBoostEffect(UserTraitEffect.BoostGoldAdd)) / 1000;
+    public long ApplySellBoost(long gold)
+        => gold * (1000 + GetBoostEffect(UserTraitEffect.BoostGoldAdd) + GetTraitEffect(UserTraitEffect.SellPriceAdd)) / 1000;
 
     /// <summary>즉시 판매가 — 아이템 판매(ShopService)와 같은 비율이다.</summary>
     private static long SellPrice(int basePrice)

@@ -33,7 +33,8 @@ public static class AuctionRules
         => unitPrice >= MinUnitPrice(basePrice) && unitPrice <= MaxUnitPrice;
 
     /// <summary>등록비. 최소 1 — 0이면 등록·취소 반복이 공짜가 된다.</summary>
-    public static long ListingFee(long totalPrice) => Math.Max(1, totalPrice * ListingFeePermille / 1000);
+    public static long ListingFee(long totalPrice, int discountPermille = 0)
+        => Math.Max(1, totalPrice * Math.Max(0, ListingFeePermille - discountPermille) / 1000);
 
     /// <summary>판매 수수료. 판매자 대금에서 뺀다.</summary>
     public static long SaleFee(long totalPrice) => totalPrice * SaleFeePermille / 1000;

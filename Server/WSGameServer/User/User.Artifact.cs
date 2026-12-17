@@ -280,9 +280,14 @@ public partial class User
         return sum;
     }
 
-    /// <summary>감정 1회 비용. 아티팩트 할인을 붙이고 50%에서 자른다.</summary>
+    /// <summary>감정 1회 비용. 아티팩트와 감정소 노드(T-249) 할인을 더해 붙이고 50%에서 자른다.</summary>
     public long GetAppraiseCost(long baseCost)
-        => DiscountAppraiseCost(baseCost, GetArtifactEffect(UserTraitEffect.AppraiseCostDiscount, IndustryType.None));
+        => DiscountAppraiseCost(baseCost, GetArtifactEffect(UserTraitEffect.AppraiseCostDiscount, IndustryType.None)
+                                          + GetTraitEffect(UserTraitEffect.AppraiseCostDiscount));
+
+    /// <summary>발굴 유물 확률 가산(천분율) — 아티팩트 + 감정소 유물 발견 노드(T-249).</summary>
+    public int RelicChanceAddPermille
+        => GetArtifactEffect(UserTraitEffect.RelicChanceAdd, IndustryType.None) + GetTraitEffect(UserTraitEffect.RelicChanceAdd);
 
     /// <summary>할인(천분율)을 붙인 감정 비용. 할인은 <see cref="MaxAppraiseDiscountPermille"/>에서 자르고, 소수는 버린다.</summary>
     public static long DiscountAppraiseCost(long baseCost, int discountPermille)
