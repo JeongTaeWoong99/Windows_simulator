@@ -24,6 +24,9 @@ public partial class User
 
     public int ActiveListingCount => _activeListings;
 
+    /// <summary>판매 중 매물 상한 = 기본값 + 상회 매물 칸 노드(T-243).</summary>
+    public int MaxActiveListings => AuctionRules.MaxActiveListings + GetTraitEffect(UserTraitEffect.AuctionListingAdd);
+
     private void LoadAuctionState() => PostDBTask(new LoadAuctionStateRepository(this));
 
     public void OnAuctionStateLoaded(int activeListings) => _activeListings = activeListings;
@@ -42,7 +45,7 @@ public partial class User
             return;
         }
 
-        if (_activeListings >= AuctionRules.MaxActiveListings)
+        if (_activeListings >= MaxActiveListings)
         {
             Reject(EResultCode.AuctionListingLimit);
             return;

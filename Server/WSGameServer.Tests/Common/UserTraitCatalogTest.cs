@@ -24,15 +24,16 @@ public class UserTraitCatalogTest
     }
 
     [Fact]
-    public void 실데이터는_건물_5채_작업장_노드_16개_숙소_노드_4개_관리소_노드_8개이고_산업마다_개척이_하나다()
+    public void 실데이터는_건물_5채_작업장_노드_16개_숙소_노드_4개_관리소_노드_8개_상회_노드_1개이고_산업마다_개척이_하나다()
     {
         var catalog = new UserTraitCatalog();
 
         catalog.LoadAll();
 
-        catalog.Count.ShouldBe(28);
+        catalog.Count.ShouldBe(29);
         catalog.Buildings.Count().ShouldBe(5);
         catalog.NodesOf(TestBuildings.Workshop).Count.ShouldBe(16);
+        catalog.NodesOf(3).Count.ShouldBe(1);   // 상회 — 매물 칸 (T-243)
         catalog.NodesOf(4).Count.ShouldBe(4);   // 숙소 — 경험치 · 레이드 체력·공격력 · 물약 주머니 (T-224) · 물약 사용 기준 (T-221)
         catalog.NodesOf(TestBuildings.Office).Count.ShouldBe(8);   // 관리소 — 칸 3 · 레이드 티켓 · 부스트 4 (T-241)
         foreach (var industry in new[] { IndustryType.Farming, IndustryType.Excavation, IndustryType.Mining, IndustryType.Logging, IndustryType.Hunting })
