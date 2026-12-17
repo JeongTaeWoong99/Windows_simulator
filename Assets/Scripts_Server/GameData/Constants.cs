@@ -108,5 +108,14 @@ namespace GameData
 
         /// <summary>레이드 물약 자동 사용 기준(‰) — 맞은 뒤 체력이 최대 체력의 이 비율 이하면 마신다 · 숙소·아티팩트가 더한다 (T-221)</summary>
         public static long RaidPotionThresholdPermille => GameTable.ConstantsTable["RaidPotionThresholdPermille"].Value;
+
+        /// <summary>액티브 부스트 하루 사용 횟수 — 관리소 부스트 4종이 함께 쓴다 · 한국시간 00시 리셋 (T-241)</summary>
+        public static long ActiveBoostDailyUses => GameTable.ConstantsTable["ActiveBoostDailyUses"].Value;
+
+        /// <summary>액티브 부스트 1회 지속(분) (T-241)</summary>
+        public static long ActiveBoostDurationMinutes => GameTable.ConstantsTable["ActiveBoostDurationMinutes"].Value;
+
+        /// <summary>레이드 티켓 매일 충전 상한(장) — 관리소 노드가 더한다 (T-241)</summary>
+        public static long RaidTicketBaseCap => GameTable.ConstantsTable["RaidTicketBaseCap"].Value;
     }
 }

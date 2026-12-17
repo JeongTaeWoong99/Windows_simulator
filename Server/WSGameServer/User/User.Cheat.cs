@@ -114,7 +114,7 @@ public partial class User
         // 뽑기와 같은 칸 검사 — 넘기면 클라 격자에 칸이 없어 보이지 않는다(#40).
         if (!HasStorageFor(new[] { ((int)itemTid, (int)count) }, characterCount: 0, equipCount: 0))
         {
-            return (EResultCode.StorageFull, $"창고가 가득 참 (자원 {ItemSlotsUsed}/{StorageCapacity})");
+            return (EResultCode.StorageFull, $"창고가 가득 참 (자원 {ItemSlotsUsed}/{StorageCapacityOf(EStorageTab.Resource)})");
         }
 
         AddItem((int)itemTid, (int)count);
@@ -135,7 +135,7 @@ public partial class User
 
         if (!HasStorageFor(Array.Empty<(int, int)>(), characterCount: (int)count, equipCount: 0))
         {
-            return (EResultCode.StorageFull, $"창고가 가득 참 (캐릭터 {CharacterSlotsUsed}/{StorageCapacity})");
+            return (EResultCode.StorageFull, $"창고가 가득 참 (캐릭터 {CharacterSlotsUsed}/{StorageCapacityOf(EStorageTab.Character)})");
         }
 
         // 가챠와 같은 지급 경로 — 개체 PK 발급 후 목록 재전송까지 동일하다.
@@ -149,7 +149,7 @@ public partial class User
     {
         var tids        = GameTable.CharacterTable.All.Select(r => r.CharacterTID).ToList();
         var toWarehouse = tids.Take(Math.Max(0, WarehouseCapacity - WarehouseCharacterSlotsUsed)).ToList();
-        var toInventory = tids.Skip(toWarehouse.Count).Take(Math.Max(0, StorageCapacity - CharacterSlotsUsed)).ToList();
+        var toInventory = tids.Skip(toWarehouse.Count).Take(Math.Max(0, StorageCapacityOf(EStorageTab.Character) - CharacterSlotsUsed)).ToList();
         var toMail      = tids.Skip(toWarehouse.Count + toInventory.Count).ToList();
 
         if (toWarehouse.Count > 0)
@@ -430,7 +430,7 @@ public partial class User
 
         if (!HasStorageFor(Array.Empty<(int, int)>(), characterCount: 0, equipCount: 1))
         {
-            return (EResultCode.StorageFull, $"창고가 가득 참 (장비 {EquipSlotsUsed}/{StorageCapacity})");
+            return (EResultCode.StorageFull, $"창고가 가득 참 (장비 {EquipSlotsUsed}/{StorageCapacityOf(EStorageTab.Equip)})");
         }
 
         // 앞으로 생길 획득 경로와 같은 지급 함수 — PK 발급 후 S_EquipSyncResponse까지 동일하다.
