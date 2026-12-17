@@ -42,6 +42,8 @@ public partial class User
     /// </summary>
     private void LoadPlayerData(PlayerLoginData data, DateTime startedAt)
     {
+        // 관리소 칸 노드가 인벤토리 칸 수의 근거라 인벤토리보다 먼저 적재한다(T-241).
+        LoadTraits(data.TraitRows ?? new List<UserTraitRow>());
         LoadInventory(data.InventoryRows);
         LoadItemLocks(data.ItemLockRows ?? new List<UserItemLockRow>());
         LoadCurrency(data.Currency);
@@ -56,7 +58,7 @@ public partial class User
         // 열린 해금이 곧 열린 칸의 근거라 슬롯보다 먼저 적재한다 — 잠긴 칸의 배치 행을 걸러야 한다.
         LoadUnlocks(data.UnlockRows);
         _raid = data.Raid;
-        LoadTraits(data.TraitRows ?? new List<UserTraitRow>());
+        LoadActiveBoost(data.Boost, startedAt);
         LoadBuildings(data.BuildingRows ?? new List<UserBuildingRow>());
 
         // 아티팩트도 특성처럼 슬롯 속도의 근거라 슬롯 앞에 적재한다.

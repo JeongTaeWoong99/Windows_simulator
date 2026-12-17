@@ -5,8 +5,21 @@ namespace WSGameServer;
 
 public partial class User
 {
-    /// <summary>창고 탭마다의 칸 수(자원·캐릭터·장비 각각) — Constants.xlsx. 클라 칸 프레임 수와 같아야 한다.</summary>
+    /// <summary>인벤토리 탭마다의 기본 칸 수(자원·캐릭터·장비 각각) — Constants.xlsx. 관리소 칸 노드가 더한다(T-241).</summary>
     public static int StorageCapacity => (int)Constants.StorageCapacity;
+
+    /// <summary>인벤토리 탭의 칸 수 — 기본 + 관리소 칸 노드(T-241). 장비 탭은 아티팩트와 한 격자다.</summary>
+    public int StorageCapacityOf(EStorageTab tab) => StorageCapacity + GetTraitEffect(SlotEffectOf(tab));
+
+    // 칸 노드를 다 찍었을 때의 칸 수 — 노드가 내려가도 이 안의 물건은 제자리에 둔다.
+    private int MaxStorageCapacityOf(EStorageTab tab) => StorageCapacity + GetMaxTraitEffect(SlotEffectOf(tab));
+
+    private static UserTraitEffect SlotEffectOf(EStorageTab tab) => tab switch
+    {
+        EStorageTab.Resource  => UserTraitEffect.ResourceSlotAdd,
+        EStorageTab.Character => UserTraitEffect.CharacterSlotAdd,
+        _                     => UserTraitEffect.EquipSlotAdd,
+    };
 
     // DB가 PK를 발급(또는 우편 잠금 해제)하기 전의 캐릭터 칸. 세지 않으면 응답 전 연속 뽑기가 한도와 칸을 지나친다.
     private readonly HashSet<int> _pendingCharacterSlots = new();
@@ -35,8 +48,8 @@ public partial class User
         IReadOnlyDictionary<int, int>? consumed = null)
     {
         return ItemsFit(items, consumed) &&
-               CharacterSlotsUsed + characterCount <= StorageCapacity &&
-               EquipSlotsUsed + equipCount <= StorageCapacity;
+               CharacterSlotsUsed + characterCount <= StorageCapacityOf(EStorageTab.Character) &&
+               EquipSlotsUsed + equipCount <= StorageCapacityOf(EStorageTab.Equip);
     }
 
     // 창고 사본도 함께 쓴다 — 지급이 창고의 같은 자원 칸부터 채우므로(T-175) 그 몫은 인벤토리 칸을 쓰지 않는다.

@@ -133,6 +133,8 @@ namespace MikaProtocol
         S_RaidSavePartyResponse = 104,
         C_RaidChallengeRequest = 105,
         S_RaidChallengeResponse = 106,
+        C_ActiveBoostUseRequest = 107,
+        S_ActiveBoostResponse = 108,
     }
 
     [MemoryPackable, Packet(PacketId.C_EchoRequest)]
@@ -1094,6 +1096,7 @@ namespace MikaProtocol
         public bool               Unlocked           { get; set; }
         public int                TicketCount        { get; set; }
         public long               NextRechargeUnixMs { get; set; }  // 다음 충전 시각, 한국 자정
+        public int                TicketCap          { get; set; }  // 매일 충전 상한 = 기본 + 관리소 노드 (T-241)
         public List<long>         PartyCharacterIds  { get; set; } = new();
         public List<RaidBossInfo> Bosses             { get; set; } = new();
     }
@@ -1136,5 +1139,23 @@ namespace MikaProtocol
         public int                      RewardBoxItemTID    { get; set; }  // 0이면 상자 지급 없음
         public bool                     StoredInMail        { get; set; }
         public List<RaidPotionUseInfo>  PotionUses          { get; set; } = new();  // 물약 사용 기록 (T-221)
+    }
+
+    /// <summary>관리소 액티브 부스트를 켠다(T-241). 4종이 하루 횟수를 함께 쓰고 한 번에 하나만 켜진다.</summary>
+    [MemoryPackable, Packet(PacketId.C_ActiveBoostUseRequest)]
+    public partial class C_ActiveBoostUseRequest : IPacket
+    {
+        public int UserTraitTID { get; set; }  // 부스트 노드 (505~508)
+    }
+
+    /// <summary>부스트 상태 — 로그인 직후 · 켤 때 · 끝날 때 보낸다. 거절이면 Result만 의미가 있고 나머지는 지금 상태다.</summary>
+    [MemoryPackable, Packet(PacketId.S_ActiveBoostResponse)]
+    public partial class S_ActiveBoostResponse : IPacket
+    {
+        public EResultCode Result            { get; set; }
+        public int         ActiveTraitTID    { get; set; }  // 켜져 있는 부스트 노드, 0이면 없음
+        public long        ActiveUntilUnixMs { get; set; }  // 켜진 부스트가 끝나는 시각, 없으면 0
+        public int         RemainingUses     { get; set; }  // 오늘 남은 횟수
+        public long        NextResetUnixMs   { get; set; }  // 횟수가 돌아오는 시각, 한국 자정
     }
 }

@@ -148,6 +148,15 @@ public partial class User
     /// <returns>정산된 슬롯 수.</returns>
     public int SettleWorkStation(DateTime now, bool notify = true)
     {
+        var settled = SettleSlots(now, notify);
+
+        // 끝난 부스트는 정산 뒤에 내린다 — 끝나기 전까지의 구간은 부스트로 센다(소모품 버프와 같다).
+        ExpireBoostIfDue(now, notify);
+        return settled;
+    }
+
+    private int SettleSlots(DateTime now, bool notify)
+    {
         var harvests = WorkStation.Settle(now, _dropTables);
         if (harvests.Count == 0)
         {
@@ -176,7 +185,8 @@ public partial class User
                 speedChanged |= GetSlotBuffSpeedAdd(rolledSlot) != speedBefore;
 
                 // 산출량 — 자원에만 붙는다. 상자를 얹기 전에 곱해야 상자가 늘지 않는다(T-108).
-                var yieldAdd  = GetTraitYieldAdd(rolledSlot.Industry) + GetArtifactEffect(UserTraitEffect.YieldAdd, rolledSlot.Industry);
+                var yieldAdd  = GetTraitYieldAdd(rolledSlot.Industry) + GetArtifactEffect(UserTraitEffect.YieldAdd, rolledSlot.Industry)
+                                + GetBoostEffect(UserTraitEffect.BoostYieldAdd);
                 var yieldBuff = SlotBuffAddsPerJudge(applied, harvest.JudgeCount, effect => effect == ItemUseEffect.SlotYield);
                 if (yieldAdd > 0 || yieldBuff.Any(add => add > 0))
                 {
@@ -213,7 +223,8 @@ public partial class User
                 TryGetCharacter(slot.CharacterId, out var worker))
             {
                 var baseExp = (long)harvest.JudgeCount * ResolveExpPerJudge(slot.Industry, slot.IndustryLevel);
-                var gained  = baseExp * (1000 + GetEquipExpAdd(slot.CharacterId) + GetTraitEffect(UserTraitEffect.CharacterExpAdd)) / 1000;
+                var gained  = baseExp * (1000 + GetEquipExpAdd(slot.CharacterId) + GetTraitEffect(UserTraitEffect.CharacterExpAdd)
+                                         + GetBoostEffect(UserTraitEffect.BoostExpAdd)) / 1000;
 
                 leveledUp |= GrantCharacterExp(worker, (int)gained, notify);
             }
@@ -449,7 +460,8 @@ public partial class User
             BaseWorkSpeed:       character.GetBaseWorkSpeed(slot.Industry),
             LevelAddPermille:    GetLevelSpeedAdd(slot.CharacterId),
             // 아티팩트(T-150)는 특성(건물 노드)과 같은 자리 — 계정에 붙는 가산이다
-            TraitAddPermille:    GetTraitSpeedAdd(slot.Industry) + GetArtifactEffect(UserTraitEffect.SpeedAdd, slot.Industry),
+            TraitAddPermille:    GetTraitSpeedAdd(slot.Industry) + GetArtifactEffect(UserTraitEffect.SpeedAdd, slot.Industry)
+                                 + GetBoostEffect(UserTraitEffect.BoostSpeedAdd),
             EquipAddPermille:    GetEquipSpeedAdd(slot.CharacterId, slot.Industry),
             StarAddPermille:     GetStarSpeedAdd(slot.CharacterId),
             GatherSpeedPermille: _gatherSpeed.Permille,

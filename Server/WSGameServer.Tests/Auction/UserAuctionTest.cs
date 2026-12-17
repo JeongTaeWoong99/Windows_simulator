@@ -203,9 +203,9 @@ public class UserAuctionTest
     [InlineData(10, 30)]
     public void 상회_매물_칸_노드만큼_판매중_상한이_는다(int level, int max)
     {
-        // 엑셀 501 매물 칸 = 레벨당 +1 · 기본 상한 20 (T-243).
+        // 엑셀 601 매물 칸 = 레벨당 +1 · 기본 상한 20 (T-243).
         var (user, _) = NewUser();
-        user.LoadTraits(level == 0 ? new List<UserTraitRow>() : new List<UserTraitRow> { new() { user_trait_tid = 501, level = level } });
+        user.LoadTraits(level == 0 ? new List<UserTraitRow>() : new List<UserTraitRow> { new() { user_trait_tid = 601, level = level } });
 
         user.MaxActiveListings.ShouldBe(max);
     }
@@ -214,7 +214,7 @@ public class UserAuctionTest
     public void 매물_칸_노드가_있으면_기본_상한을_넘겨_등록하고_늘어난_상한에서_거절한다()
     {
         var (user, b) = NewUser();
-        user.LoadTraits(new List<UserTraitRow> { new() { user_trait_tid = 501, level = 2 } });
+        user.LoadTraits(new List<UserTraitRow> { new() { user_trait_tid = 601, level = 2 } });
 
         user.OnAuctionStateLoaded(20);
         user.TryRegisterAuction(EAuctionKind.Item, Carp, 1, 0, 10, Now);

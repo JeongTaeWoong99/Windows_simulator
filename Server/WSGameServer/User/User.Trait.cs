@@ -88,7 +88,7 @@ public partial class User
         }
 
         // 속도·산출량·경험치는 판정에 붙는다 — 레벨을 바꾸기 전에 정산해야 이전 구간에 소급되지 않는다.
-        if (trait.EffectType is UserTraitEffect.SpeedAdd or UserTraitEffect.YieldAdd or UserTraitEffect.CharacterExpAdd)
+        if (IsSettledEffect(trait.EffectType))
         {
             SettleWorkStation(now);
         }
@@ -97,7 +97,7 @@ public partial class User
         PostDBTask(new SaveUserTraitRepository(this, userTraitTid, next));
         ServerLog.Info("특성", $"Lv{next} Uid={Uid} UserTraitTID={userTraitTid}");
 
-        if (trait.EffectType == UserTraitEffect.SpeedAdd)
+        if (trait.EffectType is UserTraitEffect.SpeedAdd or UserTraitEffect.BoostSpeedAdd)
         {
             RefreshWorkStationSpeed(now);
         }
@@ -121,7 +121,7 @@ public partial class User
             .ToList();
 
         // 정상 경로(TryLearnTrait)와 같다 — 레벨을 바꾸기 전에 정산해야 이전 구간에 소급되지 않는다.
-        if (changes.Any(c => c.Trait.EffectType is UserTraitEffect.SpeedAdd or UserTraitEffect.YieldAdd or UserTraitEffect.CharacterExpAdd))
+        if (changes.Any(c => IsSettledEffect(c.Trait.EffectType)))
         {
             SettleWorkStation(now);
         }
@@ -141,7 +141,7 @@ public partial class User
             ServerLog.Info("특성", $"{reason} Lv{next} Uid={Uid} UserTraitTID={trait.UserTraitTID}");
         }
 
-        if (changes.Any(c => c.Trait.EffectType == UserTraitEffect.SpeedAdd))
+        if (changes.Any(c => c.Trait.EffectType is UserTraitEffect.SpeedAdd or UserTraitEffect.BoostSpeedAdd))
         {
             ApplyWorkStationSpeed(notify: true);
         }
@@ -166,6 +166,15 @@ public partial class User
 
     /// <summary>숙소 물약 주머니 — 한 전투 최대 물약 사용 횟수에 더하는 개수(T-224). 물약(T-221)이 이 값을 읽는다.</summary>
     public int RaidPotionCapBonus => GetTraitEffect(UserTraitEffect.RaidPotionCapAdd);
+
+    // 판정에 붙는 효과 — 레벨을 바꾸기 전에 정산해야 이전 구간에 소급되지 않는다. 부스트는 켜져 있을 때만 붙는다.
+    private static bool IsSettledEffect(UserTraitEffect effect)
+        => effect is UserTraitEffect.SpeedAdd or UserTraitEffect.YieldAdd or UserTraitEffect.CharacterExpAdd
+                  or UserTraitEffect.BoostSpeedAdd or UserTraitEffect.BoostYieldAdd or UserTraitEffect.BoostExpAdd;
+
+    /// <summary>그 효과의 노드를 모두 최대 레벨까지 찍었을 때의 합.</summary>
+    private int GetMaxTraitEffect(UserTraitEffect effect)
+        => _traitCatalog.OfEffect(effect).Sum(trait => TraitEffectAt(trait, trait.MaxLevel));
 
     private int SumTraitEffect(IReadOnlyList<UserTraitTableRow> traits, IndustryType industry)
     {
