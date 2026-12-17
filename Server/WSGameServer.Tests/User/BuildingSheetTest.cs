@@ -47,7 +47,7 @@ public class BuildingSheetTest
     }
 
     [Fact]
-    public void 십_레벨마다_그_레벨_이하_가장_높은_보스_재료를_10개부터_관문마다_10개씩_50개까지_요구한다()
+    public void 십_레벨마다_그_레벨_이하_가장_높은_보스_재료를_10개부터_관문마다_10개씩_늘려_요구한다()
     {
         var bosses = GameTable.RaidBossTable.All.OrderBy(b => b.Level).ToList();
         var materials = bosses.Select(b => b.RewardMaterialTID).ToHashSet();
@@ -61,10 +61,10 @@ public class BuildingSheetTest
                 continue;
             }
 
-            // 보스가 처음 걸리는 관문에서 10개 · 관문마다 10개씩 늘어 50개에서 멈춘다
+            // 보스가 처음 걸리는 관문에서 10개 · 관문마다 10개씩 는다(상한 없음 — 2026-12-18 사용자 결정)
             var boss      = bosses.Last(b => b.Level <= row.Level);
             var firstGate = Math.Max(10, (boss.Level + 9) / 10 * 10);
-            var count     = Math.Min(10 * ((row.Level - firstGate) / 10 + 1), 50);
+            var count     = 10 * ((row.Level - firstGate) / 10 + 1);
             string.Join(",", bossCosts).ShouldBe($"{boss.RewardMaterialTID}x{count}", $"건물 {row.BuildingTID} Lv{row.Level}");
         }
     }
