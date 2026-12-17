@@ -25,3 +25,5 @@
 | [T-012](T-012-슬롯증가곡선.md) | 슬롯 해금 — 경매장 계정 Lv30 서버 ✅([PR #170](https://github.com/JeongTaeWoong99/Windows_simulator/pull/170)) · 남은 것: 스팀 거래 최소 계정 레벨 · 클라 개방 조건 표시 · 경제 검토 | 진우 | 미정 | 수치 정하기 (2026-10-13) |
 | [T-016](T-016-산업레벨해금조건.md) | 산업 레벨 해금 — 남은 것: 요구치 `M` 확정(테스트값 5·15·30·50) | 진우 | 미정 | 수치 정하기 (2026-10-13) |
 | [T-018](T-018-BasePrice.md) | `BasePrice` 값 확정 — 레벨 배율 · 가챠 되팔기 검산 | 진우 | 미정 | 수치 정하기 (2026-10-13 · [#42](https://github.com/JeongTaeWoong99/Windows_simulator/issues/42) 닫음) |
+| [T-250](T-250-채취아티팩트확률.md) | 채취 아티팩트(29~33) 확률 · Lv2 이상 행 — #203 5번 | 진우 | 미정 | 사용자 결정 — 나중 (2026-12-17 · [#203](https://github.com/JeongTaeWoong99/Windows_simulator/issues/203)) |
+| [T-251](T-251-빈데이터채우기.md) | 캐릭터 스킬 · 툴팁 · 시험 데이터 정리 — #203 6 · 7 · 8번 | 진우 | 미정 | 급하지 않은 빈 데이터 (2026-12-17 · [#203](https://github.com/JeongTaeWoong99/Windows_simulator/issues/203)) |
