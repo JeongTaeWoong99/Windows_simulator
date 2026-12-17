@@ -10905,6 +10905,31 @@
     "EN": "Gold Boost"
   },
   {
+    "Key": "UserTrait.601.Name",
+    "KR": "매물 칸",
+    "EN": "Listing Slots"
+  },
+  {
+    "Key": "UserTrait.602.Name",
+    "KR": "판매가 +",
+    "EN": "Sell Price +"
+  },
+  {
+    "Key": "UserTrait.603.Name",
+    "KR": "등록비 할인",
+    "EN": "Listing Fee Discount"
+  },
+  {
+    "Key": "UserTrait.701.Name",
+    "KR": "감정 비용 할인",
+    "EN": "Appraisal Discount"
+  },
+  {
+    "Key": "UserTrait.702.Name",
+    "KR": "유물 발견",
+    "EN": "Relic Discovery"
+  },
+  {
     "Key": "UI.Inventory.Sell",
     "KR": "판매",
     "EN": "Sell"
