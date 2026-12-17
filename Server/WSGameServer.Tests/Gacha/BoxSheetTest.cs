@@ -213,6 +213,29 @@ public class BoxSheetTest
     }
 
     [Fact]
+    public void 황금_열쇠와_황금_지도는_Lv40_이상_테마_상자에서만_나온다()
+    {
+        // #203 1번 (T-247) — 얻을 길이 없던 두 아이템. 은빛 지도 다음 단계라 중반(Lv40) 상자부터 넣는다.
+        const int GoldenKey = 100012;
+        const int GoldenMap = 100035;
+        var expected = ThemeBoxOfLevel.Where(kv => kv.Key >= 40).Select(kv => GameTable.ItemTable[kv.Value].OpenGachaId).OrderBy(id => id).ToArray();
+
+        foreach (var tid in new[] { GoldenKey, GoldenMap })
+        {
+            GameTable.GachaItemTable.All.Where(r => r.ItemTID == tid).Select(r => r.GachaId).OrderBy(id => id).ToArray()
+                .ShouldBe(expected, $"아이템 {tid}");
+        }
+    }
+
+    [Fact]
+    public void 비밀_금고는_장비를_주지_않는다()
+    {
+        // #203 10번 (T-247) — 장비는 테마 상자에서만 나온다. 15%는 큐브 · 비약으로 옮겼다.
+        GameTable.GachaEquipTable.All.Where(r => r.GachaId == 24).ShouldBeEmpty();
+        GameTable.GachaItemTable.All.Where(r => r.GachaId == 24).Sum(r => r.Weight).ShouldBe(10_000);
+    }
+
+    [Fact]
     public void 테마_상자_골드는_단계가_오를수록_많다()
     {
         // 왕실 상자가 성주 상자 골드를 그대로 복사해 쓴 일이 있었다(#117). 7.4 — 단계마다 ×3.

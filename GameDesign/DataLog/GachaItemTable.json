@@ -380,7 +380,7 @@
     "GachaId": 15,
     "ItemTID": 100041,
     "Count": 1,
-    "Weight": 12379491,
+    "Weight": 12184513,
     "Description": "성장의 비약 (소) x1"
   },
   {
@@ -404,7 +404,7 @@
     "GachaId": 18,
     "ItemTID": 100041,
     "Count": 1,
-    "Weight": 22283070,
+    "Weight": 21932110,
     "Description": "성장의 비약 (소) x1"
   },
   {
@@ -428,7 +428,7 @@
     "GachaId": 21,
     "ItemTID": 100041,
     "Count": 1,
-    "Weight": 22283067,
+    "Weight": 21932107,
     "Description": "성장의 비약 (소) x1"
   },
   {
@@ -452,15 +452,15 @@
     "GachaId": 24,
     "ItemTID": 100015,
     "Count": 5,
-    "Weight": 3500,
-    "Description": "인챈트 큐브 묶음 x5"
+    "Weight": 4000,
+    "Description": "인챈트 큐브 묶음 x5 (T-247 — 장비 15% 흡수)"
   },
   {
     "GachaItemTID": 24002,
     "GachaId": 24,
     "ItemTID": 100018,
     "Count": 3,
-    "Weight": 2500,
+    "Weight": 3000,
     "Description": "상급 인챈트 큐브 묶음 x3"
   },
   {
@@ -468,7 +468,7 @@
     "GachaId": 24,
     "ItemTID": 100043,
     "Count": 2,
-    "Weight": 2000,
+    "Weight": 2500,
     "Description": "성장의 비약 (대) 묶음 x2"
   },
   {
@@ -1300,7 +1300,7 @@
     "GachaId": 37,
     "ItemTID": 100041,
     "Count": 1,
-    "Weight": 22283069,
+    "Weight": 21932109,
     "Description": "성장의 비약 (소) x1"
   },
   {
@@ -1374,5 +1374,69 @@
     "Count": 1,
     "Weight": 46180576,
     "Description": "레이드권 x1 — 12% (T-217)"
+  },
+  {
+    "GachaItemTID": 15022,
+    "GachaId": 15,
+    "ItemTID": 100035,
+    "Count": 1,
+    "Weight": 129985,
+    "Description": "상자 전용 황금 보물 지도 — Lv40 이상 (T-247 · #203)"
+  },
+  {
+    "GachaItemTID": 15023,
+    "GachaId": 15,
+    "ItemTID": 100012,
+    "Count": 1,
+    "Weight": 64993,
+    "Description": "상자 전용 황금 열쇠 — Lv40 이상 (T-247 · #203)"
+  },
+  {
+    "GachaItemTID": 18022,
+    "GachaId": 18,
+    "ItemTID": 100035,
+    "Count": 1,
+    "Weight": 233973,
+    "Description": "상자 전용 황금 보물 지도 — Lv40 이상 (T-247 · #203)"
+  },
+  {
+    "GachaItemTID": 18023,
+    "GachaId": 18,
+    "ItemTID": 100012,
+    "Count": 1,
+    "Weight": 116987,
+    "Description": "상자 전용 황금 열쇠 — Lv40 이상 (T-247 · #203)"
+  },
+  {
+    "GachaItemTID": 21022,
+    "GachaId": 21,
+    "ItemTID": 100035,
+    "Count": 1,
+    "Weight": 233973,
+    "Description": "상자 전용 황금 보물 지도 — Lv40 이상 (T-247 · #203)"
+  },
+  {
+    "GachaItemTID": 21023,
+    "GachaId": 21,
+    "ItemTID": 100012,
+    "Count": 1,
+    "Weight": 116987,
+    "Description": "상자 전용 황금 열쇠 — Lv40 이상 (T-247 · #203)"
+  },
+  {
+    "GachaItemTID": 37022,
+    "GachaId": 37,
+    "ItemTID": 100035,
+    "Count": 1,
+    "Weight": 233973,
+    "Description": "상자 전용 황금 보물 지도 — Lv40 이상 (T-247 · #203)"
+  },
+  {
+    "GachaItemTID": 37023,
+    "GachaId": 37,
+    "ItemTID": 100012,
+    "Count": 1,
+    "Weight": 116987,
+    "Description": "상자 전용 황금 열쇠 — Lv40 이상 (T-247 · #203)"
   }
 ]
