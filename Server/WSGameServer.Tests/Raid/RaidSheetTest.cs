@@ -66,6 +66,32 @@ public class RaidSheetTest
     }
 
     [Fact]
+    public void Lv10_이상_장비의_레이드_스탯은_같은_자리_Lv1_값에_레벨_배율을_곱하고_끝수를_버린다()
+    {
+        // 장비레벨 2장 — Lv10 ×1.1 … Lv100 ×2.0. 같은 자리 = 종류 · 산업 · 등급 (T-246 · #207)
+        var stats = GameTable.RaidStatTable.All.Where(r => r.Source == RaidStatSource.Equip)
+            .ToLookup(r => r.SourceTID, r => (r.StatType, r.Value));
+        var lv1 = GameTable.EquipTable.All.Where(e => e.ItemLevel == 1)
+            .ToDictionary(e => (e.EquipKind, e.Industry, e.GlobalRarity), e => e.EquipTID);
+
+        foreach (var equip in GameTable.EquipTable.All.Where(e => e.ItemLevel >= 10))
+        {
+            var baseTid  = lv1[(equip.EquipKind, equip.Industry, equip.GlobalRarity)];
+            var expected = stats[baseTid].Select(s => (s.StatType, s.Value * (100 + equip.ItemLevel) / 100)).OrderBy(s => s.StatType);
+
+            stats[equip.EquipTID].OrderBy(s => s.StatType).ShouldBe(expected, $"장비 {equip.EquipTID}");
+        }
+    }
+
+    [Fact]
+    public void 모든_장비는_레이드_스탯이_하나_이상_있다()
+    {
+        var withStat = GameTable.RaidStatTable.All.Where(r => r.Source == RaidStatSource.Equip).Select(r => r.SourceTID).ToHashSet();
+
+        GameTable.EquipTable.All.Where(e => !withStat.Contains(e.EquipTID)).Select(e => e.EquipTID).ShouldBeEmpty();
+    }
+
+    [Fact]
     public void 전투_스탯의_출처는_해당_테이블에서_찾을_수_있다()
     {
         var stats = GameTable.RaidStatTable.All;
