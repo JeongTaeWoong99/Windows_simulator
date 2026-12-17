@@ -382,7 +382,7 @@
     "Grade": "Common",
     "OptionType": "AttackFlat",
     "Industry": "None",
-    "Value": 1,
+    "Value": 10,
     "Weight": 12,
     "Description": "레이드 전투 스탯"
   },
@@ -400,7 +400,7 @@
     "Grade": "Common",
     "OptionType": "HealthFlat",
     "Industry": "None",
-    "Value": 4,
+    "Value": 40,
     "Weight": 12,
     "Description": "레이드 전투 스탯"
   },
@@ -418,7 +418,7 @@
     "Grade": "Uncommon",
     "OptionType": "AttackFlat",
     "Industry": "None",
-    "Value": 2,
+    "Value": 20,
     "Weight": 12,
     "Description": "레이드 전투 스탯"
   },
@@ -436,7 +436,7 @@
     "Grade": "Uncommon",
     "OptionType": "HealthFlat",
     "Industry": "None",
-    "Value": 8,
+    "Value": 80,
     "Weight": 12,
     "Description": "레이드 전투 스탯"
   },
@@ -454,7 +454,7 @@
     "Grade": "Rare",
     "OptionType": "AttackFlat",
     "Industry": "None",
-    "Value": 3,
+    "Value": 30,
     "Weight": 12,
     "Description": "레이드 전투 스탯"
   },
@@ -472,7 +472,7 @@
     "Grade": "Rare",
     "OptionType": "HealthFlat",
     "Industry": "None",
-    "Value": 12,
+    "Value": 120,
     "Weight": 12,
     "Description": "레이드 전투 스탯"
   },
@@ -490,7 +490,7 @@
     "Grade": "Epic",
     "OptionType": "AttackFlat",
     "Industry": "None",
-    "Value": 4,
+    "Value": 40,
     "Weight": 12,
     "Description": "레이드 전투 스탯"
   },
@@ -508,7 +508,7 @@
     "Grade": "Epic",
     "OptionType": "HealthFlat",
     "Industry": "None",
-    "Value": 16,
+    "Value": 160,
     "Weight": 12,
     "Description": "레이드 전투 스탯"
   },
@@ -526,7 +526,7 @@
     "Grade": "Legendary",
     "OptionType": "AttackFlat",
     "Industry": "None",
-    "Value": 5,
+    "Value": 50,
     "Weight": 12,
     "Description": "레이드 전투 스탯"
   },
@@ -544,7 +544,7 @@
     "Grade": "Legendary",
     "OptionType": "HealthFlat",
     "Industry": "None",
-    "Value": 20,
+    "Value": 200,
     "Weight": 12,
     "Description": "레이드 전투 스탯"
   },
@@ -562,7 +562,7 @@
     "Grade": "Mythic",
     "OptionType": "AttackFlat",
     "Industry": "None",
-    "Value": 6,
+    "Value": 60,
     "Weight": 12,
     "Description": "레이드 전투 스탯"
   },
@@ -580,7 +580,7 @@
     "Grade": "Mythic",
     "OptionType": "HealthFlat",
     "Industry": "None",
-    "Value": 24,
+    "Value": 240,
     "Weight": 12,
     "Description": "레이드 전투 스탯"
   },

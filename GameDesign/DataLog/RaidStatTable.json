@@ -4,7 +4,7 @@
     "Source": "Character",
     "SourceTID": 1001,
     "StatType": "Attack",
-    "Value": 10,
+    "Value": 100,
     "Description": ""
   },
   {
@@ -12,7 +12,7 @@
     "Source": "Character",
     "SourceTID": 1001,
     "StatType": "Health",
-    "Value": 100,
+    "Value": 1000,
     "Description": ""
   },
   {
@@ -20,7 +20,7 @@
     "Source": "Character",
     "SourceTID": 1002,
     "StatType": "Attack",
-    "Value": 12,
+    "Value": 120,
     "Description": ""
   },
   {
@@ -28,7 +28,7 @@
     "Source": "Character",
     "SourceTID": 1002,
     "StatType": "Health",
-    "Value": 112,
+    "Value": 1120,
     "Description": ""
   },
   {
@@ -36,7 +36,7 @@
     "Source": "Character",
     "SourceTID": 1003,
     "StatType": "Attack",
-    "Value": 9,
+    "Value": 90,
     "Description": ""
   },
   {
@@ -44,7 +44,7 @@
     "Source": "Character",
     "SourceTID": 1003,
     "StatType": "Health",
-    "Value": 100,
+    "Value": 1000,
     "Description": ""
   },
   {
@@ -52,7 +52,7 @@
     "Source": "Character",
     "SourceTID": 1004,
     "StatType": "Attack",
-    "Value": 11,
+    "Value": 110,
     "Description": ""
   },
   {
@@ -60,7 +60,7 @@
     "Source": "Character",
     "SourceTID": 1004,
     "StatType": "Health",
-    "Value": 108,
+    "Value": 1080,
     "Description": ""
   },
   {
@@ -68,7 +68,7 @@
     "Source": "Character",
     "SourceTID": 1005,
     "StatType": "Attack",
-    "Value": 12,
+    "Value": 120,
     "Description": ""
   },
   {
@@ -76,7 +76,7 @@
     "Source": "Character",
     "SourceTID": 1005,
     "StatType": "Health",
-    "Value": 112,
+    "Value": 1120,
     "Description": ""
   },
   {
@@ -84,7 +84,7 @@
     "Source": "Character",
     "SourceTID": 1006,
     "StatType": "Attack",
-    "Value": 10,
+    "Value": 100,
     "Description": ""
   },
   {
@@ -92,7 +92,7 @@
     "Source": "Character",
     "SourceTID": 1006,
     "StatType": "Health",
-    "Value": 104,
+    "Value": 1040,
     "Description": ""
   },
   {
@@ -100,7 +100,7 @@
     "Source": "Character",
     "SourceTID": 1007,
     "StatType": "Attack",
-    "Value": 11,
+    "Value": 110,
     "Description": ""
   },
   {
@@ -108,7 +108,7 @@
     "Source": "Character",
     "SourceTID": 1007,
     "StatType": "Health",
-    "Value": 104,
+    "Value": 1040,
     "Description": ""
   },
   {
@@ -116,7 +116,7 @@
     "Source": "Character",
     "SourceTID": 1008,
     "StatType": "Attack",
-    "Value": 10,
+    "Value": 100,
     "Description": ""
   },
   {
@@ -124,7 +124,7 @@
     "Source": "Character",
     "SourceTID": 1008,
     "StatType": "Health",
-    "Value": 100,
+    "Value": 1000,
     "Description": ""
   },
   {
@@ -132,7 +132,7 @@
     "Source": "Character",
     "SourceTID": 1009,
     "StatType": "Attack",
-    "Value": 11,
+    "Value": 110,
     "Description": ""
   },
   {
@@ -140,7 +140,7 @@
     "Source": "Character",
     "SourceTID": 1009,
     "StatType": "Health",
-    "Value": 104,
+    "Value": 1040,
     "Description": ""
   },
   {
@@ -148,7 +148,7 @@
     "Source": "Character",
     "SourceTID": 1010,
     "StatType": "Attack",
-    "Value": 10,
+    "Value": 100,
     "Description": ""
   },
   {
@@ -156,7 +156,7 @@
     "Source": "Character",
     "SourceTID": 1010,
     "StatType": "Health",
-    "Value": 100,
+    "Value": 1000,
     "Description": ""
   },
   {
@@ -164,7 +164,7 @@
     "Source": "Character",
     "SourceTID": 1011,
     "StatType": "Attack",
-    "Value": 8,
+    "Value": 80,
     "Description": ""
   },
   {
@@ -172,7 +172,7 @@
     "Source": "Character",
     "SourceTID": 1011,
     "StatType": "Health",
-    "Value": 92,
+    "Value": 920,
     "Description": ""
   },
   {
@@ -180,7 +180,7 @@
     "Source": "Character",
     "SourceTID": 1012,
     "StatType": "Attack",
-    "Value": 10,
+    "Value": 100,
     "Description": ""
   },
   {
@@ -188,7 +188,7 @@
     "Source": "Character",
     "SourceTID": 1012,
     "StatType": "Health",
-    "Value": 104,
+    "Value": 1040,
     "Description": ""
   },
   {
@@ -196,7 +196,7 @@
     "Source": "Character",
     "SourceTID": 1013,
     "StatType": "Attack",
-    "Value": 13,
+    "Value": 130,
     "Description": ""
   },
   {
@@ -204,7 +204,7 @@
     "Source": "Character",
     "SourceTID": 1013,
     "StatType": "Health",
-    "Value": 116,
+    "Value": 1160,
     "Description": ""
   },
   {
@@ -212,7 +212,7 @@
     "Source": "Character",
     "SourceTID": 1014,
     "StatType": "Attack",
-    "Value": 11,
+    "Value": 110,
     "Description": ""
   },
   {
@@ -220,7 +220,7 @@
     "Source": "Character",
     "SourceTID": 1014,
     "StatType": "Health",
-    "Value": 108,
+    "Value": 1080,
     "Description": ""
   },
   {
@@ -228,7 +228,7 @@
     "Source": "Character",
     "SourceTID": 1015,
     "StatType": "Attack",
-    "Value": 14,
+    "Value": 140,
     "Description": ""
   },
   {
@@ -236,7 +236,7 @@
     "Source": "Character",
     "SourceTID": 1015,
     "StatType": "Health",
-    "Value": 124,
+    "Value": 1240,
     "Description": ""
   },
   {
@@ -244,7 +244,7 @@
     "Source": "Character",
     "SourceTID": 1016,
     "StatType": "Attack",
-    "Value": 10,
+    "Value": 100,
     "Description": ""
   },
   {
@@ -252,7 +252,7 @@
     "Source": "Character",
     "SourceTID": 1016,
     "StatType": "Health",
-    "Value": 108,
+    "Value": 1080,
     "Description": ""
   },
   {
@@ -260,7 +260,7 @@
     "Source": "Character",
     "SourceTID": 1017,
     "StatType": "Attack",
-    "Value": 11,
+    "Value": 110,
     "Description": ""
   },
   {
@@ -268,7 +268,7 @@
     "Source": "Character",
     "SourceTID": 1017,
     "StatType": "Health",
-    "Value": 112,
+    "Value": 1120,
     "Description": ""
   },
   {
@@ -276,7 +276,7 @@
     "Source": "Character",
     "SourceTID": 1018,
     "StatType": "Attack",
-    "Value": 10,
+    "Value": 100,
     "Description": ""
   },
   {
@@ -284,7 +284,7 @@
     "Source": "Character",
     "SourceTID": 1018,
     "StatType": "Health",
-    "Value": 108,
+    "Value": 1080,
     "Description": ""
   },
   {
@@ -292,7 +292,7 @@
     "Source": "Character",
     "SourceTID": 1019,
     "StatType": "Attack",
-    "Value": 12,
+    "Value": 120,
     "Description": ""
   },
   {
@@ -300,7 +300,7 @@
     "Source": "Character",
     "SourceTID": 1019,
     "StatType": "Health",
-    "Value": 116,
+    "Value": 1160,
     "Description": ""
   },
   {
@@ -308,7 +308,7 @@
     "Source": "Character",
     "SourceTID": 1020,
     "StatType": "Attack",
-    "Value": 11,
+    "Value": 110,
     "Description": ""
   },
   {
@@ -316,7 +316,7 @@
     "Source": "Character",
     "SourceTID": 1020,
     "StatType": "Health",
-    "Value": 112,
+    "Value": 1120,
     "Description": ""
   },
   {
@@ -324,7 +324,7 @@
     "Source": "Character",
     "SourceTID": 1021,
     "StatType": "Attack",
-    "Value": 13,
+    "Value": 130,
     "Description": ""
   },
   {
@@ -332,7 +332,7 @@
     "Source": "Character",
     "SourceTID": 1021,
     "StatType": "Health",
-    "Value": 120,
+    "Value": 1200,
     "Description": ""
   },
   {
@@ -340,7 +340,7 @@
     "Source": "Character",
     "SourceTID": 1022,
     "StatType": "Attack",
-    "Value": 13,
+    "Value": 130,
     "Description": ""
   },
   {
@@ -348,7 +348,7 @@
     "Source": "Character",
     "SourceTID": 1022,
     "StatType": "Health",
-    "Value": 126,
+    "Value": 1260,
     "Description": ""
   },
   {
@@ -356,7 +356,7 @@
     "Source": "Character",
     "SourceTID": 1023,
     "StatType": "Attack",
-    "Value": 12,
+    "Value": 120,
     "Description": ""
   },
   {
@@ -364,7 +364,7 @@
     "Source": "Character",
     "SourceTID": 1023,
     "StatType": "Health",
-    "Value": 122,
+    "Value": 1220,
     "Description": ""
   },
   {
@@ -372,7 +372,7 @@
     "Source": "Character",
     "SourceTID": 1024,
     "StatType": "Attack",
-    "Value": 15,
+    "Value": 150,
     "Description": ""
   },
   {
@@ -380,7 +380,7 @@
     "Source": "Character",
     "SourceTID": 1024,
     "StatType": "Health",
-    "Value": 134,
+    "Value": 1340,
     "Description": ""
   },
   {
@@ -388,7 +388,7 @@
     "Source": "Character",
     "SourceTID": 1025,
     "StatType": "Attack",
-    "Value": 13,
+    "Value": 130,
     "Description": ""
   },
   {
@@ -396,7 +396,7 @@
     "Source": "Character",
     "SourceTID": 1025,
     "StatType": "Health",
-    "Value": 126,
+    "Value": 1260,
     "Description": ""
   },
   {
@@ -404,7 +404,7 @@
     "Source": "Character",
     "SourceTID": 1026,
     "StatType": "Attack",
-    "Value": 14,
+    "Value": 140,
     "Description": ""
   },
   {
@@ -412,7 +412,7 @@
     "Source": "Character",
     "SourceTID": 1026,
     "StatType": "Health",
-    "Value": 130,
+    "Value": 1300,
     "Description": ""
   },
   {
@@ -420,7 +420,7 @@
     "Source": "Character",
     "SourceTID": 1027,
     "StatType": "Attack",
-    "Value": 16,
+    "Value": 160,
     "Description": ""
   },
   {
@@ -428,7 +428,7 @@
     "Source": "Character",
     "SourceTID": 1027,
     "StatType": "Health",
-    "Value": 146,
+    "Value": 1460,
     "Description": ""
   },
   {
@@ -436,7 +436,7 @@
     "Source": "Character",
     "SourceTID": 1028,
     "StatType": "Attack",
-    "Value": 14,
+    "Value": 140,
     "Description": ""
   },
   {
@@ -444,7 +444,7 @@
     "Source": "Character",
     "SourceTID": 1028,
     "StatType": "Health",
-    "Value": 138,
+    "Value": 1380,
     "Description": ""
   },
   {
@@ -452,7 +452,7 @@
     "Source": "Character",
     "SourceTID": 1029,
     "StatType": "Attack",
-    "Value": 16,
+    "Value": 160,
     "Description": ""
   },
   {
@@ -460,7 +460,7 @@
     "Source": "Character",
     "SourceTID": 1029,
     "StatType": "Health",
-    "Value": 146,
+    "Value": 1460,
     "Description": ""
   },
   {
@@ -468,7 +468,7 @@
     "Source": "Character",
     "SourceTID": 1030,
     "StatType": "Attack",
-    "Value": 14,
+    "Value": 140,
     "Description": ""
   },
   {
@@ -476,7 +476,7 @@
     "Source": "Character",
     "SourceTID": 1030,
     "StatType": "Health",
-    "Value": 146,
+    "Value": 1460,
     "Description": ""
   },
   {
@@ -484,7 +484,7 @@
     "Source": "Character",
     "SourceTID": 1031,
     "StatType": "Attack",
-    "Value": 11,
+    "Value": 110,
     "Description": ""
   },
   {
@@ -492,7 +492,7 @@
     "Source": "Character",
     "SourceTID": 1031,
     "StatType": "Health",
-    "Value": 108,
+    "Value": 1080,
     "Description": ""
   },
   {
@@ -500,7 +500,7 @@
     "Source": "Character",
     "SourceTID": 1032,
     "StatType": "Attack",
-    "Value": 11,
+    "Value": 110,
     "Description": ""
   },
   {
@@ -508,7 +508,7 @@
     "Source": "Character",
     "SourceTID": 1032,
     "StatType": "Health",
-    "Value": 108,
+    "Value": 1080,
     "Description": ""
   },
   {
@@ -516,7 +516,7 @@
     "Source": "Character",
     "SourceTID": 1033,
     "StatType": "Attack",
-    "Value": 14,
+    "Value": 140,
     "Description": ""
   },
   {
@@ -524,7 +524,7 @@
     "Source": "Character",
     "SourceTID": 1033,
     "StatType": "Health",
-    "Value": 130,
+    "Value": 1300,
     "Description": ""
   },
   {
@@ -532,7 +532,7 @@
     "Source": "Character",
     "SourceTID": 1034,
     "StatType": "Attack",
-    "Value": 14,
+    "Value": 140,
     "Description": ""
   },
   {
@@ -540,7 +540,7 @@
     "Source": "Character",
     "SourceTID": 1034,
     "StatType": "Health",
-    "Value": 138,
+    "Value": 1380,
     "Description": ""
   },
   {
@@ -548,7 +548,7 @@
     "Source": "Character",
     "SourceTID": 1035,
     "StatType": "Attack",
-    "Value": 16,
+    "Value": 160,
     "Description": ""
   },
   {
@@ -556,7 +556,7 @@
     "Source": "Character",
     "SourceTID": 1035,
     "StatType": "Health",
-    "Value": 146,
+    "Value": 1460,
     "Description": ""
   },
   {
@@ -564,7 +564,7 @@
     "Source": "Character",
     "SourceTID": 1036,
     "StatType": "Attack",
-    "Value": 12,
+    "Value": 120,
     "Description": ""
   },
   {
@@ -572,7 +572,7 @@
     "Source": "Character",
     "SourceTID": 1036,
     "StatType": "Health",
-    "Value": 122,
+    "Value": 1220,
     "Description": ""
   },
   {
@@ -580,7 +580,7 @@
     "Source": "Level",
     "SourceTID": 2,
     "StatType": "Health",
-    "Value": 3,
+    "Value": 30,
     "Description": ""
   },
   {
@@ -588,7 +588,7 @@
     "Source": "Level",
     "SourceTID": 3,
     "StatType": "Health",
-    "Value": 6,
+    "Value": 60,
     "Description": ""
   },
   {
@@ -596,7 +596,7 @@
     "Source": "Level",
     "SourceTID": 4,
     "StatType": "Attack",
-    "Value": 1,
+    "Value": 10,
     "Description": ""
   },
   {
@@ -604,7 +604,7 @@
     "Source": "Level",
     "SourceTID": 4,
     "StatType": "Health",
-    "Value": 9,
+    "Value": 90,
     "Description": ""
   },
   {
@@ -612,7 +612,7 @@
     "Source": "Level",
     "SourceTID": 5,
     "StatType": "Attack",
-    "Value": 1,
+    "Value": 10,
     "Description": ""
   },
   {
@@ -620,7 +620,7 @@
     "Source": "Level",
     "SourceTID": 5,
     "StatType": "Health",
-    "Value": 12,
+    "Value": 120,
     "Description": ""
   },
   {
@@ -628,7 +628,7 @@
     "Source": "Level",
     "SourceTID": 6,
     "StatType": "Attack",
-    "Value": 1,
+    "Value": 10,
     "Description": ""
   },
   {
@@ -636,7 +636,7 @@
     "Source": "Level",
     "SourceTID": 6,
     "StatType": "Health",
-    "Value": 15,
+    "Value": 150,
     "Description": ""
   },
   {
@@ -644,7 +644,7 @@
     "Source": "Level",
     "SourceTID": 7,
     "StatType": "Attack",
-    "Value": 2,
+    "Value": 20,
     "Description": ""
   },
   {
@@ -652,7 +652,7 @@
     "Source": "Level",
     "SourceTID": 7,
     "StatType": "Health",
-    "Value": 18,
+    "Value": 180,
     "Description": ""
   },
   {
@@ -660,7 +660,7 @@
     "Source": "Level",
     "SourceTID": 8,
     "StatType": "Attack",
-    "Value": 2,
+    "Value": 20,
     "Description": ""
   },
   {
@@ -668,7 +668,7 @@
     "Source": "Level",
     "SourceTID": 8,
     "StatType": "Health",
-    "Value": 21,
+    "Value": 210,
     "Description": ""
   },
   {
@@ -676,7 +676,7 @@
     "Source": "Level",
     "SourceTID": 9,
     "StatType": "Attack",
-    "Value": 2,
+    "Value": 20,
     "Description": ""
   },
   {
@@ -684,7 +684,7 @@
     "Source": "Level",
     "SourceTID": 9,
     "StatType": "Health",
-    "Value": 24,
+    "Value": 240,
     "Description": ""
   },
   {
@@ -692,7 +692,7 @@
     "Source": "Level",
     "SourceTID": 10,
     "StatType": "Attack",
-    "Value": 3,
+    "Value": 30,
     "Description": ""
   },
   {
@@ -700,7 +700,7 @@
     "Source": "Level",
     "SourceTID": 10,
     "StatType": "Health",
-    "Value": 27,
+    "Value": 270,
     "Description": ""
   },
   {
@@ -708,7 +708,7 @@
     "Source": "Level",
     "SourceTID": 11,
     "StatType": "Attack",
-    "Value": 3,
+    "Value": 30,
     "Description": ""
   },
   {
@@ -716,7 +716,7 @@
     "Source": "Level",
     "SourceTID": 11,
     "StatType": "Health",
-    "Value": 30,
+    "Value": 300,
     "Description": ""
   },
   {
@@ -724,7 +724,7 @@
     "Source": "Level",
     "SourceTID": 12,
     "StatType": "Attack",
-    "Value": 3,
+    "Value": 30,
     "Description": ""
   },
   {
@@ -732,7 +732,7 @@
     "Source": "Level",
     "SourceTID": 12,
     "StatType": "Health",
-    "Value": 33,
+    "Value": 330,
     "Description": ""
   },
   {
@@ -740,7 +740,7 @@
     "Source": "Level",
     "SourceTID": 13,
     "StatType": "Attack",
-    "Value": 4,
+    "Value": 40,
     "Description": ""
   },
   {
@@ -748,7 +748,7 @@
     "Source": "Level",
     "SourceTID": 13,
     "StatType": "Health",
-    "Value": 36,
+    "Value": 360,
     "Description": ""
   },
   {
@@ -756,7 +756,7 @@
     "Source": "Level",
     "SourceTID": 14,
     "StatType": "Attack",
-    "Value": 4,
+    "Value": 40,
     "Description": ""
   },
   {
@@ -764,7 +764,7 @@
     "Source": "Level",
     "SourceTID": 14,
     "StatType": "Health",
-    "Value": 39,
+    "Value": 390,
     "Description": ""
   },
   {
@@ -772,7 +772,7 @@
     "Source": "Level",
     "SourceTID": 15,
     "StatType": "Attack",
-    "Value": 4,
+    "Value": 40,
     "Description": ""
   },
   {
@@ -780,7 +780,7 @@
     "Source": "Level",
     "SourceTID": 15,
     "StatType": "Health",
-    "Value": 42,
+    "Value": 420,
     "Description": ""
   },
   {
@@ -788,7 +788,7 @@
     "Source": "Level",
     "SourceTID": 16,
     "StatType": "Attack",
-    "Value": 5,
+    "Value": 50,
     "Description": ""
   },
   {
@@ -796,7 +796,7 @@
     "Source": "Level",
     "SourceTID": 16,
     "StatType": "Health",
-    "Value": 45,
+    "Value": 450,
     "Description": ""
   },
   {
@@ -804,7 +804,7 @@
     "Source": "Level",
     "SourceTID": 17,
     "StatType": "Attack",
-    "Value": 5,
+    "Value": 50,
     "Description": ""
   },
   {
@@ -812,7 +812,7 @@
     "Source": "Level",
     "SourceTID": 17,
     "StatType": "Health",
-    "Value": 48,
+    "Value": 480,
     "Description": ""
   },
   {
@@ -820,7 +820,7 @@
     "Source": "Level",
     "SourceTID": 18,
     "StatType": "Attack",
-    "Value": 5,
+    "Value": 50,
     "Description": ""
   },
   {
@@ -828,7 +828,7 @@
     "Source": "Level",
     "SourceTID": 18,
     "StatType": "Health",
-    "Value": 51,
+    "Value": 510,
     "Description": ""
   },
   {
@@ -836,7 +836,7 @@
     "Source": "Level",
     "SourceTID": 19,
     "StatType": "Attack",
-    "Value": 6,
+    "Value": 60,
     "Description": ""
   },
   {
@@ -844,7 +844,7 @@
     "Source": "Level",
     "SourceTID": 19,
     "StatType": "Health",
-    "Value": 54,
+    "Value": 540,
     "Description": ""
   },
   {
@@ -852,7 +852,7 @@
     "Source": "Level",
     "SourceTID": 20,
     "StatType": "Attack",
-    "Value": 6,
+    "Value": 60,
     "Description": ""
   },
   {
@@ -860,7 +860,7 @@
     "Source": "Level",
     "SourceTID": 20,
     "StatType": "Health",
-    "Value": 57,
+    "Value": 570,
     "Description": ""
   },
   {
@@ -868,7 +868,7 @@
     "Source": "Level",
     "SourceTID": 21,
     "StatType": "Attack",
-    "Value": 6,
+    "Value": 60,
     "Description": ""
   },
   {
@@ -876,7 +876,7 @@
     "Source": "Level",
     "SourceTID": 21,
     "StatType": "Health",
-    "Value": 60,
+    "Value": 600,
     "Description": ""
   },
   {
@@ -884,7 +884,7 @@
     "Source": "Level",
     "SourceTID": 22,
     "StatType": "Attack",
-    "Value": 7,
+    "Value": 70,
     "Description": ""
   },
   {
@@ -892,7 +892,7 @@
     "Source": "Level",
     "SourceTID": 22,
     "StatType": "Health",
-    "Value": 63,
+    "Value": 630,
     "Description": ""
   },
   {
@@ -900,7 +900,7 @@
     "Source": "Level",
     "SourceTID": 23,
     "StatType": "Attack",
-    "Value": 7,
+    "Value": 70,
     "Description": ""
   },
   {
@@ -908,7 +908,7 @@
     "Source": "Level",
     "SourceTID": 23,
     "StatType": "Health",
-    "Value": 66,
+    "Value": 660,
     "Description": ""
   },
   {
@@ -916,7 +916,7 @@
     "Source": "Level",
     "SourceTID": 24,
     "StatType": "Attack",
-    "Value": 7,
+    "Value": 70,
     "Description": ""
   },
   {
@@ -924,7 +924,7 @@
     "Source": "Level",
     "SourceTID": 24,
     "StatType": "Health",
-    "Value": 69,
+    "Value": 690,
     "Description": ""
   },
   {
@@ -932,7 +932,7 @@
     "Source": "Level",
     "SourceTID": 25,
     "StatType": "Attack",
-    "Value": 8,
+    "Value": 80,
     "Description": ""
   },
   {
@@ -940,7 +940,7 @@
     "Source": "Level",
     "SourceTID": 25,
     "StatType": "Health",
-    "Value": 72,
+    "Value": 720,
     "Description": ""
   },
   {
@@ -948,7 +948,7 @@
     "Source": "Level",
     "SourceTID": 26,
     "StatType": "Attack",
-    "Value": 8,
+    "Value": 80,
     "Description": ""
   },
   {
@@ -956,7 +956,7 @@
     "Source": "Level",
     "SourceTID": 26,
     "StatType": "Health",
-    "Value": 75,
+    "Value": 750,
     "Description": ""
   },
   {
@@ -964,7 +964,7 @@
     "Source": "Level",
     "SourceTID": 27,
     "StatType": "Attack",
-    "Value": 8,
+    "Value": 80,
     "Description": ""
   },
   {
@@ -972,7 +972,7 @@
     "Source": "Level",
     "SourceTID": 27,
     "StatType": "Health",
-    "Value": 78,
+    "Value": 780,
     "Description": ""
   },
   {
@@ -980,7 +980,7 @@
     "Source": "Level",
     "SourceTID": 28,
     "StatType": "Attack",
-    "Value": 9,
+    "Value": 90,
     "Description": ""
   },
   {
@@ -988,7 +988,7 @@
     "Source": "Level",
     "SourceTID": 28,
     "StatType": "Health",
-    "Value": 81,
+    "Value": 810,
     "Description": ""
   },
   {
@@ -996,7 +996,7 @@
     "Source": "Level",
     "SourceTID": 29,
     "StatType": "Attack",
-    "Value": 9,
+    "Value": 90,
     "Description": ""
   },
   {
@@ -1004,7 +1004,7 @@
     "Source": "Level",
     "SourceTID": 29,
     "StatType": "Health",
-    "Value": 84,
+    "Value": 840,
     "Description": ""
   },
   {
@@ -1012,7 +1012,7 @@
     "Source": "Level",
     "SourceTID": 30,
     "StatType": "Attack",
-    "Value": 9,
+    "Value": 90,
     "Description": ""
   },
   {
@@ -1020,7 +1020,7 @@
     "Source": "Level",
     "SourceTID": 30,
     "StatType": "Health",
-    "Value": 87,
+    "Value": 870,
     "Description": ""
   },
   {
@@ -1028,7 +1028,7 @@
     "Source": "Level",
     "SourceTID": 31,
     "StatType": "Attack",
-    "Value": 10,
+    "Value": 100,
     "Description": ""
   },
   {
@@ -1036,7 +1036,7 @@
     "Source": "Level",
     "SourceTID": 31,
     "StatType": "Health",
-    "Value": 90,
+    "Value": 900,
     "Description": ""
   },
   {
@@ -1044,7 +1044,7 @@
     "Source": "Level",
     "SourceTID": 32,
     "StatType": "Attack",
-    "Value": 10,
+    "Value": 100,
     "Description": ""
   },
   {
@@ -1052,7 +1052,7 @@
     "Source": "Level",
     "SourceTID": 32,
     "StatType": "Health",
-    "Value": 93,
+    "Value": 930,
     "Description": ""
   },
   {
@@ -1060,7 +1060,7 @@
     "Source": "Level",
     "SourceTID": 33,
     "StatType": "Attack",
-    "Value": 10,
+    "Value": 100,
     "Description": ""
   },
   {
@@ -1068,7 +1068,7 @@
     "Source": "Level",
     "SourceTID": 33,
     "StatType": "Health",
-    "Value": 96,
+    "Value": 960,
     "Description": ""
   },
   {
@@ -1076,7 +1076,7 @@
     "Source": "Level",
     "SourceTID": 34,
     "StatType": "Attack",
-    "Value": 11,
+    "Value": 110,
     "Description": ""
   },
   {
@@ -1084,7 +1084,7 @@
     "Source": "Level",
     "SourceTID": 34,
     "StatType": "Health",
-    "Value": 99,
+    "Value": 990,
     "Description": ""
   },
   {
@@ -1092,7 +1092,7 @@
     "Source": "Level",
     "SourceTID": 35,
     "StatType": "Attack",
-    "Value": 11,
+    "Value": 110,
     "Description": ""
   },
   {
@@ -1100,7 +1100,7 @@
     "Source": "Level",
     "SourceTID": 35,
     "StatType": "Health",
-    "Value": 102,
+    "Value": 1020,
     "Description": ""
   },
   {
@@ -1108,7 +1108,7 @@
     "Source": "Level",
     "SourceTID": 36,
     "StatType": "Attack",
-    "Value": 11,
+    "Value": 110,
     "Description": ""
   },
   {
@@ -1116,7 +1116,7 @@
     "Source": "Level",
     "SourceTID": 36,
     "StatType": "Health",
-    "Value": 105,
+    "Value": 1050,
     "Description": ""
   },
   {
@@ -1124,7 +1124,7 @@
     "Source": "Level",
     "SourceTID": 37,
     "StatType": "Attack",
-    "Value": 12,
+    "Value": 120,
     "Description": ""
   },
   {
@@ -1132,7 +1132,7 @@
     "Source": "Level",
     "SourceTID": 37,
     "StatType": "Health",
-    "Value": 108,
+    "Value": 1080,
     "Description": ""
   },
   {
@@ -1140,7 +1140,7 @@
     "Source": "Level",
     "SourceTID": 38,
     "StatType": "Attack",
-    "Value": 12,
+    "Value": 120,
     "Description": ""
   },
   {
@@ -1148,7 +1148,7 @@
     "Source": "Level",
     "SourceTID": 38,
     "StatType": "Health",
-    "Value": 111,
+    "Value": 1110,
     "Description": ""
   },
   {
@@ -1156,7 +1156,7 @@
     "Source": "Level",
     "SourceTID": 39,
     "StatType": "Attack",
-    "Value": 12,
+    "Value": 120,
     "Description": ""
   },
   {
@@ -1164,7 +1164,7 @@
     "Source": "Level",
     "SourceTID": 39,
     "StatType": "Health",
-    "Value": 114,
+    "Value": 1140,
     "Description": ""
   },
   {
@@ -1172,7 +1172,7 @@
     "Source": "Level",
     "SourceTID": 40,
     "StatType": "Attack",
-    "Value": 13,
+    "Value": 130,
     "Description": ""
   },
   {
@@ -1180,7 +1180,7 @@
     "Source": "Level",
     "SourceTID": 40,
     "StatType": "Health",
-    "Value": 117,
+    "Value": 1170,
     "Description": ""
   },
   {
@@ -1188,7 +1188,7 @@
     "Source": "Level",
     "SourceTID": 41,
     "StatType": "Attack",
-    "Value": 13,
+    "Value": 130,
     "Description": ""
   },
   {
@@ -1196,7 +1196,7 @@
     "Source": "Level",
     "SourceTID": 41,
     "StatType": "Health",
-    "Value": 120,
+    "Value": 1200,
     "Description": ""
   },
   {
@@ -1204,7 +1204,7 @@
     "Source": "Level",
     "SourceTID": 42,
     "StatType": "Attack",
-    "Value": 13,
+    "Value": 130,
     "Description": ""
   },
   {
@@ -1212,7 +1212,7 @@
     "Source": "Level",
     "SourceTID": 42,
     "StatType": "Health",
-    "Value": 123,
+    "Value": 1230,
     "Description": ""
   },
   {
@@ -1220,7 +1220,7 @@
     "Source": "Level",
     "SourceTID": 43,
     "StatType": "Attack",
-    "Value": 14,
+    "Value": 140,
     "Description": ""
   },
   {
@@ -1228,7 +1228,7 @@
     "Source": "Level",
     "SourceTID": 43,
     "StatType": "Health",
-    "Value": 126,
+    "Value": 1260,
     "Description": ""
   },
   {
@@ -1236,7 +1236,7 @@
     "Source": "Level",
     "SourceTID": 44,
     "StatType": "Attack",
-    "Value": 14,
+    "Value": 140,
     "Description": ""
   },
   {
@@ -1244,7 +1244,7 @@
     "Source": "Level",
     "SourceTID": 44,
     "StatType": "Health",
-    "Value": 129,
+    "Value": 1290,
     "Description": ""
   },
   {
@@ -1252,7 +1252,7 @@
     "Source": "Level",
     "SourceTID": 45,
     "StatType": "Attack",
-    "Value": 14,
+    "Value": 140,
     "Description": ""
   },
   {
@@ -1260,7 +1260,7 @@
     "Source": "Level",
     "SourceTID": 45,
     "StatType": "Health",
-    "Value": 132,
+    "Value": 1320,
     "Description": ""
   },
   {
@@ -1268,7 +1268,7 @@
     "Source": "Level",
     "SourceTID": 46,
     "StatType": "Attack",
-    "Value": 15,
+    "Value": 150,
     "Description": ""
   },
   {
@@ -1276,7 +1276,7 @@
     "Source": "Level",
     "SourceTID": 46,
     "StatType": "Health",
-    "Value": 135,
+    "Value": 1350,
     "Description": ""
   },
   {
@@ -1284,7 +1284,7 @@
     "Source": "Level",
     "SourceTID": 47,
     "StatType": "Attack",
-    "Value": 15,
+    "Value": 150,
     "Description": ""
   },
   {
@@ -1292,7 +1292,7 @@
     "Source": "Level",
     "SourceTID": 47,
     "StatType": "Health",
-    "Value": 138,
+    "Value": 1380,
     "Description": ""
   },
   {
@@ -1300,7 +1300,7 @@
     "Source": "Level",
     "SourceTID": 48,
     "StatType": "Attack",
-    "Value": 15,
+    "Value": 150,
     "Description": ""
   },
   {
@@ -1308,7 +1308,7 @@
     "Source": "Level",
     "SourceTID": 48,
     "StatType": "Health",
-    "Value": 141,
+    "Value": 1410,
     "Description": ""
   },
   {
@@ -1316,7 +1316,7 @@
     "Source": "Level",
     "SourceTID": 49,
     "StatType": "Attack",
-    "Value": 16,
+    "Value": 160,
     "Description": ""
   },
   {
@@ -1324,7 +1324,7 @@
     "Source": "Level",
     "SourceTID": 49,
     "StatType": "Health",
-    "Value": 144,
+    "Value": 1440,
     "Description": ""
   },
   {
@@ -1332,7 +1332,7 @@
     "Source": "Level",
     "SourceTID": 50,
     "StatType": "Attack",
-    "Value": 16,
+    "Value": 160,
     "Description": ""
   },
   {
@@ -1340,7 +1340,7 @@
     "Source": "Level",
     "SourceTID": 50,
     "StatType": "Health",
-    "Value": 147,
+    "Value": 1470,
     "Description": ""
   },
   {
@@ -1348,7 +1348,7 @@
     "Source": "Level",
     "SourceTID": 51,
     "StatType": "Attack",
-    "Value": 16,
+    "Value": 160,
     "Description": ""
   },
   {
@@ -1356,7 +1356,7 @@
     "Source": "Level",
     "SourceTID": 51,
     "StatType": "Health",
-    "Value": 150,
+    "Value": 1500,
     "Description": ""
   },
   {
@@ -1364,7 +1364,7 @@
     "Source": "Level",
     "SourceTID": 52,
     "StatType": "Attack",
-    "Value": 17,
+    "Value": 170,
     "Description": ""
   },
   {
@@ -1372,7 +1372,7 @@
     "Source": "Level",
     "SourceTID": 52,
     "StatType": "Health",
-    "Value": 153,
+    "Value": 1530,
     "Description": ""
   },
   {
@@ -1380,7 +1380,7 @@
     "Source": "Level",
     "SourceTID": 53,
     "StatType": "Attack",
-    "Value": 17,
+    "Value": 170,
     "Description": ""
   },
   {
@@ -1388,7 +1388,7 @@
     "Source": "Level",
     "SourceTID": 53,
     "StatType": "Health",
-    "Value": 156,
+    "Value": 1560,
     "Description": ""
   },
   {
@@ -1396,7 +1396,7 @@
     "Source": "Level",
     "SourceTID": 54,
     "StatType": "Attack",
-    "Value": 17,
+    "Value": 170,
     "Description": ""
   },
   {
@@ -1404,7 +1404,7 @@
     "Source": "Level",
     "SourceTID": 54,
     "StatType": "Health",
-    "Value": 159,
+    "Value": 1590,
     "Description": ""
   },
   {
@@ -1412,7 +1412,7 @@
     "Source": "Level",
     "SourceTID": 55,
     "StatType": "Attack",
-    "Value": 18,
+    "Value": 180,
     "Description": ""
   },
   {
@@ -1420,7 +1420,7 @@
     "Source": "Level",
     "SourceTID": 55,
     "StatType": "Health",
-    "Value": 162,
+    "Value": 1620,
     "Description": ""
   },
   {
@@ -1428,7 +1428,7 @@
     "Source": "Level",
     "SourceTID": 56,
     "StatType": "Attack",
-    "Value": 18,
+    "Value": 180,
     "Description": ""
   },
   {
@@ -1436,7 +1436,7 @@
     "Source": "Level",
     "SourceTID": 56,
     "StatType": "Health",
-    "Value": 165,
+    "Value": 1650,
     "Description": ""
   },
   {
@@ -1444,7 +1444,7 @@
     "Source": "Level",
     "SourceTID": 57,
     "StatType": "Attack",
-    "Value": 18,
+    "Value": 180,
     "Description": ""
   },
   {
@@ -1452,7 +1452,7 @@
     "Source": "Level",
     "SourceTID": 57,
     "StatType": "Health",
-    "Value": 168,
+    "Value": 1680,
     "Description": ""
   },
   {
@@ -1460,7 +1460,7 @@
     "Source": "Level",
     "SourceTID": 58,
     "StatType": "Attack",
-    "Value": 19,
+    "Value": 190,
     "Description": ""
   },
   {
@@ -1468,7 +1468,7 @@
     "Source": "Level",
     "SourceTID": 58,
     "StatType": "Health",
-    "Value": 171,
+    "Value": 1710,
     "Description": ""
   },
   {
@@ -1476,7 +1476,7 @@
     "Source": "Level",
     "SourceTID": 59,
     "StatType": "Attack",
-    "Value": 19,
+    "Value": 190,
     "Description": ""
   },
   {
@@ -1484,7 +1484,7 @@
     "Source": "Level",
     "SourceTID": 59,
     "StatType": "Health",
-    "Value": 174,
+    "Value": 1740,
     "Description": ""
   },
   {
@@ -1492,7 +1492,7 @@
     "Source": "Level",
     "SourceTID": 60,
     "StatType": "Attack",
-    "Value": 19,
+    "Value": 190,
     "Description": ""
   },
   {
@@ -1500,7 +1500,7 @@
     "Source": "Level",
     "SourceTID": 60,
     "StatType": "Health",
-    "Value": 177,
+    "Value": 1770,
     "Description": ""
   },
   {
@@ -1508,7 +1508,7 @@
     "Source": "Level",
     "SourceTID": 61,
     "StatType": "Attack",
-    "Value": 20,
+    "Value": 200,
     "Description": ""
   },
   {
@@ -1516,7 +1516,7 @@
     "Source": "Level",
     "SourceTID": 61,
     "StatType": "Health",
-    "Value": 180,
+    "Value": 1800,
     "Description": ""
   },
   {
@@ -1524,7 +1524,7 @@
     "Source": "Level",
     "SourceTID": 62,
     "StatType": "Attack",
-    "Value": 20,
+    "Value": 200,
     "Description": ""
   },
   {
@@ -1532,7 +1532,7 @@
     "Source": "Level",
     "SourceTID": 62,
     "StatType": "Health",
-    "Value": 183,
+    "Value": 1830,
     "Description": ""
   },
   {
@@ -1540,7 +1540,7 @@
     "Source": "Level",
     "SourceTID": 63,
     "StatType": "Attack",
-    "Value": 20,
+    "Value": 200,
     "Description": ""
   },
   {
@@ -1548,7 +1548,7 @@
     "Source": "Level",
     "SourceTID": 63,
     "StatType": "Health",
-    "Value": 186,
+    "Value": 1860,
     "Description": ""
   },
   {
@@ -1556,7 +1556,7 @@
     "Source": "Level",
     "SourceTID": 64,
     "StatType": "Attack",
-    "Value": 21,
+    "Value": 210,
     "Description": ""
   },
   {
@@ -1564,7 +1564,7 @@
     "Source": "Level",
     "SourceTID": 64,
     "StatType": "Health",
-    "Value": 189,
+    "Value": 1890,
     "Description": ""
   },
   {
@@ -1572,7 +1572,7 @@
     "Source": "Level",
     "SourceTID": 65,
     "StatType": "Attack",
-    "Value": 21,
+    "Value": 210,
     "Description": ""
   },
   {
@@ -1580,7 +1580,7 @@
     "Source": "Level",
     "SourceTID": 65,
     "StatType": "Health",
-    "Value": 192,
+    "Value": 1920,
     "Description": ""
   },
   {
@@ -1588,7 +1588,7 @@
     "Source": "Level",
     "SourceTID": 66,
     "StatType": "Attack",
-    "Value": 21,
+    "Value": 210,
     "Description": ""
   },
   {
@@ -1596,7 +1596,7 @@
     "Source": "Level",
     "SourceTID": 66,
     "StatType": "Health",
-    "Value": 195,
+    "Value": 1950,
     "Description": ""
   },
   {
@@ -1604,7 +1604,7 @@
     "Source": "Level",
     "SourceTID": 67,
     "StatType": "Attack",
-    "Value": 22,
+    "Value": 220,
     "Description": ""
   },
   {
@@ -1612,7 +1612,7 @@
     "Source": "Level",
     "SourceTID": 67,
     "StatType": "Health",
-    "Value": 198,
+    "Value": 1980,
     "Description": ""
   },
   {
@@ -1620,7 +1620,7 @@
     "Source": "Level",
     "SourceTID": 68,
     "StatType": "Attack",
-    "Value": 22,
+    "Value": 220,
     "Description": ""
   },
   {
@@ -1628,7 +1628,7 @@
     "Source": "Level",
     "SourceTID": 68,
     "StatType": "Health",
-    "Value": 201,
+    "Value": 2010,
     "Description": ""
   },
   {
@@ -1636,7 +1636,7 @@
     "Source": "Level",
     "SourceTID": 69,
     "StatType": "Attack",
-    "Value": 22,
+    "Value": 220,
     "Description": ""
   },
   {
@@ -1644,7 +1644,7 @@
     "Source": "Level",
     "SourceTID": 69,
     "StatType": "Health",
-    "Value": 204,
+    "Value": 2040,
     "Description": ""
   },
   {
@@ -1652,7 +1652,7 @@
     "Source": "Level",
     "SourceTID": 70,
     "StatType": "Attack",
-    "Value": 23,
+    "Value": 230,
     "Description": ""
   },
   {
@@ -1660,7 +1660,7 @@
     "Source": "Level",
     "SourceTID": 70,
     "StatType": "Health",
-    "Value": 207,
+    "Value": 2070,
     "Description": ""
   },
   {
@@ -1668,7 +1668,7 @@
     "Source": "Level",
     "SourceTID": 71,
     "StatType": "Attack",
-    "Value": 23,
+    "Value": 230,
     "Description": ""
   },
   {
@@ -1676,7 +1676,7 @@
     "Source": "Level",
     "SourceTID": 71,
     "StatType": "Health",
-    "Value": 210,
+    "Value": 2100,
     "Description": ""
   },
   {
@@ -1684,7 +1684,7 @@
     "Source": "Level",
     "SourceTID": 72,
     "StatType": "Attack",
-    "Value": 23,
+    "Value": 230,
     "Description": ""
   },
   {
@@ -1692,7 +1692,7 @@
     "Source": "Level",
     "SourceTID": 72,
     "StatType": "Health",
-    "Value": 213,
+    "Value": 2130,
     "Description": ""
   },
   {
@@ -1700,7 +1700,7 @@
     "Source": "Level",
     "SourceTID": 73,
     "StatType": "Attack",
-    "Value": 24,
+    "Value": 240,
     "Description": ""
   },
   {
@@ -1708,7 +1708,7 @@
     "Source": "Level",
     "SourceTID": 73,
     "StatType": "Health",
-    "Value": 216,
+    "Value": 2160,
     "Description": ""
   },
   {
@@ -1716,7 +1716,7 @@
     "Source": "Level",
     "SourceTID": 74,
     "StatType": "Attack",
-    "Value": 24,
+    "Value": 240,
     "Description": ""
   },
   {
@@ -1724,7 +1724,7 @@
     "Source": "Level",
     "SourceTID": 74,
     "StatType": "Health",
-    "Value": 219,
+    "Value": 2190,
     "Description": ""
   },
   {
@@ -1732,7 +1732,7 @@
     "Source": "Level",
     "SourceTID": 75,
     "StatType": "Attack",
-    "Value": 24,
+    "Value": 240,
     "Description": ""
   },
   {
@@ -1740,7 +1740,7 @@
     "Source": "Level",
     "SourceTID": 75,
     "StatType": "Health",
-    "Value": 222,
+    "Value": 2220,
     "Description": ""
   },
   {
@@ -1748,7 +1748,7 @@
     "Source": "Level",
     "SourceTID": 76,
     "StatType": "Attack",
-    "Value": 25,
+    "Value": 250,
     "Description": ""
   },
   {
@@ -1756,7 +1756,7 @@
     "Source": "Level",
     "SourceTID": 76,
     "StatType": "Health",
-    "Value": 225,
+    "Value": 2250,
     "Description": ""
   },
   {
@@ -1764,7 +1764,7 @@
     "Source": "Level",
     "SourceTID": 77,
     "StatType": "Attack",
-    "Value": 25,
+    "Value": 250,
     "Description": ""
   },
   {
@@ -1772,7 +1772,7 @@
     "Source": "Level",
     "SourceTID": 77,
     "StatType": "Health",
-    "Value": 228,
+    "Value": 2280,
     "Description": ""
   },
   {
@@ -1780,7 +1780,7 @@
     "Source": "Level",
     "SourceTID": 78,
     "StatType": "Attack",
-    "Value": 25,
+    "Value": 250,
     "Description": ""
   },
   {
@@ -1788,7 +1788,7 @@
     "Source": "Level",
     "SourceTID": 78,
     "StatType": "Health",
-    "Value": 231,
+    "Value": 2310,
     "Description": ""
   },
   {
@@ -1796,7 +1796,7 @@
     "Source": "Level",
     "SourceTID": 79,
     "StatType": "Attack",
-    "Value": 26,
+    "Value": 260,
     "Description": ""
   },
   {
@@ -1804,7 +1804,7 @@
     "Source": "Level",
     "SourceTID": 79,
     "StatType": "Health",
-    "Value": 234,
+    "Value": 2340,
     "Description": ""
   },
   {
@@ -1812,7 +1812,7 @@
     "Source": "Level",
     "SourceTID": 80,
     "StatType": "Attack",
-    "Value": 26,
+    "Value": 260,
     "Description": ""
   },
   {
@@ -1820,7 +1820,7 @@
     "Source": "Level",
     "SourceTID": 80,
     "StatType": "Health",
-    "Value": 237,
+    "Value": 2370,
     "Description": ""
   },
   {
@@ -1828,7 +1828,7 @@
     "Source": "Level",
     "SourceTID": 81,
     "StatType": "Attack",
-    "Value": 26,
+    "Value": 260,
     "Description": ""
   },
   {
@@ -1836,7 +1836,7 @@
     "Source": "Level",
     "SourceTID": 81,
     "StatType": "Health",
-    "Value": 240,
+    "Value": 2400,
     "Description": ""
   },
   {
@@ -1844,7 +1844,7 @@
     "Source": "Level",
     "SourceTID": 82,
     "StatType": "Attack",
-    "Value": 27,
+    "Value": 270,
     "Description": ""
   },
   {
@@ -1852,7 +1852,7 @@
     "Source": "Level",
     "SourceTID": 82,
     "StatType": "Health",
-    "Value": 243,
+    "Value": 2430,
     "Description": ""
   },
   {
@@ -1860,7 +1860,7 @@
     "Source": "Level",
     "SourceTID": 83,
     "StatType": "Attack",
-    "Value": 27,
+    "Value": 270,
     "Description": ""
   },
   {
@@ -1868,7 +1868,7 @@
     "Source": "Level",
     "SourceTID": 83,
     "StatType": "Health",
-    "Value": 246,
+    "Value": 2460,
     "Description": ""
   },
   {
@@ -1876,7 +1876,7 @@
     "Source": "Level",
     "SourceTID": 84,
     "StatType": "Attack",
-    "Value": 27,
+    "Value": 270,
     "Description": ""
   },
   {
@@ -1884,7 +1884,7 @@
     "Source": "Level",
     "SourceTID": 84,
     "StatType": "Health",
-    "Value": 249,
+    "Value": 2490,
     "Description": ""
   },
   {
@@ -1892,7 +1892,7 @@
     "Source": "Level",
     "SourceTID": 85,
     "StatType": "Attack",
-    "Value": 28,
+    "Value": 280,
     "Description": ""
   },
   {
@@ -1900,7 +1900,7 @@
     "Source": "Level",
     "SourceTID": 85,
     "StatType": "Health",
-    "Value": 252,
+    "Value": 2520,
     "Description": ""
   },
   {
@@ -1908,7 +1908,7 @@
     "Source": "Level",
     "SourceTID": 86,
     "StatType": "Attack",
-    "Value": 28,
+    "Value": 280,
     "Description": ""
   },
   {
@@ -1916,7 +1916,7 @@
     "Source": "Level",
     "SourceTID": 86,
     "StatType": "Health",
-    "Value": 255,
+    "Value": 2550,
     "Description": ""
   },
   {
@@ -1924,7 +1924,7 @@
     "Source": "Level",
     "SourceTID": 87,
     "StatType": "Attack",
-    "Value": 28,
+    "Value": 280,
     "Description": ""
   },
   {
@@ -1932,7 +1932,7 @@
     "Source": "Level",
     "SourceTID": 87,
     "StatType": "Health",
-    "Value": 258,
+    "Value": 2580,
     "Description": ""
   },
   {
@@ -1940,7 +1940,7 @@
     "Source": "Level",
     "SourceTID": 88,
     "StatType": "Attack",
-    "Value": 29,
+    "Value": 290,
     "Description": ""
   },
   {
@@ -1948,7 +1948,7 @@
     "Source": "Level",
     "SourceTID": 88,
     "StatType": "Health",
-    "Value": 261,
+    "Value": 2610,
     "Description": ""
   },
   {
@@ -1956,7 +1956,7 @@
     "Source": "Level",
     "SourceTID": 89,
     "StatType": "Attack",
-    "Value": 29,
+    "Value": 290,
     "Description": ""
   },
   {
@@ -1964,7 +1964,7 @@
     "Source": "Level",
     "SourceTID": 89,
     "StatType": "Health",
-    "Value": 264,
+    "Value": 2640,
     "Description": ""
   },
   {
@@ -1972,7 +1972,7 @@
     "Source": "Level",
     "SourceTID": 90,
     "StatType": "Attack",
-    "Value": 29,
+    "Value": 290,
     "Description": ""
   },
   {
@@ -1980,7 +1980,7 @@
     "Source": "Level",
     "SourceTID": 90,
     "StatType": "Health",
-    "Value": 267,
+    "Value": 2670,
     "Description": ""
   },
   {
@@ -1988,7 +1988,7 @@
     "Source": "Level",
     "SourceTID": 91,
     "StatType": "Attack",
-    "Value": 30,
+    "Value": 300,
     "Description": ""
   },
   {
@@ -1996,7 +1996,7 @@
     "Source": "Level",
     "SourceTID": 91,
     "StatType": "Health",
-    "Value": 270,
+    "Value": 2700,
     "Description": ""
   },
   {
@@ -2004,7 +2004,7 @@
     "Source": "Level",
     "SourceTID": 92,
     "StatType": "Attack",
-    "Value": 30,
+    "Value": 300,
     "Description": ""
   },
   {
@@ -2012,7 +2012,7 @@
     "Source": "Level",
     "SourceTID": 92,
     "StatType": "Health",
-    "Value": 273,
+    "Value": 2730,
     "Description": ""
   },
   {
@@ -2020,7 +2020,7 @@
     "Source": "Level",
     "SourceTID": 93,
     "StatType": "Attack",
-    "Value": 30,
+    "Value": 300,
     "Description": ""
   },
   {
@@ -2028,7 +2028,7 @@
     "Source": "Level",
     "SourceTID": 93,
     "StatType": "Health",
-    "Value": 276,
+    "Value": 2760,
     "Description": ""
   },
   {
@@ -2036,7 +2036,7 @@
     "Source": "Level",
     "SourceTID": 94,
     "StatType": "Attack",
-    "Value": 31,
+    "Value": 310,
     "Description": ""
   },
   {
@@ -2044,7 +2044,7 @@
     "Source": "Level",
     "SourceTID": 94,
     "StatType": "Health",
-    "Value": 279,
+    "Value": 2790,
     "Description": ""
   },
   {
@@ -2052,7 +2052,7 @@
     "Source": "Level",
     "SourceTID": 95,
     "StatType": "Attack",
-    "Value": 31,
+    "Value": 310,
     "Description": ""
   },
   {
@@ -2060,7 +2060,7 @@
     "Source": "Level",
     "SourceTID": 95,
     "StatType": "Health",
-    "Value": 282,
+    "Value": 2820,
     "Description": ""
   },
   {
@@ -2068,7 +2068,7 @@
     "Source": "Level",
     "SourceTID": 96,
     "StatType": "Attack",
-    "Value": 31,
+    "Value": 310,
     "Description": ""
   },
   {
@@ -2076,7 +2076,7 @@
     "Source": "Level",
     "SourceTID": 96,
     "StatType": "Health",
-    "Value": 285,
+    "Value": 2850,
     "Description": ""
   },
   {
@@ -2084,7 +2084,7 @@
     "Source": "Level",
     "SourceTID": 97,
     "StatType": "Attack",
-    "Value": 32,
+    "Value": 320,
     "Description": ""
   },
   {
@@ -2092,7 +2092,7 @@
     "Source": "Level",
     "SourceTID": 97,
     "StatType": "Health",
-    "Value": 288,
+    "Value": 2880,
     "Description": ""
   },
   {
@@ -2100,7 +2100,7 @@
     "Source": "Level",
     "SourceTID": 98,
     "StatType": "Attack",
-    "Value": 32,
+    "Value": 320,
     "Description": ""
   },
   {
@@ -2108,7 +2108,7 @@
     "Source": "Level",
     "SourceTID": 98,
     "StatType": "Health",
-    "Value": 291,
+    "Value": 2910,
     "Description": ""
   },
   {
@@ -2116,7 +2116,7 @@
     "Source": "Level",
     "SourceTID": 99,
     "StatType": "Attack",
-    "Value": 32,
+    "Value": 320,
     "Description": ""
   },
   {
@@ -2124,7 +2124,7 @@
     "Source": "Level",
     "SourceTID": 99,
     "StatType": "Health",
-    "Value": 294,
+    "Value": 2940,
     "Description": ""
   },
   {
@@ -2132,7 +2132,7 @@
     "Source": "Level",
     "SourceTID": 100,
     "StatType": "Attack",
-    "Value": 33,
+    "Value": 330,
     "Description": ""
   },
   {
@@ -2140,7 +2140,7 @@
     "Source": "Level",
     "SourceTID": 100,
     "StatType": "Health",
-    "Value": 297,
+    "Value": 2970,
     "Description": ""
   },
   {
@@ -2148,7 +2148,7 @@
     "Source": "Star",
     "SourceTID": 1,
     "StatType": "Attack",
-    "Value": 2,
+    "Value": 20,
     "Description": ""
   },
   {
@@ -2156,7 +2156,7 @@
     "Source": "Star",
     "SourceTID": 1,
     "StatType": "Health",
-    "Value": 12,
+    "Value": 120,
     "Description": ""
   },
   {
@@ -2164,7 +2164,7 @@
     "Source": "Star",
     "SourceTID": 2,
     "StatType": "Attack",
-    "Value": 4,
+    "Value": 40,
     "Description": ""
   },
   {
@@ -2172,7 +2172,7 @@
     "Source": "Star",
     "SourceTID": 2,
     "StatType": "Health",
-    "Value": 24,
+    "Value": 240,
     "Description": ""
   },
   {
@@ -2180,7 +2180,7 @@
     "Source": "Star",
     "SourceTID": 3,
     "StatType": "Attack",
-    "Value": 6,
+    "Value": 60,
     "Description": ""
   },
   {
@@ -2188,7 +2188,7 @@
     "Source": "Star",
     "SourceTID": 3,
     "StatType": "Health",
-    "Value": 36,
+    "Value": 360,
     "Description": ""
   },
   {
@@ -2196,7 +2196,7 @@
     "Source": "Star",
     "SourceTID": 4,
     "StatType": "Attack",
-    "Value": 8,
+    "Value": 80,
     "Description": ""
   },
   {
@@ -2204,7 +2204,7 @@
     "Source": "Star",
     "SourceTID": 4,
     "StatType": "Health",
-    "Value": 48,
+    "Value": 480,
     "Description": ""
   },
   {
@@ -2212,7 +2212,7 @@
     "Source": "Equip",
     "SourceTID": 1001,
     "StatType": "Attack",
-    "Value": 2,
+    "Value": 20,
     "Description": ""
   },
   {
@@ -2220,7 +2220,7 @@
     "Source": "Equip",
     "SourceTID": 1002,
     "StatType": "Attack",
-    "Value": 3,
+    "Value": 30,
     "Description": ""
   },
   {
@@ -2228,7 +2228,7 @@
     "Source": "Equip",
     "SourceTID": 2001,
     "StatType": "Health",
-    "Value": 10,
+    "Value": 100,
     "Description": ""
   },
   {
@@ -2236,7 +2236,7 @@
     "Source": "Equip",
     "SourceTID": 2002,
     "StatType": "Health",
-    "Value": 20,
+    "Value": 200,
     "Description": ""
   },
   {
@@ -2244,7 +2244,7 @@
     "Source": "Equip",
     "SourceTID": 3001,
     "StatType": "Attack",
-    "Value": 1,
+    "Value": 10,
     "Description": ""
   },
   {
@@ -2252,7 +2252,7 @@
     "Source": "Equip",
     "SourceTID": 1101,
     "StatType": "Attack",
-    "Value": 2,
+    "Value": 20,
     "Description": ""
   },
   {
@@ -2260,7 +2260,7 @@
     "Source": "Equip",
     "SourceTID": 1102,
     "StatType": "Attack",
-    "Value": 3,
+    "Value": 30,
     "Description": ""
   },
   {
@@ -2268,7 +2268,7 @@
     "Source": "Equip",
     "SourceTID": 1103,
     "StatType": "Attack",
-    "Value": 4,
+    "Value": 40,
     "Description": ""
   },
   {
@@ -2276,7 +2276,7 @@
     "Source": "Equip",
     "SourceTID": 1104,
     "StatType": "Attack",
-    "Value": 5,
+    "Value": 50,
     "Description": ""
   },
   {
@@ -2284,7 +2284,7 @@
     "Source": "Equip",
     "SourceTID": 1105,
     "StatType": "Attack",
-    "Value": 6,
+    "Value": 60,
     "Description": ""
   },
   {
@@ -2292,7 +2292,7 @@
     "Source": "Equip",
     "SourceTID": 1106,
     "StatType": "Attack",
-    "Value": 7,
+    "Value": 70,
     "Description": ""
   },
   {
@@ -2300,7 +2300,7 @@
     "Source": "Equip",
     "SourceTID": 1201,
     "StatType": "Attack",
-    "Value": 2,
+    "Value": 20,
     "Description": ""
   },
   {
@@ -2308,7 +2308,7 @@
     "Source": "Equip",
     "SourceTID": 1203,
     "StatType": "Attack",
-    "Value": 4,
+    "Value": 40,
     "Description": ""
   },
   {
@@ -2316,7 +2316,7 @@
     "Source": "Equip",
     "SourceTID": 1204,
     "StatType": "Attack",
-    "Value": 5,
+    "Value": 50,
     "Description": ""
   },
   {
@@ -2324,7 +2324,7 @@
     "Source": "Equip",
     "SourceTID": 1205,
     "StatType": "Attack",
-    "Value": 6,
+    "Value": 60,
     "Description": ""
   },
   {
@@ -2332,7 +2332,7 @@
     "Source": "Equip",
     "SourceTID": 1206,
     "StatType": "Attack",
-    "Value": 7,
+    "Value": 70,
     "Description": ""
   },
   {
@@ -2340,7 +2340,7 @@
     "Source": "Equip",
     "SourceTID": 1301,
     "StatType": "Attack",
-    "Value": 2,
+    "Value": 20,
     "Description": ""
   },
   {
@@ -2348,7 +2348,7 @@
     "Source": "Equip",
     "SourceTID": 1302,
     "StatType": "Attack",
-    "Value": 3,
+    "Value": 30,
     "Description": ""
   },
   {
@@ -2356,7 +2356,7 @@
     "Source": "Equip",
     "SourceTID": 1303,
     "StatType": "Attack",
-    "Value": 4,
+    "Value": 40,
     "Description": ""
   },
   {
@@ -2364,7 +2364,7 @@
     "Source": "Equip",
     "SourceTID": 1304,
     "StatType": "Attack",
-    "Value": 5,
+    "Value": 50,
     "Description": ""
   },
   {
@@ -2372,7 +2372,7 @@
     "Source": "Equip",
     "SourceTID": 1305,
     "StatType": "Attack",
-    "Value": 6,
+    "Value": 60,
     "Description": ""
   },
   {
@@ -2380,7 +2380,7 @@
     "Source": "Equip",
     "SourceTID": 1306,
     "StatType": "Attack",
-    "Value": 7,
+    "Value": 70,
     "Description": ""
   },
   {
@@ -2388,7 +2388,7 @@
     "Source": "Equip",
     "SourceTID": 1401,
     "StatType": "Attack",
-    "Value": 2,
+    "Value": 20,
     "Description": ""
   },
   {
@@ -2396,7 +2396,7 @@
     "Source": "Equip",
     "SourceTID": 1402,
     "StatType": "Attack",
-    "Value": 3,
+    "Value": 30,
     "Description": ""
   },
   {
@@ -2404,7 +2404,7 @@
     "Source": "Equip",
     "SourceTID": 1403,
     "StatType": "Attack",
-    "Value": 4,
+    "Value": 40,
     "Description": ""
   },
   {
@@ -2412,7 +2412,7 @@
     "Source": "Equip",
     "SourceTID": 1404,
     "StatType": "Attack",
-    "Value": 5,
+    "Value": 50,
     "Description": ""
   },
   {
@@ -2420,7 +2420,7 @@
     "Source": "Equip",
     "SourceTID": 1405,
     "StatType": "Attack",
-    "Value": 6,
+    "Value": 60,
     "Description": ""
   },
   {
@@ -2428,7 +2428,7 @@
     "Source": "Equip",
     "SourceTID": 1406,
     "StatType": "Attack",
-    "Value": 7,
+    "Value": 70,
     "Description": ""
   },
   {
@@ -2436,7 +2436,7 @@
     "Source": "Equip",
     "SourceTID": 1501,
     "StatType": "Attack",
-    "Value": 2,
+    "Value": 20,
     "Description": ""
   },
   {
@@ -2444,7 +2444,7 @@
     "Source": "Equip",
     "SourceTID": 1502,
     "StatType": "Attack",
-    "Value": 3,
+    "Value": 30,
     "Description": ""
   },
   {
@@ -2452,7 +2452,7 @@
     "Source": "Equip",
     "SourceTID": 1503,
     "StatType": "Attack",
-    "Value": 4,
+    "Value": 40,
     "Description": ""
   },
   {
@@ -2460,7 +2460,7 @@
     "Source": "Equip",
     "SourceTID": 1504,
     "StatType": "Attack",
-    "Value": 5,
+    "Value": 50,
     "Description": ""
   },
   {
@@ -2468,7 +2468,7 @@
     "Source": "Equip",
     "SourceTID": 1505,
     "StatType": "Attack",
-    "Value": 6,
+    "Value": 60,
     "Description": ""
   },
   {
@@ -2476,7 +2476,7 @@
     "Source": "Equip",
     "SourceTID": 1506,
     "StatType": "Attack",
-    "Value": 7,
+    "Value": 70,
     "Description": ""
   },
   {
@@ -2484,7 +2484,7 @@
     "Source": "Equip",
     "SourceTID": 2003,
     "StatType": "Health",
-    "Value": 15,
+    "Value": 150,
     "Description": ""
   },
   {
@@ -2492,7 +2492,7 @@
     "Source": "Equip",
     "SourceTID": 2004,
     "StatType": "Health",
-    "Value": 20,
+    "Value": 200,
     "Description": ""
   },
   {
@@ -2500,7 +2500,7 @@
     "Source": "Equip",
     "SourceTID": 2005,
     "StatType": "Health",
-    "Value": 25,
+    "Value": 250,
     "Description": ""
   },
   {
@@ -2508,7 +2508,7 @@
     "Source": "Equip",
     "SourceTID": 2006,
     "StatType": "Health",
-    "Value": 30,
+    "Value": 300,
     "Description": ""
   },
   {
@@ -2516,7 +2516,7 @@
     "Source": "Equip",
     "SourceTID": 2007,
     "StatType": "Health",
-    "Value": 35,
+    "Value": 350,
     "Description": ""
   },
   {
@@ -2524,7 +2524,7 @@
     "Source": "Equip",
     "SourceTID": 3101,
     "StatType": "Health",
-    "Value": 6,
+    "Value": 60,
     "Description": ""
   },
   {
@@ -2532,7 +2532,7 @@
     "Source": "Equip",
     "SourceTID": 3102,
     "StatType": "Health",
-    "Value": 9,
+    "Value": 90,
     "Description": ""
   },
   {
@@ -2540,7 +2540,7 @@
     "Source": "Equip",
     "SourceTID": 3103,
     "StatType": "Health",
-    "Value": 12,
+    "Value": 120,
     "Description": ""
   },
   {
@@ -2548,7 +2548,7 @@
     "Source": "Equip",
     "SourceTID": 3104,
     "StatType": "Health",
-    "Value": 15,
+    "Value": 150,
     "Description": ""
   },
   {
@@ -2556,7 +2556,7 @@
     "Source": "Equip",
     "SourceTID": 3105,
     "StatType": "Health",
-    "Value": 18,
+    "Value": 180,
     "Description": ""
   },
   {
@@ -2564,7 +2564,7 @@
     "Source": "Equip",
     "SourceTID": 3106,
     "StatType": "Health",
-    "Value": 21,
+    "Value": 210,
     "Description": ""
   },
   {
@@ -2572,7 +2572,7 @@
     "Source": "Equip",
     "SourceTID": 3201,
     "StatType": "Attack",
-    "Value": 1,
+    "Value": 10,
     "Description": ""
   },
   {
@@ -2580,7 +2580,7 @@
     "Source": "Equip",
     "SourceTID": 3202,
     "StatType": "Attack",
-    "Value": 2,
+    "Value": 20,
     "Description": ""
   },
   {
@@ -2588,7 +2588,7 @@
     "Source": "Equip",
     "SourceTID": 3203,
     "StatType": "Attack",
-    "Value": 3,
+    "Value": 30,
     "Description": ""
   },
   {
@@ -2596,7 +2596,7 @@
     "Source": "Equip",
     "SourceTID": 3204,
     "StatType": "Attack",
-    "Value": 4,
+    "Value": 40,
     "Description": ""
   },
   {
@@ -2604,7 +2604,7 @@
     "Source": "Equip",
     "SourceTID": 3205,
     "StatType": "Attack",
-    "Value": 5,
+    "Value": 50,
     "Description": ""
   },
   {
@@ -2612,7 +2612,7 @@
     "Source": "Equip",
     "SourceTID": 3206,
     "StatType": "Attack",
-    "Value": 6,
+    "Value": 60,
     "Description": ""
   },
   {
@@ -2620,7 +2620,7 @@
     "Source": "Equip",
     "SourceTID": 3301,
     "StatType": "Health",
-    "Value": 6,
+    "Value": 60,
     "Description": ""
   },
   {
@@ -2628,7 +2628,7 @@
     "Source": "Equip",
     "SourceTID": 3302,
     "StatType": "Health",
-    "Value": 9,
+    "Value": 90,
     "Description": ""
   },
   {
@@ -2636,7 +2636,7 @@
     "Source": "Equip",
     "SourceTID": 3303,
     "StatType": "Health",
-    "Value": 12,
+    "Value": 120,
     "Description": ""
   },
   {
@@ -2644,7 +2644,7 @@
     "Source": "Equip",
     "SourceTID": 3304,
     "StatType": "Health",
-    "Value": 15,
+    "Value": 150,
     "Description": ""
   },
   {
@@ -2652,7 +2652,7 @@
     "Source": "Equip",
     "SourceTID": 3305,
     "StatType": "Health",
-    "Value": 18,
+    "Value": 180,
     "Description": ""
   },
   {
@@ -2660,7 +2660,7 @@
     "Source": "Equip",
     "SourceTID": 3306,
     "StatType": "Health",
-    "Value": 21,
+    "Value": 210,
     "Description": ""
   },
   {
@@ -2668,7 +2668,7 @@
     "Source": "Equip",
     "SourceTID": 3401,
     "StatType": "Attack",
-    "Value": 1,
+    "Value": 10,
     "Description": ""
   },
   {
@@ -2676,7 +2676,7 @@
     "Source": "Equip",
     "SourceTID": 3402,
     "StatType": "Attack",
-    "Value": 2,
+    "Value": 20,
     "Description": ""
   },
   {
@@ -2684,7 +2684,7 @@
     "Source": "Equip",
     "SourceTID": 3403,
     "StatType": "Attack",
-    "Value": 3,
+    "Value": 30,
     "Description": ""
   },
   {
@@ -2692,7 +2692,7 @@
     "Source": "Equip",
     "SourceTID": 3404,
     "StatType": "Attack",
-    "Value": 4,
+    "Value": 40,
     "Description": ""
   },
   {
@@ -2700,7 +2700,7 @@
     "Source": "Equip",
     "SourceTID": 3405,
     "StatType": "Attack",
-    "Value": 5,
+    "Value": 50,
     "Description": ""
   },
   {
@@ -2708,7 +2708,7 @@
     "Source": "Equip",
     "SourceTID": 3406,
     "StatType": "Attack",
-    "Value": 6,
+    "Value": 60,
     "Description": ""
   },
   {
@@ -2716,7 +2716,7 @@
     "Source": "Equip",
     "SourceTID": 3501,
     "StatType": "Health",
-    "Value": 6,
+    "Value": 60,
     "Description": ""
   },
   {
@@ -2724,7 +2724,7 @@
     "Source": "Equip",
     "SourceTID": 3502,
     "StatType": "Health",
-    "Value": 9,
+    "Value": 90,
     "Description": ""
   },
   {
@@ -2732,7 +2732,7 @@
     "Source": "Equip",
     "SourceTID": 3503,
     "StatType": "Health",
-    "Value": 12,
+    "Value": 120,
     "Description": ""
   },
   {
@@ -2740,7 +2740,7 @@
     "Source": "Equip",
     "SourceTID": 3504,
     "StatType": "Health",
-    "Value": 15,
+    "Value": 150,
     "Description": ""
   },
   {
@@ -2748,7 +2748,7 @@
     "Source": "Equip",
     "SourceTID": 3505,
     "StatType": "Health",
-    "Value": 18,
+    "Value": 180,
     "Description": ""
   },
   {
@@ -2756,7 +2756,7 @@
     "Source": "Equip",
     "SourceTID": 3506,
     "StatType": "Health",
-    "Value": 21,
+    "Value": 210,
     "Description": ""
   },
   {
@@ -2764,7 +2764,7 @@
     "Source": "Character",
     "SourceTID": 1037,
     "StatType": "Attack",
-    "Value": 13,
+    "Value": 130,
     "Description": ""
   },
   {
@@ -2772,7 +2772,7 @@
     "Source": "Character",
     "SourceTID": 1037,
     "StatType": "Health",
-    "Value": 126,
+    "Value": 1260,
     "Description": ""
   },
   {
@@ -2780,7 +2780,7 @@
     "Source": "Character",
     "SourceTID": 1038,
     "StatType": "Attack",
-    "Value": 12,
+    "Value": 120,
     "Description": ""
   },
   {
@@ -2788,7 +2788,7 @@
     "Source": "Character",
     "SourceTID": 1038,
     "StatType": "Health",
-    "Value": 116,
+    "Value": 1160,
     "Description": ""
   },
   {
@@ -2796,7 +2796,7 @@
     "Source": "Character",
     "SourceTID": 1039,
     "StatType": "Attack",
-    "Value": 14,
+    "Value": 140,
     "Description": ""
   },
   {
@@ -2804,7 +2804,7 @@
     "Source": "Character",
     "SourceTID": 1039,
     "StatType": "Health",
-    "Value": 138,
+    "Value": 1380,
     "Description": ""
   },
   {
@@ -2812,7 +2812,7 @@
     "Source": "Character",
     "SourceTID": 1040,
     "StatType": "Attack",
-    "Value": 12,
+    "Value": 120,
     "Description": ""
   },
   {
@@ -2820,7 +2820,7 @@
     "Source": "Character",
     "SourceTID": 1040,
     "StatType": "Health",
-    "Value": 112,
+    "Value": 1120,
     "Description": ""
   },
   {
@@ -2828,7 +2828,7 @@
     "Source": "Character",
     "SourceTID": 1041,
     "StatType": "Attack",
-    "Value": 13,
+    "Value": 130,
     "Description": ""
   },
   {
@@ -2836,7 +2836,7 @@
     "Source": "Character",
     "SourceTID": 1041,
     "StatType": "Health",
-    "Value": 126,
+    "Value": 1260,
     "Description": ""
   }
 ]
