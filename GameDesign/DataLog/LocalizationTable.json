@@ -10865,6 +10865,46 @@
     "EN": "Potion Threshold"
   },
   {
+    "Key": "UserTrait.501.Name",
+    "KR": "자원 칸 +",
+    "EN": "Resource Slots +"
+  },
+  {
+    "Key": "UserTrait.502.Name",
+    "KR": "캐릭터 칸 +",
+    "EN": "Character Slots +"
+  },
+  {
+    "Key": "UserTrait.503.Name",
+    "KR": "장비 칸 +",
+    "EN": "Equipment Slots +"
+  },
+  {
+    "Key": "UserTrait.504.Name",
+    "KR": "레이드 티켓 최대치 +",
+    "EN": "Raid Ticket Cap +"
+  },
+  {
+    "Key": "UserTrait.505.Name",
+    "KR": "작업 속도 부스트",
+    "EN": "Work Speed Boost"
+  },
+  {
+    "Key": "UserTrait.506.Name",
+    "KR": "산출량 부스트",
+    "EN": "Yield Boost"
+  },
+  {
+    "Key": "UserTrait.507.Name",
+    "KR": "경험치 부스트",
+    "EN": "EXP Boost"
+  },
+  {
+    "Key": "UserTrait.508.Name",
+    "KR": "골드 부스트",
+    "EN": "Gold Boost"
+  },
+  {
     "Key": "UI.Inventory.Sell",
     "KR": "판매",
     "EN": "Sell"
