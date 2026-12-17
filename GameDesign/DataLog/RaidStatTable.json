@@ -2838,5 +2838,5285 @@
     "StatType": "Health",
     "Value": 1260,
     "Description": ""
+  },
+  {
+    "RaidStatTID": 401011011,
+    "Source": "Equip",
+    "SourceTID": 101101,
+    "StatType": "Attack",
+    "Value": 22,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 401011021,
+    "Source": "Equip",
+    "SourceTID": 101102,
+    "StatType": "Attack",
+    "Value": 33,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 401011031,
+    "Source": "Equip",
+    "SourceTID": 101103,
+    "StatType": "Attack",
+    "Value": 44,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 401011041,
+    "Source": "Equip",
+    "SourceTID": 101104,
+    "StatType": "Attack",
+    "Value": 55,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 401011051,
+    "Source": "Equip",
+    "SourceTID": 101105,
+    "StatType": "Attack",
+    "Value": 66,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 401011061,
+    "Source": "Equip",
+    "SourceTID": 101106,
+    "StatType": "Attack",
+    "Value": 77,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 401012011,
+    "Source": "Equip",
+    "SourceTID": 101201,
+    "StatType": "Attack",
+    "Value": 22,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 401012021,
+    "Source": "Equip",
+    "SourceTID": 101202,
+    "StatType": "Attack",
+    "Value": 33,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 401012031,
+    "Source": "Equip",
+    "SourceTID": 101203,
+    "StatType": "Attack",
+    "Value": 44,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 401012041,
+    "Source": "Equip",
+    "SourceTID": 101204,
+    "StatType": "Attack",
+    "Value": 55,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 401012051,
+    "Source": "Equip",
+    "SourceTID": 101205,
+    "StatType": "Attack",
+    "Value": 66,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 401012061,
+    "Source": "Equip",
+    "SourceTID": 101206,
+    "StatType": "Attack",
+    "Value": 77,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 401013011,
+    "Source": "Equip",
+    "SourceTID": 101301,
+    "StatType": "Attack",
+    "Value": 22,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 401013021,
+    "Source": "Equip",
+    "SourceTID": 101302,
+    "StatType": "Attack",
+    "Value": 33,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 401013031,
+    "Source": "Equip",
+    "SourceTID": 101303,
+    "StatType": "Attack",
+    "Value": 44,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 401013041,
+    "Source": "Equip",
+    "SourceTID": 101304,
+    "StatType": "Attack",
+    "Value": 55,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 401013051,
+    "Source": "Equip",
+    "SourceTID": 101305,
+    "StatType": "Attack",
+    "Value": 66,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 401013061,
+    "Source": "Equip",
+    "SourceTID": 101306,
+    "StatType": "Attack",
+    "Value": 77,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 401014011,
+    "Source": "Equip",
+    "SourceTID": 101401,
+    "StatType": "Attack",
+    "Value": 22,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 401014021,
+    "Source": "Equip",
+    "SourceTID": 101402,
+    "StatType": "Attack",
+    "Value": 33,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 401014031,
+    "Source": "Equip",
+    "SourceTID": 101403,
+    "StatType": "Attack",
+    "Value": 44,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 401014041,
+    "Source": "Equip",
+    "SourceTID": 101404,
+    "StatType": "Attack",
+    "Value": 55,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 401014051,
+    "Source": "Equip",
+    "SourceTID": 101405,
+    "StatType": "Attack",
+    "Value": 66,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 401014061,
+    "Source": "Equip",
+    "SourceTID": 101406,
+    "StatType": "Attack",
+    "Value": 77,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 401015011,
+    "Source": "Equip",
+    "SourceTID": 101501,
+    "StatType": "Attack",
+    "Value": 22,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 401015021,
+    "Source": "Equip",
+    "SourceTID": 101502,
+    "StatType": "Attack",
+    "Value": 33,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 401015031,
+    "Source": "Equip",
+    "SourceTID": 101503,
+    "StatType": "Attack",
+    "Value": 44,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 401015041,
+    "Source": "Equip",
+    "SourceTID": 101504,
+    "StatType": "Attack",
+    "Value": 55,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 401015051,
+    "Source": "Equip",
+    "SourceTID": 101505,
+    "StatType": "Attack",
+    "Value": 66,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 401015061,
+    "Source": "Equip",
+    "SourceTID": 101506,
+    "StatType": "Attack",
+    "Value": 77,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 401020012,
+    "Source": "Equip",
+    "SourceTID": 102001,
+    "StatType": "Health",
+    "Value": 110,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 401020022,
+    "Source": "Equip",
+    "SourceTID": 102002,
+    "StatType": "Health",
+    "Value": 165,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 401020032,
+    "Source": "Equip",
+    "SourceTID": 102003,
+    "StatType": "Health",
+    "Value": 220,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 401020042,
+    "Source": "Equip",
+    "SourceTID": 102004,
+    "StatType": "Health",
+    "Value": 275,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 401020052,
+    "Source": "Equip",
+    "SourceTID": 102005,
+    "StatType": "Health",
+    "Value": 330,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 401020062,
+    "Source": "Equip",
+    "SourceTID": 102006,
+    "StatType": "Health",
+    "Value": 385,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 401031012,
+    "Source": "Equip",
+    "SourceTID": 103101,
+    "StatType": "Health",
+    "Value": 66,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 401031022,
+    "Source": "Equip",
+    "SourceTID": 103102,
+    "StatType": "Health",
+    "Value": 99,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 401031032,
+    "Source": "Equip",
+    "SourceTID": 103103,
+    "StatType": "Health",
+    "Value": 132,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 401031042,
+    "Source": "Equip",
+    "SourceTID": 103104,
+    "StatType": "Health",
+    "Value": 165,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 401031052,
+    "Source": "Equip",
+    "SourceTID": 103105,
+    "StatType": "Health",
+    "Value": 198,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 401031062,
+    "Source": "Equip",
+    "SourceTID": 103106,
+    "StatType": "Health",
+    "Value": 231,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 401032011,
+    "Source": "Equip",
+    "SourceTID": 103201,
+    "StatType": "Attack",
+    "Value": 11,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 401032021,
+    "Source": "Equip",
+    "SourceTID": 103202,
+    "StatType": "Attack",
+    "Value": 22,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 401032031,
+    "Source": "Equip",
+    "SourceTID": 103203,
+    "StatType": "Attack",
+    "Value": 33,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 401032041,
+    "Source": "Equip",
+    "SourceTID": 103204,
+    "StatType": "Attack",
+    "Value": 44,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 401032051,
+    "Source": "Equip",
+    "SourceTID": 103205,
+    "StatType": "Attack",
+    "Value": 55,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 401032061,
+    "Source": "Equip",
+    "SourceTID": 103206,
+    "StatType": "Attack",
+    "Value": 66,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 401033012,
+    "Source": "Equip",
+    "SourceTID": 103301,
+    "StatType": "Health",
+    "Value": 66,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 401033022,
+    "Source": "Equip",
+    "SourceTID": 103302,
+    "StatType": "Health",
+    "Value": 99,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 401033032,
+    "Source": "Equip",
+    "SourceTID": 103303,
+    "StatType": "Health",
+    "Value": 132,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 401033042,
+    "Source": "Equip",
+    "SourceTID": 103304,
+    "StatType": "Health",
+    "Value": 165,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 401033052,
+    "Source": "Equip",
+    "SourceTID": 103305,
+    "StatType": "Health",
+    "Value": 198,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 401033062,
+    "Source": "Equip",
+    "SourceTID": 103306,
+    "StatType": "Health",
+    "Value": 231,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 401034011,
+    "Source": "Equip",
+    "SourceTID": 103401,
+    "StatType": "Attack",
+    "Value": 11,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 401034021,
+    "Source": "Equip",
+    "SourceTID": 103402,
+    "StatType": "Attack",
+    "Value": 22,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 401034031,
+    "Source": "Equip",
+    "SourceTID": 103403,
+    "StatType": "Attack",
+    "Value": 33,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 401034041,
+    "Source": "Equip",
+    "SourceTID": 103404,
+    "StatType": "Attack",
+    "Value": 44,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 401034051,
+    "Source": "Equip",
+    "SourceTID": 103405,
+    "StatType": "Attack",
+    "Value": 55,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 401034061,
+    "Source": "Equip",
+    "SourceTID": 103406,
+    "StatType": "Attack",
+    "Value": 66,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 401035012,
+    "Source": "Equip",
+    "SourceTID": 103501,
+    "StatType": "Health",
+    "Value": 66,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 401035022,
+    "Source": "Equip",
+    "SourceTID": 103502,
+    "StatType": "Health",
+    "Value": 99,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 401035032,
+    "Source": "Equip",
+    "SourceTID": 103503,
+    "StatType": "Health",
+    "Value": 132,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 401035042,
+    "Source": "Equip",
+    "SourceTID": 103504,
+    "StatType": "Health",
+    "Value": 165,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 401035052,
+    "Source": "Equip",
+    "SourceTID": 103505,
+    "StatType": "Health",
+    "Value": 198,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 401035062,
+    "Source": "Equip",
+    "SourceTID": 103506,
+    "StatType": "Health",
+    "Value": 231,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 402011011,
+    "Source": "Equip",
+    "SourceTID": 201101,
+    "StatType": "Attack",
+    "Value": 24,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 402011021,
+    "Source": "Equip",
+    "SourceTID": 201102,
+    "StatType": "Attack",
+    "Value": 36,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 402011031,
+    "Source": "Equip",
+    "SourceTID": 201103,
+    "StatType": "Attack",
+    "Value": 48,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 402011041,
+    "Source": "Equip",
+    "SourceTID": 201104,
+    "StatType": "Attack",
+    "Value": 60,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 402011051,
+    "Source": "Equip",
+    "SourceTID": 201105,
+    "StatType": "Attack",
+    "Value": 72,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 402011061,
+    "Source": "Equip",
+    "SourceTID": 201106,
+    "StatType": "Attack",
+    "Value": 84,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 402012011,
+    "Source": "Equip",
+    "SourceTID": 201201,
+    "StatType": "Attack",
+    "Value": 24,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 402012021,
+    "Source": "Equip",
+    "SourceTID": 201202,
+    "StatType": "Attack",
+    "Value": 36,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 402012031,
+    "Source": "Equip",
+    "SourceTID": 201203,
+    "StatType": "Attack",
+    "Value": 48,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 402012041,
+    "Source": "Equip",
+    "SourceTID": 201204,
+    "StatType": "Attack",
+    "Value": 60,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 402012051,
+    "Source": "Equip",
+    "SourceTID": 201205,
+    "StatType": "Attack",
+    "Value": 72,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 402012061,
+    "Source": "Equip",
+    "SourceTID": 201206,
+    "StatType": "Attack",
+    "Value": 84,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 402013011,
+    "Source": "Equip",
+    "SourceTID": 201301,
+    "StatType": "Attack",
+    "Value": 24,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 402013021,
+    "Source": "Equip",
+    "SourceTID": 201302,
+    "StatType": "Attack",
+    "Value": 36,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 402013031,
+    "Source": "Equip",
+    "SourceTID": 201303,
+    "StatType": "Attack",
+    "Value": 48,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 402013041,
+    "Source": "Equip",
+    "SourceTID": 201304,
+    "StatType": "Attack",
+    "Value": 60,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 402013051,
+    "Source": "Equip",
+    "SourceTID": 201305,
+    "StatType": "Attack",
+    "Value": 72,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 402013061,
+    "Source": "Equip",
+    "SourceTID": 201306,
+    "StatType": "Attack",
+    "Value": 84,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 402014011,
+    "Source": "Equip",
+    "SourceTID": 201401,
+    "StatType": "Attack",
+    "Value": 24,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 402014021,
+    "Source": "Equip",
+    "SourceTID": 201402,
+    "StatType": "Attack",
+    "Value": 36,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 402014031,
+    "Source": "Equip",
+    "SourceTID": 201403,
+    "StatType": "Attack",
+    "Value": 48,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 402014041,
+    "Source": "Equip",
+    "SourceTID": 201404,
+    "StatType": "Attack",
+    "Value": 60,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 402014051,
+    "Source": "Equip",
+    "SourceTID": 201405,
+    "StatType": "Attack",
+    "Value": 72,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 402014061,
+    "Source": "Equip",
+    "SourceTID": 201406,
+    "StatType": "Attack",
+    "Value": 84,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 402015011,
+    "Source": "Equip",
+    "SourceTID": 201501,
+    "StatType": "Attack",
+    "Value": 24,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 402015021,
+    "Source": "Equip",
+    "SourceTID": 201502,
+    "StatType": "Attack",
+    "Value": 36,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 402015031,
+    "Source": "Equip",
+    "SourceTID": 201503,
+    "StatType": "Attack",
+    "Value": 48,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 402015041,
+    "Source": "Equip",
+    "SourceTID": 201504,
+    "StatType": "Attack",
+    "Value": 60,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 402015051,
+    "Source": "Equip",
+    "SourceTID": 201505,
+    "StatType": "Attack",
+    "Value": 72,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 402015061,
+    "Source": "Equip",
+    "SourceTID": 201506,
+    "StatType": "Attack",
+    "Value": 84,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 402020012,
+    "Source": "Equip",
+    "SourceTID": 202001,
+    "StatType": "Health",
+    "Value": 120,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 402020022,
+    "Source": "Equip",
+    "SourceTID": 202002,
+    "StatType": "Health",
+    "Value": 180,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 402020032,
+    "Source": "Equip",
+    "SourceTID": 202003,
+    "StatType": "Health",
+    "Value": 240,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 402020042,
+    "Source": "Equip",
+    "SourceTID": 202004,
+    "StatType": "Health",
+    "Value": 300,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 402020052,
+    "Source": "Equip",
+    "SourceTID": 202005,
+    "StatType": "Health",
+    "Value": 360,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 402020062,
+    "Source": "Equip",
+    "SourceTID": 202006,
+    "StatType": "Health",
+    "Value": 420,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 402031012,
+    "Source": "Equip",
+    "SourceTID": 203101,
+    "StatType": "Health",
+    "Value": 72,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 402031022,
+    "Source": "Equip",
+    "SourceTID": 203102,
+    "StatType": "Health",
+    "Value": 108,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 402031032,
+    "Source": "Equip",
+    "SourceTID": 203103,
+    "StatType": "Health",
+    "Value": 144,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 402031042,
+    "Source": "Equip",
+    "SourceTID": 203104,
+    "StatType": "Health",
+    "Value": 180,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 402031052,
+    "Source": "Equip",
+    "SourceTID": 203105,
+    "StatType": "Health",
+    "Value": 216,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 402031062,
+    "Source": "Equip",
+    "SourceTID": 203106,
+    "StatType": "Health",
+    "Value": 252,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 402032011,
+    "Source": "Equip",
+    "SourceTID": 203201,
+    "StatType": "Attack",
+    "Value": 12,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 402032021,
+    "Source": "Equip",
+    "SourceTID": 203202,
+    "StatType": "Attack",
+    "Value": 24,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 402032031,
+    "Source": "Equip",
+    "SourceTID": 203203,
+    "StatType": "Attack",
+    "Value": 36,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 402032041,
+    "Source": "Equip",
+    "SourceTID": 203204,
+    "StatType": "Attack",
+    "Value": 48,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 402032051,
+    "Source": "Equip",
+    "SourceTID": 203205,
+    "StatType": "Attack",
+    "Value": 60,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 402032061,
+    "Source": "Equip",
+    "SourceTID": 203206,
+    "StatType": "Attack",
+    "Value": 72,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 402033012,
+    "Source": "Equip",
+    "SourceTID": 203301,
+    "StatType": "Health",
+    "Value": 72,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 402033022,
+    "Source": "Equip",
+    "SourceTID": 203302,
+    "StatType": "Health",
+    "Value": 108,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 402033032,
+    "Source": "Equip",
+    "SourceTID": 203303,
+    "StatType": "Health",
+    "Value": 144,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 402033042,
+    "Source": "Equip",
+    "SourceTID": 203304,
+    "StatType": "Health",
+    "Value": 180,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 402033052,
+    "Source": "Equip",
+    "SourceTID": 203305,
+    "StatType": "Health",
+    "Value": 216,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 402033062,
+    "Source": "Equip",
+    "SourceTID": 203306,
+    "StatType": "Health",
+    "Value": 252,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 402034011,
+    "Source": "Equip",
+    "SourceTID": 203401,
+    "StatType": "Attack",
+    "Value": 12,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 402034021,
+    "Source": "Equip",
+    "SourceTID": 203402,
+    "StatType": "Attack",
+    "Value": 24,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 402034031,
+    "Source": "Equip",
+    "SourceTID": 203403,
+    "StatType": "Attack",
+    "Value": 36,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 402034041,
+    "Source": "Equip",
+    "SourceTID": 203404,
+    "StatType": "Attack",
+    "Value": 48,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 402034051,
+    "Source": "Equip",
+    "SourceTID": 203405,
+    "StatType": "Attack",
+    "Value": 60,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 402034061,
+    "Source": "Equip",
+    "SourceTID": 203406,
+    "StatType": "Attack",
+    "Value": 72,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 402035012,
+    "Source": "Equip",
+    "SourceTID": 203501,
+    "StatType": "Health",
+    "Value": 72,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 402035022,
+    "Source": "Equip",
+    "SourceTID": 203502,
+    "StatType": "Health",
+    "Value": 108,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 402035032,
+    "Source": "Equip",
+    "SourceTID": 203503,
+    "StatType": "Health",
+    "Value": 144,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 402035042,
+    "Source": "Equip",
+    "SourceTID": 203504,
+    "StatType": "Health",
+    "Value": 180,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 402035052,
+    "Source": "Equip",
+    "SourceTID": 203505,
+    "StatType": "Health",
+    "Value": 216,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 402035062,
+    "Source": "Equip",
+    "SourceTID": 203506,
+    "StatType": "Health",
+    "Value": 252,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 403011011,
+    "Source": "Equip",
+    "SourceTID": 301101,
+    "StatType": "Attack",
+    "Value": 26,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 403011021,
+    "Source": "Equip",
+    "SourceTID": 301102,
+    "StatType": "Attack",
+    "Value": 39,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 403011031,
+    "Source": "Equip",
+    "SourceTID": 301103,
+    "StatType": "Attack",
+    "Value": 52,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 403011041,
+    "Source": "Equip",
+    "SourceTID": 301104,
+    "StatType": "Attack",
+    "Value": 65,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 403011051,
+    "Source": "Equip",
+    "SourceTID": 301105,
+    "StatType": "Attack",
+    "Value": 78,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 403011061,
+    "Source": "Equip",
+    "SourceTID": 301106,
+    "StatType": "Attack",
+    "Value": 91,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 403012011,
+    "Source": "Equip",
+    "SourceTID": 301201,
+    "StatType": "Attack",
+    "Value": 26,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 403012021,
+    "Source": "Equip",
+    "SourceTID": 301202,
+    "StatType": "Attack",
+    "Value": 39,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 403012031,
+    "Source": "Equip",
+    "SourceTID": 301203,
+    "StatType": "Attack",
+    "Value": 52,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 403012041,
+    "Source": "Equip",
+    "SourceTID": 301204,
+    "StatType": "Attack",
+    "Value": 65,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 403012051,
+    "Source": "Equip",
+    "SourceTID": 301205,
+    "StatType": "Attack",
+    "Value": 78,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 403012061,
+    "Source": "Equip",
+    "SourceTID": 301206,
+    "StatType": "Attack",
+    "Value": 91,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 403013011,
+    "Source": "Equip",
+    "SourceTID": 301301,
+    "StatType": "Attack",
+    "Value": 26,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 403013021,
+    "Source": "Equip",
+    "SourceTID": 301302,
+    "StatType": "Attack",
+    "Value": 39,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 403013031,
+    "Source": "Equip",
+    "SourceTID": 301303,
+    "StatType": "Attack",
+    "Value": 52,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 403013041,
+    "Source": "Equip",
+    "SourceTID": 301304,
+    "StatType": "Attack",
+    "Value": 65,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 403013051,
+    "Source": "Equip",
+    "SourceTID": 301305,
+    "StatType": "Attack",
+    "Value": 78,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 403013061,
+    "Source": "Equip",
+    "SourceTID": 301306,
+    "StatType": "Attack",
+    "Value": 91,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 403014011,
+    "Source": "Equip",
+    "SourceTID": 301401,
+    "StatType": "Attack",
+    "Value": 26,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 403014021,
+    "Source": "Equip",
+    "SourceTID": 301402,
+    "StatType": "Attack",
+    "Value": 39,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 403014031,
+    "Source": "Equip",
+    "SourceTID": 301403,
+    "StatType": "Attack",
+    "Value": 52,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 403014041,
+    "Source": "Equip",
+    "SourceTID": 301404,
+    "StatType": "Attack",
+    "Value": 65,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 403014051,
+    "Source": "Equip",
+    "SourceTID": 301405,
+    "StatType": "Attack",
+    "Value": 78,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 403014061,
+    "Source": "Equip",
+    "SourceTID": 301406,
+    "StatType": "Attack",
+    "Value": 91,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 403015011,
+    "Source": "Equip",
+    "SourceTID": 301501,
+    "StatType": "Attack",
+    "Value": 26,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 403015021,
+    "Source": "Equip",
+    "SourceTID": 301502,
+    "StatType": "Attack",
+    "Value": 39,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 403015031,
+    "Source": "Equip",
+    "SourceTID": 301503,
+    "StatType": "Attack",
+    "Value": 52,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 403015041,
+    "Source": "Equip",
+    "SourceTID": 301504,
+    "StatType": "Attack",
+    "Value": 65,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 403015051,
+    "Source": "Equip",
+    "SourceTID": 301505,
+    "StatType": "Attack",
+    "Value": 78,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 403015061,
+    "Source": "Equip",
+    "SourceTID": 301506,
+    "StatType": "Attack",
+    "Value": 91,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 403020012,
+    "Source": "Equip",
+    "SourceTID": 302001,
+    "StatType": "Health",
+    "Value": 130,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 403020022,
+    "Source": "Equip",
+    "SourceTID": 302002,
+    "StatType": "Health",
+    "Value": 195,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 403020032,
+    "Source": "Equip",
+    "SourceTID": 302003,
+    "StatType": "Health",
+    "Value": 260,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 403020042,
+    "Source": "Equip",
+    "SourceTID": 302004,
+    "StatType": "Health",
+    "Value": 325,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 403020052,
+    "Source": "Equip",
+    "SourceTID": 302005,
+    "StatType": "Health",
+    "Value": 390,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 403020062,
+    "Source": "Equip",
+    "SourceTID": 302006,
+    "StatType": "Health",
+    "Value": 455,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 403031012,
+    "Source": "Equip",
+    "SourceTID": 303101,
+    "StatType": "Health",
+    "Value": 78,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 403031022,
+    "Source": "Equip",
+    "SourceTID": 303102,
+    "StatType": "Health",
+    "Value": 117,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 403031032,
+    "Source": "Equip",
+    "SourceTID": 303103,
+    "StatType": "Health",
+    "Value": 156,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 403031042,
+    "Source": "Equip",
+    "SourceTID": 303104,
+    "StatType": "Health",
+    "Value": 195,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 403031052,
+    "Source": "Equip",
+    "SourceTID": 303105,
+    "StatType": "Health",
+    "Value": 234,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 403031062,
+    "Source": "Equip",
+    "SourceTID": 303106,
+    "StatType": "Health",
+    "Value": 273,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 403032011,
+    "Source": "Equip",
+    "SourceTID": 303201,
+    "StatType": "Attack",
+    "Value": 13,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 403032021,
+    "Source": "Equip",
+    "SourceTID": 303202,
+    "StatType": "Attack",
+    "Value": 26,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 403032031,
+    "Source": "Equip",
+    "SourceTID": 303203,
+    "StatType": "Attack",
+    "Value": 39,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 403032041,
+    "Source": "Equip",
+    "SourceTID": 303204,
+    "StatType": "Attack",
+    "Value": 52,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 403032051,
+    "Source": "Equip",
+    "SourceTID": 303205,
+    "StatType": "Attack",
+    "Value": 65,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 403032061,
+    "Source": "Equip",
+    "SourceTID": 303206,
+    "StatType": "Attack",
+    "Value": 78,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 403033012,
+    "Source": "Equip",
+    "SourceTID": 303301,
+    "StatType": "Health",
+    "Value": 78,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 403033022,
+    "Source": "Equip",
+    "SourceTID": 303302,
+    "StatType": "Health",
+    "Value": 117,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 403033032,
+    "Source": "Equip",
+    "SourceTID": 303303,
+    "StatType": "Health",
+    "Value": 156,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 403033042,
+    "Source": "Equip",
+    "SourceTID": 303304,
+    "StatType": "Health",
+    "Value": 195,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 403033052,
+    "Source": "Equip",
+    "SourceTID": 303305,
+    "StatType": "Health",
+    "Value": 234,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 403033062,
+    "Source": "Equip",
+    "SourceTID": 303306,
+    "StatType": "Health",
+    "Value": 273,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 403034011,
+    "Source": "Equip",
+    "SourceTID": 303401,
+    "StatType": "Attack",
+    "Value": 13,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 403034021,
+    "Source": "Equip",
+    "SourceTID": 303402,
+    "StatType": "Attack",
+    "Value": 26,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 403034031,
+    "Source": "Equip",
+    "SourceTID": 303403,
+    "StatType": "Attack",
+    "Value": 39,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 403034041,
+    "Source": "Equip",
+    "SourceTID": 303404,
+    "StatType": "Attack",
+    "Value": 52,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 403034051,
+    "Source": "Equip",
+    "SourceTID": 303405,
+    "StatType": "Attack",
+    "Value": 65,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 403034061,
+    "Source": "Equip",
+    "SourceTID": 303406,
+    "StatType": "Attack",
+    "Value": 78,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 403035012,
+    "Source": "Equip",
+    "SourceTID": 303501,
+    "StatType": "Health",
+    "Value": 78,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 403035022,
+    "Source": "Equip",
+    "SourceTID": 303502,
+    "StatType": "Health",
+    "Value": 117,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 403035032,
+    "Source": "Equip",
+    "SourceTID": 303503,
+    "StatType": "Health",
+    "Value": 156,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 403035042,
+    "Source": "Equip",
+    "SourceTID": 303504,
+    "StatType": "Health",
+    "Value": 195,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 403035052,
+    "Source": "Equip",
+    "SourceTID": 303505,
+    "StatType": "Health",
+    "Value": 234,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 403035062,
+    "Source": "Equip",
+    "SourceTID": 303506,
+    "StatType": "Health",
+    "Value": 273,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 404011011,
+    "Source": "Equip",
+    "SourceTID": 401101,
+    "StatType": "Attack",
+    "Value": 28,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 404011021,
+    "Source": "Equip",
+    "SourceTID": 401102,
+    "StatType": "Attack",
+    "Value": 42,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 404011031,
+    "Source": "Equip",
+    "SourceTID": 401103,
+    "StatType": "Attack",
+    "Value": 56,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 404011041,
+    "Source": "Equip",
+    "SourceTID": 401104,
+    "StatType": "Attack",
+    "Value": 70,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 404011051,
+    "Source": "Equip",
+    "SourceTID": 401105,
+    "StatType": "Attack",
+    "Value": 84,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 404011061,
+    "Source": "Equip",
+    "SourceTID": 401106,
+    "StatType": "Attack",
+    "Value": 98,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 404012011,
+    "Source": "Equip",
+    "SourceTID": 401201,
+    "StatType": "Attack",
+    "Value": 28,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 404012021,
+    "Source": "Equip",
+    "SourceTID": 401202,
+    "StatType": "Attack",
+    "Value": 42,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 404012031,
+    "Source": "Equip",
+    "SourceTID": 401203,
+    "StatType": "Attack",
+    "Value": 56,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 404012041,
+    "Source": "Equip",
+    "SourceTID": 401204,
+    "StatType": "Attack",
+    "Value": 70,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 404012051,
+    "Source": "Equip",
+    "SourceTID": 401205,
+    "StatType": "Attack",
+    "Value": 84,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 404012061,
+    "Source": "Equip",
+    "SourceTID": 401206,
+    "StatType": "Attack",
+    "Value": 98,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 404013011,
+    "Source": "Equip",
+    "SourceTID": 401301,
+    "StatType": "Attack",
+    "Value": 28,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 404013021,
+    "Source": "Equip",
+    "SourceTID": 401302,
+    "StatType": "Attack",
+    "Value": 42,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 404013031,
+    "Source": "Equip",
+    "SourceTID": 401303,
+    "StatType": "Attack",
+    "Value": 56,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 404013041,
+    "Source": "Equip",
+    "SourceTID": 401304,
+    "StatType": "Attack",
+    "Value": 70,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 404013051,
+    "Source": "Equip",
+    "SourceTID": 401305,
+    "StatType": "Attack",
+    "Value": 84,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 404013061,
+    "Source": "Equip",
+    "SourceTID": 401306,
+    "StatType": "Attack",
+    "Value": 98,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 404014011,
+    "Source": "Equip",
+    "SourceTID": 401401,
+    "StatType": "Attack",
+    "Value": 28,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 404014021,
+    "Source": "Equip",
+    "SourceTID": 401402,
+    "StatType": "Attack",
+    "Value": 42,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 404014031,
+    "Source": "Equip",
+    "SourceTID": 401403,
+    "StatType": "Attack",
+    "Value": 56,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 404014041,
+    "Source": "Equip",
+    "SourceTID": 401404,
+    "StatType": "Attack",
+    "Value": 70,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 404014051,
+    "Source": "Equip",
+    "SourceTID": 401405,
+    "StatType": "Attack",
+    "Value": 84,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 404014061,
+    "Source": "Equip",
+    "SourceTID": 401406,
+    "StatType": "Attack",
+    "Value": 98,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 404015011,
+    "Source": "Equip",
+    "SourceTID": 401501,
+    "StatType": "Attack",
+    "Value": 28,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 404015021,
+    "Source": "Equip",
+    "SourceTID": 401502,
+    "StatType": "Attack",
+    "Value": 42,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 404015031,
+    "Source": "Equip",
+    "SourceTID": 401503,
+    "StatType": "Attack",
+    "Value": 56,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 404015041,
+    "Source": "Equip",
+    "SourceTID": 401504,
+    "StatType": "Attack",
+    "Value": 70,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 404015051,
+    "Source": "Equip",
+    "SourceTID": 401505,
+    "StatType": "Attack",
+    "Value": 84,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 404015061,
+    "Source": "Equip",
+    "SourceTID": 401506,
+    "StatType": "Attack",
+    "Value": 98,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 404020012,
+    "Source": "Equip",
+    "SourceTID": 402001,
+    "StatType": "Health",
+    "Value": 140,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 404020022,
+    "Source": "Equip",
+    "SourceTID": 402002,
+    "StatType": "Health",
+    "Value": 210,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 404020032,
+    "Source": "Equip",
+    "SourceTID": 402003,
+    "StatType": "Health",
+    "Value": 280,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 404020042,
+    "Source": "Equip",
+    "SourceTID": 402004,
+    "StatType": "Health",
+    "Value": 350,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 404020052,
+    "Source": "Equip",
+    "SourceTID": 402005,
+    "StatType": "Health",
+    "Value": 420,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 404020062,
+    "Source": "Equip",
+    "SourceTID": 402006,
+    "StatType": "Health",
+    "Value": 490,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 404031012,
+    "Source": "Equip",
+    "SourceTID": 403101,
+    "StatType": "Health",
+    "Value": 84,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 404031022,
+    "Source": "Equip",
+    "SourceTID": 403102,
+    "StatType": "Health",
+    "Value": 126,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 404031032,
+    "Source": "Equip",
+    "SourceTID": 403103,
+    "StatType": "Health",
+    "Value": 168,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 404031042,
+    "Source": "Equip",
+    "SourceTID": 403104,
+    "StatType": "Health",
+    "Value": 210,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 404031052,
+    "Source": "Equip",
+    "SourceTID": 403105,
+    "StatType": "Health",
+    "Value": 252,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 404031062,
+    "Source": "Equip",
+    "SourceTID": 403106,
+    "StatType": "Health",
+    "Value": 294,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 404032011,
+    "Source": "Equip",
+    "SourceTID": 403201,
+    "StatType": "Attack",
+    "Value": 14,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 404032021,
+    "Source": "Equip",
+    "SourceTID": 403202,
+    "StatType": "Attack",
+    "Value": 28,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 404032031,
+    "Source": "Equip",
+    "SourceTID": 403203,
+    "StatType": "Attack",
+    "Value": 42,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 404032041,
+    "Source": "Equip",
+    "SourceTID": 403204,
+    "StatType": "Attack",
+    "Value": 56,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 404032051,
+    "Source": "Equip",
+    "SourceTID": 403205,
+    "StatType": "Attack",
+    "Value": 70,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 404032061,
+    "Source": "Equip",
+    "SourceTID": 403206,
+    "StatType": "Attack",
+    "Value": 84,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 404033012,
+    "Source": "Equip",
+    "SourceTID": 403301,
+    "StatType": "Health",
+    "Value": 84,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 404033022,
+    "Source": "Equip",
+    "SourceTID": 403302,
+    "StatType": "Health",
+    "Value": 126,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 404033032,
+    "Source": "Equip",
+    "SourceTID": 403303,
+    "StatType": "Health",
+    "Value": 168,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 404033042,
+    "Source": "Equip",
+    "SourceTID": 403304,
+    "StatType": "Health",
+    "Value": 210,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 404033052,
+    "Source": "Equip",
+    "SourceTID": 403305,
+    "StatType": "Health",
+    "Value": 252,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 404033062,
+    "Source": "Equip",
+    "SourceTID": 403306,
+    "StatType": "Health",
+    "Value": 294,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 404034011,
+    "Source": "Equip",
+    "SourceTID": 403401,
+    "StatType": "Attack",
+    "Value": 14,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 404034021,
+    "Source": "Equip",
+    "SourceTID": 403402,
+    "StatType": "Attack",
+    "Value": 28,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 404034031,
+    "Source": "Equip",
+    "SourceTID": 403403,
+    "StatType": "Attack",
+    "Value": 42,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 404034041,
+    "Source": "Equip",
+    "SourceTID": 403404,
+    "StatType": "Attack",
+    "Value": 56,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 404034051,
+    "Source": "Equip",
+    "SourceTID": 403405,
+    "StatType": "Attack",
+    "Value": 70,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 404034061,
+    "Source": "Equip",
+    "SourceTID": 403406,
+    "StatType": "Attack",
+    "Value": 84,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 404035012,
+    "Source": "Equip",
+    "SourceTID": 403501,
+    "StatType": "Health",
+    "Value": 84,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 404035022,
+    "Source": "Equip",
+    "SourceTID": 403502,
+    "StatType": "Health",
+    "Value": 126,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 404035032,
+    "Source": "Equip",
+    "SourceTID": 403503,
+    "StatType": "Health",
+    "Value": 168,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 404035042,
+    "Source": "Equip",
+    "SourceTID": 403504,
+    "StatType": "Health",
+    "Value": 210,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 404035052,
+    "Source": "Equip",
+    "SourceTID": 403505,
+    "StatType": "Health",
+    "Value": 252,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 404035062,
+    "Source": "Equip",
+    "SourceTID": 403506,
+    "StatType": "Health",
+    "Value": 294,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 405011011,
+    "Source": "Equip",
+    "SourceTID": 501101,
+    "StatType": "Attack",
+    "Value": 30,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 405011021,
+    "Source": "Equip",
+    "SourceTID": 501102,
+    "StatType": "Attack",
+    "Value": 45,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 405011031,
+    "Source": "Equip",
+    "SourceTID": 501103,
+    "StatType": "Attack",
+    "Value": 60,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 405011041,
+    "Source": "Equip",
+    "SourceTID": 501104,
+    "StatType": "Attack",
+    "Value": 75,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 405011051,
+    "Source": "Equip",
+    "SourceTID": 501105,
+    "StatType": "Attack",
+    "Value": 90,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 405011061,
+    "Source": "Equip",
+    "SourceTID": 501106,
+    "StatType": "Attack",
+    "Value": 105,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 405012011,
+    "Source": "Equip",
+    "SourceTID": 501201,
+    "StatType": "Attack",
+    "Value": 30,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 405012021,
+    "Source": "Equip",
+    "SourceTID": 501202,
+    "StatType": "Attack",
+    "Value": 45,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 405012031,
+    "Source": "Equip",
+    "SourceTID": 501203,
+    "StatType": "Attack",
+    "Value": 60,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 405012041,
+    "Source": "Equip",
+    "SourceTID": 501204,
+    "StatType": "Attack",
+    "Value": 75,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 405012051,
+    "Source": "Equip",
+    "SourceTID": 501205,
+    "StatType": "Attack",
+    "Value": 90,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 405012061,
+    "Source": "Equip",
+    "SourceTID": 501206,
+    "StatType": "Attack",
+    "Value": 105,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 405013011,
+    "Source": "Equip",
+    "SourceTID": 501301,
+    "StatType": "Attack",
+    "Value": 30,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 405013021,
+    "Source": "Equip",
+    "SourceTID": 501302,
+    "StatType": "Attack",
+    "Value": 45,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 405013031,
+    "Source": "Equip",
+    "SourceTID": 501303,
+    "StatType": "Attack",
+    "Value": 60,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 405013041,
+    "Source": "Equip",
+    "SourceTID": 501304,
+    "StatType": "Attack",
+    "Value": 75,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 405013051,
+    "Source": "Equip",
+    "SourceTID": 501305,
+    "StatType": "Attack",
+    "Value": 90,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 405013061,
+    "Source": "Equip",
+    "SourceTID": 501306,
+    "StatType": "Attack",
+    "Value": 105,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 405014011,
+    "Source": "Equip",
+    "SourceTID": 501401,
+    "StatType": "Attack",
+    "Value": 30,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 405014021,
+    "Source": "Equip",
+    "SourceTID": 501402,
+    "StatType": "Attack",
+    "Value": 45,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 405014031,
+    "Source": "Equip",
+    "SourceTID": 501403,
+    "StatType": "Attack",
+    "Value": 60,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 405014041,
+    "Source": "Equip",
+    "SourceTID": 501404,
+    "StatType": "Attack",
+    "Value": 75,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 405014051,
+    "Source": "Equip",
+    "SourceTID": 501405,
+    "StatType": "Attack",
+    "Value": 90,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 405014061,
+    "Source": "Equip",
+    "SourceTID": 501406,
+    "StatType": "Attack",
+    "Value": 105,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 405015011,
+    "Source": "Equip",
+    "SourceTID": 501501,
+    "StatType": "Attack",
+    "Value": 30,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 405015021,
+    "Source": "Equip",
+    "SourceTID": 501502,
+    "StatType": "Attack",
+    "Value": 45,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 405015031,
+    "Source": "Equip",
+    "SourceTID": 501503,
+    "StatType": "Attack",
+    "Value": 60,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 405015041,
+    "Source": "Equip",
+    "SourceTID": 501504,
+    "StatType": "Attack",
+    "Value": 75,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 405015051,
+    "Source": "Equip",
+    "SourceTID": 501505,
+    "StatType": "Attack",
+    "Value": 90,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 405015061,
+    "Source": "Equip",
+    "SourceTID": 501506,
+    "StatType": "Attack",
+    "Value": 105,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 405020012,
+    "Source": "Equip",
+    "SourceTID": 502001,
+    "StatType": "Health",
+    "Value": 150,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 405020022,
+    "Source": "Equip",
+    "SourceTID": 502002,
+    "StatType": "Health",
+    "Value": 225,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 405020032,
+    "Source": "Equip",
+    "SourceTID": 502003,
+    "StatType": "Health",
+    "Value": 300,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 405020042,
+    "Source": "Equip",
+    "SourceTID": 502004,
+    "StatType": "Health",
+    "Value": 375,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 405020052,
+    "Source": "Equip",
+    "SourceTID": 502005,
+    "StatType": "Health",
+    "Value": 450,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 405020062,
+    "Source": "Equip",
+    "SourceTID": 502006,
+    "StatType": "Health",
+    "Value": 525,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 405031012,
+    "Source": "Equip",
+    "SourceTID": 503101,
+    "StatType": "Health",
+    "Value": 90,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 405031022,
+    "Source": "Equip",
+    "SourceTID": 503102,
+    "StatType": "Health",
+    "Value": 135,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 405031032,
+    "Source": "Equip",
+    "SourceTID": 503103,
+    "StatType": "Health",
+    "Value": 180,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 405031042,
+    "Source": "Equip",
+    "SourceTID": 503104,
+    "StatType": "Health",
+    "Value": 225,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 405031052,
+    "Source": "Equip",
+    "SourceTID": 503105,
+    "StatType": "Health",
+    "Value": 270,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 405031062,
+    "Source": "Equip",
+    "SourceTID": 503106,
+    "StatType": "Health",
+    "Value": 315,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 405032011,
+    "Source": "Equip",
+    "SourceTID": 503201,
+    "StatType": "Attack",
+    "Value": 15,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 405032021,
+    "Source": "Equip",
+    "SourceTID": 503202,
+    "StatType": "Attack",
+    "Value": 30,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 405032031,
+    "Source": "Equip",
+    "SourceTID": 503203,
+    "StatType": "Attack",
+    "Value": 45,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 405032041,
+    "Source": "Equip",
+    "SourceTID": 503204,
+    "StatType": "Attack",
+    "Value": 60,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 405032051,
+    "Source": "Equip",
+    "SourceTID": 503205,
+    "StatType": "Attack",
+    "Value": 75,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 405032061,
+    "Source": "Equip",
+    "SourceTID": 503206,
+    "StatType": "Attack",
+    "Value": 90,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 405033012,
+    "Source": "Equip",
+    "SourceTID": 503301,
+    "StatType": "Health",
+    "Value": 90,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 405033022,
+    "Source": "Equip",
+    "SourceTID": 503302,
+    "StatType": "Health",
+    "Value": 135,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 405033032,
+    "Source": "Equip",
+    "SourceTID": 503303,
+    "StatType": "Health",
+    "Value": 180,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 405033042,
+    "Source": "Equip",
+    "SourceTID": 503304,
+    "StatType": "Health",
+    "Value": 225,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 405033052,
+    "Source": "Equip",
+    "SourceTID": 503305,
+    "StatType": "Health",
+    "Value": 270,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 405033062,
+    "Source": "Equip",
+    "SourceTID": 503306,
+    "StatType": "Health",
+    "Value": 315,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 405034011,
+    "Source": "Equip",
+    "SourceTID": 503401,
+    "StatType": "Attack",
+    "Value": 15,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 405034021,
+    "Source": "Equip",
+    "SourceTID": 503402,
+    "StatType": "Attack",
+    "Value": 30,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 405034031,
+    "Source": "Equip",
+    "SourceTID": 503403,
+    "StatType": "Attack",
+    "Value": 45,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 405034041,
+    "Source": "Equip",
+    "SourceTID": 503404,
+    "StatType": "Attack",
+    "Value": 60,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 405034051,
+    "Source": "Equip",
+    "SourceTID": 503405,
+    "StatType": "Attack",
+    "Value": 75,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 405034061,
+    "Source": "Equip",
+    "SourceTID": 503406,
+    "StatType": "Attack",
+    "Value": 90,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 405035012,
+    "Source": "Equip",
+    "SourceTID": 503501,
+    "StatType": "Health",
+    "Value": 90,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 405035022,
+    "Source": "Equip",
+    "SourceTID": 503502,
+    "StatType": "Health",
+    "Value": 135,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 405035032,
+    "Source": "Equip",
+    "SourceTID": 503503,
+    "StatType": "Health",
+    "Value": 180,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 405035042,
+    "Source": "Equip",
+    "SourceTID": 503504,
+    "StatType": "Health",
+    "Value": 225,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 405035052,
+    "Source": "Equip",
+    "SourceTID": 503505,
+    "StatType": "Health",
+    "Value": 270,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 405035062,
+    "Source": "Equip",
+    "SourceTID": 503506,
+    "StatType": "Health",
+    "Value": 315,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 406011011,
+    "Source": "Equip",
+    "SourceTID": 601101,
+    "StatType": "Attack",
+    "Value": 32,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 406011021,
+    "Source": "Equip",
+    "SourceTID": 601102,
+    "StatType": "Attack",
+    "Value": 48,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 406011031,
+    "Source": "Equip",
+    "SourceTID": 601103,
+    "StatType": "Attack",
+    "Value": 64,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 406011041,
+    "Source": "Equip",
+    "SourceTID": 601104,
+    "StatType": "Attack",
+    "Value": 80,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 406011051,
+    "Source": "Equip",
+    "SourceTID": 601105,
+    "StatType": "Attack",
+    "Value": 96,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 406011061,
+    "Source": "Equip",
+    "SourceTID": 601106,
+    "StatType": "Attack",
+    "Value": 112,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 406012011,
+    "Source": "Equip",
+    "SourceTID": 601201,
+    "StatType": "Attack",
+    "Value": 32,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 406012021,
+    "Source": "Equip",
+    "SourceTID": 601202,
+    "StatType": "Attack",
+    "Value": 48,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 406012031,
+    "Source": "Equip",
+    "SourceTID": 601203,
+    "StatType": "Attack",
+    "Value": 64,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 406012041,
+    "Source": "Equip",
+    "SourceTID": 601204,
+    "StatType": "Attack",
+    "Value": 80,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 406012051,
+    "Source": "Equip",
+    "SourceTID": 601205,
+    "StatType": "Attack",
+    "Value": 96,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 406012061,
+    "Source": "Equip",
+    "SourceTID": 601206,
+    "StatType": "Attack",
+    "Value": 112,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 406013011,
+    "Source": "Equip",
+    "SourceTID": 601301,
+    "StatType": "Attack",
+    "Value": 32,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 406013021,
+    "Source": "Equip",
+    "SourceTID": 601302,
+    "StatType": "Attack",
+    "Value": 48,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 406013031,
+    "Source": "Equip",
+    "SourceTID": 601303,
+    "StatType": "Attack",
+    "Value": 64,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 406013041,
+    "Source": "Equip",
+    "SourceTID": 601304,
+    "StatType": "Attack",
+    "Value": 80,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 406013051,
+    "Source": "Equip",
+    "SourceTID": 601305,
+    "StatType": "Attack",
+    "Value": 96,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 406013061,
+    "Source": "Equip",
+    "SourceTID": 601306,
+    "StatType": "Attack",
+    "Value": 112,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 406014011,
+    "Source": "Equip",
+    "SourceTID": 601401,
+    "StatType": "Attack",
+    "Value": 32,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 406014021,
+    "Source": "Equip",
+    "SourceTID": 601402,
+    "StatType": "Attack",
+    "Value": 48,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 406014031,
+    "Source": "Equip",
+    "SourceTID": 601403,
+    "StatType": "Attack",
+    "Value": 64,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 406014041,
+    "Source": "Equip",
+    "SourceTID": 601404,
+    "StatType": "Attack",
+    "Value": 80,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 406014051,
+    "Source": "Equip",
+    "SourceTID": 601405,
+    "StatType": "Attack",
+    "Value": 96,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 406014061,
+    "Source": "Equip",
+    "SourceTID": 601406,
+    "StatType": "Attack",
+    "Value": 112,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 406015011,
+    "Source": "Equip",
+    "SourceTID": 601501,
+    "StatType": "Attack",
+    "Value": 32,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 406015021,
+    "Source": "Equip",
+    "SourceTID": 601502,
+    "StatType": "Attack",
+    "Value": 48,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 406015031,
+    "Source": "Equip",
+    "SourceTID": 601503,
+    "StatType": "Attack",
+    "Value": 64,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 406015041,
+    "Source": "Equip",
+    "SourceTID": 601504,
+    "StatType": "Attack",
+    "Value": 80,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 406015051,
+    "Source": "Equip",
+    "SourceTID": 601505,
+    "StatType": "Attack",
+    "Value": 96,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 406015061,
+    "Source": "Equip",
+    "SourceTID": 601506,
+    "StatType": "Attack",
+    "Value": 112,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 406020012,
+    "Source": "Equip",
+    "SourceTID": 602001,
+    "StatType": "Health",
+    "Value": 160,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 406020022,
+    "Source": "Equip",
+    "SourceTID": 602002,
+    "StatType": "Health",
+    "Value": 240,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 406020032,
+    "Source": "Equip",
+    "SourceTID": 602003,
+    "StatType": "Health",
+    "Value": 320,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 406020042,
+    "Source": "Equip",
+    "SourceTID": 602004,
+    "StatType": "Health",
+    "Value": 400,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 406020052,
+    "Source": "Equip",
+    "SourceTID": 602005,
+    "StatType": "Health",
+    "Value": 480,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 406020062,
+    "Source": "Equip",
+    "SourceTID": 602006,
+    "StatType": "Health",
+    "Value": 560,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 406031012,
+    "Source": "Equip",
+    "SourceTID": 603101,
+    "StatType": "Health",
+    "Value": 96,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 406031022,
+    "Source": "Equip",
+    "SourceTID": 603102,
+    "StatType": "Health",
+    "Value": 144,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 406031032,
+    "Source": "Equip",
+    "SourceTID": 603103,
+    "StatType": "Health",
+    "Value": 192,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 406031042,
+    "Source": "Equip",
+    "SourceTID": 603104,
+    "StatType": "Health",
+    "Value": 240,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 406031052,
+    "Source": "Equip",
+    "SourceTID": 603105,
+    "StatType": "Health",
+    "Value": 288,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 406031062,
+    "Source": "Equip",
+    "SourceTID": 603106,
+    "StatType": "Health",
+    "Value": 336,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 406032011,
+    "Source": "Equip",
+    "SourceTID": 603201,
+    "StatType": "Attack",
+    "Value": 16,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 406032021,
+    "Source": "Equip",
+    "SourceTID": 603202,
+    "StatType": "Attack",
+    "Value": 32,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 406032031,
+    "Source": "Equip",
+    "SourceTID": 603203,
+    "StatType": "Attack",
+    "Value": 48,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 406032041,
+    "Source": "Equip",
+    "SourceTID": 603204,
+    "StatType": "Attack",
+    "Value": 64,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 406032051,
+    "Source": "Equip",
+    "SourceTID": 603205,
+    "StatType": "Attack",
+    "Value": 80,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 406032061,
+    "Source": "Equip",
+    "SourceTID": 603206,
+    "StatType": "Attack",
+    "Value": 96,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 406033012,
+    "Source": "Equip",
+    "SourceTID": 603301,
+    "StatType": "Health",
+    "Value": 96,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 406033022,
+    "Source": "Equip",
+    "SourceTID": 603302,
+    "StatType": "Health",
+    "Value": 144,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 406033032,
+    "Source": "Equip",
+    "SourceTID": 603303,
+    "StatType": "Health",
+    "Value": 192,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 406033042,
+    "Source": "Equip",
+    "SourceTID": 603304,
+    "StatType": "Health",
+    "Value": 240,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 406033052,
+    "Source": "Equip",
+    "SourceTID": 603305,
+    "StatType": "Health",
+    "Value": 288,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 406033062,
+    "Source": "Equip",
+    "SourceTID": 603306,
+    "StatType": "Health",
+    "Value": 336,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 406034011,
+    "Source": "Equip",
+    "SourceTID": 603401,
+    "StatType": "Attack",
+    "Value": 16,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 406034021,
+    "Source": "Equip",
+    "SourceTID": 603402,
+    "StatType": "Attack",
+    "Value": 32,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 406034031,
+    "Source": "Equip",
+    "SourceTID": 603403,
+    "StatType": "Attack",
+    "Value": 48,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 406034041,
+    "Source": "Equip",
+    "SourceTID": 603404,
+    "StatType": "Attack",
+    "Value": 64,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 406034051,
+    "Source": "Equip",
+    "SourceTID": 603405,
+    "StatType": "Attack",
+    "Value": 80,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 406034061,
+    "Source": "Equip",
+    "SourceTID": 603406,
+    "StatType": "Attack",
+    "Value": 96,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 406035012,
+    "Source": "Equip",
+    "SourceTID": 603501,
+    "StatType": "Health",
+    "Value": 96,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 406035022,
+    "Source": "Equip",
+    "SourceTID": 603502,
+    "StatType": "Health",
+    "Value": 144,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 406035032,
+    "Source": "Equip",
+    "SourceTID": 603503,
+    "StatType": "Health",
+    "Value": 192,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 406035042,
+    "Source": "Equip",
+    "SourceTID": 603504,
+    "StatType": "Health",
+    "Value": 240,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 406035052,
+    "Source": "Equip",
+    "SourceTID": 603505,
+    "StatType": "Health",
+    "Value": 288,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 406035062,
+    "Source": "Equip",
+    "SourceTID": 603506,
+    "StatType": "Health",
+    "Value": 336,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 407011011,
+    "Source": "Equip",
+    "SourceTID": 701101,
+    "StatType": "Attack",
+    "Value": 34,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 407011021,
+    "Source": "Equip",
+    "SourceTID": 701102,
+    "StatType": "Attack",
+    "Value": 51,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 407011031,
+    "Source": "Equip",
+    "SourceTID": 701103,
+    "StatType": "Attack",
+    "Value": 68,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 407011041,
+    "Source": "Equip",
+    "SourceTID": 701104,
+    "StatType": "Attack",
+    "Value": 85,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 407011051,
+    "Source": "Equip",
+    "SourceTID": 701105,
+    "StatType": "Attack",
+    "Value": 102,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 407011061,
+    "Source": "Equip",
+    "SourceTID": 701106,
+    "StatType": "Attack",
+    "Value": 119,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 407012011,
+    "Source": "Equip",
+    "SourceTID": 701201,
+    "StatType": "Attack",
+    "Value": 34,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 407012021,
+    "Source": "Equip",
+    "SourceTID": 701202,
+    "StatType": "Attack",
+    "Value": 51,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 407012031,
+    "Source": "Equip",
+    "SourceTID": 701203,
+    "StatType": "Attack",
+    "Value": 68,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 407012041,
+    "Source": "Equip",
+    "SourceTID": 701204,
+    "StatType": "Attack",
+    "Value": 85,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 407012051,
+    "Source": "Equip",
+    "SourceTID": 701205,
+    "StatType": "Attack",
+    "Value": 102,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 407012061,
+    "Source": "Equip",
+    "SourceTID": 701206,
+    "StatType": "Attack",
+    "Value": 119,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 407013011,
+    "Source": "Equip",
+    "SourceTID": 701301,
+    "StatType": "Attack",
+    "Value": 34,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 407013021,
+    "Source": "Equip",
+    "SourceTID": 701302,
+    "StatType": "Attack",
+    "Value": 51,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 407013031,
+    "Source": "Equip",
+    "SourceTID": 701303,
+    "StatType": "Attack",
+    "Value": 68,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 407013041,
+    "Source": "Equip",
+    "SourceTID": 701304,
+    "StatType": "Attack",
+    "Value": 85,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 407013051,
+    "Source": "Equip",
+    "SourceTID": 701305,
+    "StatType": "Attack",
+    "Value": 102,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 407013061,
+    "Source": "Equip",
+    "SourceTID": 701306,
+    "StatType": "Attack",
+    "Value": 119,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 407014011,
+    "Source": "Equip",
+    "SourceTID": 701401,
+    "StatType": "Attack",
+    "Value": 34,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 407014021,
+    "Source": "Equip",
+    "SourceTID": 701402,
+    "StatType": "Attack",
+    "Value": 51,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 407014031,
+    "Source": "Equip",
+    "SourceTID": 701403,
+    "StatType": "Attack",
+    "Value": 68,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 407014041,
+    "Source": "Equip",
+    "SourceTID": 701404,
+    "StatType": "Attack",
+    "Value": 85,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 407014051,
+    "Source": "Equip",
+    "SourceTID": 701405,
+    "StatType": "Attack",
+    "Value": 102,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 407014061,
+    "Source": "Equip",
+    "SourceTID": 701406,
+    "StatType": "Attack",
+    "Value": 119,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 407015011,
+    "Source": "Equip",
+    "SourceTID": 701501,
+    "StatType": "Attack",
+    "Value": 34,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 407015021,
+    "Source": "Equip",
+    "SourceTID": 701502,
+    "StatType": "Attack",
+    "Value": 51,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 407015031,
+    "Source": "Equip",
+    "SourceTID": 701503,
+    "StatType": "Attack",
+    "Value": 68,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 407015041,
+    "Source": "Equip",
+    "SourceTID": 701504,
+    "StatType": "Attack",
+    "Value": 85,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 407015051,
+    "Source": "Equip",
+    "SourceTID": 701505,
+    "StatType": "Attack",
+    "Value": 102,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 407015061,
+    "Source": "Equip",
+    "SourceTID": 701506,
+    "StatType": "Attack",
+    "Value": 119,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 407020012,
+    "Source": "Equip",
+    "SourceTID": 702001,
+    "StatType": "Health",
+    "Value": 170,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 407020022,
+    "Source": "Equip",
+    "SourceTID": 702002,
+    "StatType": "Health",
+    "Value": 255,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 407020032,
+    "Source": "Equip",
+    "SourceTID": 702003,
+    "StatType": "Health",
+    "Value": 340,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 407020042,
+    "Source": "Equip",
+    "SourceTID": 702004,
+    "StatType": "Health",
+    "Value": 425,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 407020052,
+    "Source": "Equip",
+    "SourceTID": 702005,
+    "StatType": "Health",
+    "Value": 510,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 407020062,
+    "Source": "Equip",
+    "SourceTID": 702006,
+    "StatType": "Health",
+    "Value": 595,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 407031012,
+    "Source": "Equip",
+    "SourceTID": 703101,
+    "StatType": "Health",
+    "Value": 102,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 407031022,
+    "Source": "Equip",
+    "SourceTID": 703102,
+    "StatType": "Health",
+    "Value": 153,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 407031032,
+    "Source": "Equip",
+    "SourceTID": 703103,
+    "StatType": "Health",
+    "Value": 204,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 407031042,
+    "Source": "Equip",
+    "SourceTID": 703104,
+    "StatType": "Health",
+    "Value": 255,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 407031052,
+    "Source": "Equip",
+    "SourceTID": 703105,
+    "StatType": "Health",
+    "Value": 306,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 407031062,
+    "Source": "Equip",
+    "SourceTID": 703106,
+    "StatType": "Health",
+    "Value": 357,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 407032011,
+    "Source": "Equip",
+    "SourceTID": 703201,
+    "StatType": "Attack",
+    "Value": 17,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 407032021,
+    "Source": "Equip",
+    "SourceTID": 703202,
+    "StatType": "Attack",
+    "Value": 34,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 407032031,
+    "Source": "Equip",
+    "SourceTID": 703203,
+    "StatType": "Attack",
+    "Value": 51,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 407032041,
+    "Source": "Equip",
+    "SourceTID": 703204,
+    "StatType": "Attack",
+    "Value": 68,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 407032051,
+    "Source": "Equip",
+    "SourceTID": 703205,
+    "StatType": "Attack",
+    "Value": 85,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 407032061,
+    "Source": "Equip",
+    "SourceTID": 703206,
+    "StatType": "Attack",
+    "Value": 102,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 407033012,
+    "Source": "Equip",
+    "SourceTID": 703301,
+    "StatType": "Health",
+    "Value": 102,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 407033022,
+    "Source": "Equip",
+    "SourceTID": 703302,
+    "StatType": "Health",
+    "Value": 153,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 407033032,
+    "Source": "Equip",
+    "SourceTID": 703303,
+    "StatType": "Health",
+    "Value": 204,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 407033042,
+    "Source": "Equip",
+    "SourceTID": 703304,
+    "StatType": "Health",
+    "Value": 255,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 407033052,
+    "Source": "Equip",
+    "SourceTID": 703305,
+    "StatType": "Health",
+    "Value": 306,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 407033062,
+    "Source": "Equip",
+    "SourceTID": 703306,
+    "StatType": "Health",
+    "Value": 357,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 407034011,
+    "Source": "Equip",
+    "SourceTID": 703401,
+    "StatType": "Attack",
+    "Value": 17,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 407034021,
+    "Source": "Equip",
+    "SourceTID": 703402,
+    "StatType": "Attack",
+    "Value": 34,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 407034031,
+    "Source": "Equip",
+    "SourceTID": 703403,
+    "StatType": "Attack",
+    "Value": 51,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 407034041,
+    "Source": "Equip",
+    "SourceTID": 703404,
+    "StatType": "Attack",
+    "Value": 68,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 407034051,
+    "Source": "Equip",
+    "SourceTID": 703405,
+    "StatType": "Attack",
+    "Value": 85,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 407034061,
+    "Source": "Equip",
+    "SourceTID": 703406,
+    "StatType": "Attack",
+    "Value": 102,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 407035012,
+    "Source": "Equip",
+    "SourceTID": 703501,
+    "StatType": "Health",
+    "Value": 102,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 407035022,
+    "Source": "Equip",
+    "SourceTID": 703502,
+    "StatType": "Health",
+    "Value": 153,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 407035032,
+    "Source": "Equip",
+    "SourceTID": 703503,
+    "StatType": "Health",
+    "Value": 204,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 407035042,
+    "Source": "Equip",
+    "SourceTID": 703504,
+    "StatType": "Health",
+    "Value": 255,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 407035052,
+    "Source": "Equip",
+    "SourceTID": 703505,
+    "StatType": "Health",
+    "Value": 306,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 407035062,
+    "Source": "Equip",
+    "SourceTID": 703506,
+    "StatType": "Health",
+    "Value": 357,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 408011011,
+    "Source": "Equip",
+    "SourceTID": 801101,
+    "StatType": "Attack",
+    "Value": 36,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 408011021,
+    "Source": "Equip",
+    "SourceTID": 801102,
+    "StatType": "Attack",
+    "Value": 54,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 408011031,
+    "Source": "Equip",
+    "SourceTID": 801103,
+    "StatType": "Attack",
+    "Value": 72,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 408011041,
+    "Source": "Equip",
+    "SourceTID": 801104,
+    "StatType": "Attack",
+    "Value": 90,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 408011051,
+    "Source": "Equip",
+    "SourceTID": 801105,
+    "StatType": "Attack",
+    "Value": 108,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 408011061,
+    "Source": "Equip",
+    "SourceTID": 801106,
+    "StatType": "Attack",
+    "Value": 126,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 408012011,
+    "Source": "Equip",
+    "SourceTID": 801201,
+    "StatType": "Attack",
+    "Value": 36,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 408012021,
+    "Source": "Equip",
+    "SourceTID": 801202,
+    "StatType": "Attack",
+    "Value": 54,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 408012031,
+    "Source": "Equip",
+    "SourceTID": 801203,
+    "StatType": "Attack",
+    "Value": 72,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 408012041,
+    "Source": "Equip",
+    "SourceTID": 801204,
+    "StatType": "Attack",
+    "Value": 90,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 408012051,
+    "Source": "Equip",
+    "SourceTID": 801205,
+    "StatType": "Attack",
+    "Value": 108,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 408012061,
+    "Source": "Equip",
+    "SourceTID": 801206,
+    "StatType": "Attack",
+    "Value": 126,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 408013011,
+    "Source": "Equip",
+    "SourceTID": 801301,
+    "StatType": "Attack",
+    "Value": 36,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 408013021,
+    "Source": "Equip",
+    "SourceTID": 801302,
+    "StatType": "Attack",
+    "Value": 54,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 408013031,
+    "Source": "Equip",
+    "SourceTID": 801303,
+    "StatType": "Attack",
+    "Value": 72,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 408013041,
+    "Source": "Equip",
+    "SourceTID": 801304,
+    "StatType": "Attack",
+    "Value": 90,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 408013051,
+    "Source": "Equip",
+    "SourceTID": 801305,
+    "StatType": "Attack",
+    "Value": 108,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 408013061,
+    "Source": "Equip",
+    "SourceTID": 801306,
+    "StatType": "Attack",
+    "Value": 126,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 408014011,
+    "Source": "Equip",
+    "SourceTID": 801401,
+    "StatType": "Attack",
+    "Value": 36,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 408014021,
+    "Source": "Equip",
+    "SourceTID": 801402,
+    "StatType": "Attack",
+    "Value": 54,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 408014031,
+    "Source": "Equip",
+    "SourceTID": 801403,
+    "StatType": "Attack",
+    "Value": 72,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 408014041,
+    "Source": "Equip",
+    "SourceTID": 801404,
+    "StatType": "Attack",
+    "Value": 90,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 408014051,
+    "Source": "Equip",
+    "SourceTID": 801405,
+    "StatType": "Attack",
+    "Value": 108,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 408014061,
+    "Source": "Equip",
+    "SourceTID": 801406,
+    "StatType": "Attack",
+    "Value": 126,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 408015011,
+    "Source": "Equip",
+    "SourceTID": 801501,
+    "StatType": "Attack",
+    "Value": 36,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 408015021,
+    "Source": "Equip",
+    "SourceTID": 801502,
+    "StatType": "Attack",
+    "Value": 54,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 408015031,
+    "Source": "Equip",
+    "SourceTID": 801503,
+    "StatType": "Attack",
+    "Value": 72,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 408015041,
+    "Source": "Equip",
+    "SourceTID": 801504,
+    "StatType": "Attack",
+    "Value": 90,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 408015051,
+    "Source": "Equip",
+    "SourceTID": 801505,
+    "StatType": "Attack",
+    "Value": 108,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 408015061,
+    "Source": "Equip",
+    "SourceTID": 801506,
+    "StatType": "Attack",
+    "Value": 126,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 408020012,
+    "Source": "Equip",
+    "SourceTID": 802001,
+    "StatType": "Health",
+    "Value": 180,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 408020022,
+    "Source": "Equip",
+    "SourceTID": 802002,
+    "StatType": "Health",
+    "Value": 270,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 408020032,
+    "Source": "Equip",
+    "SourceTID": 802003,
+    "StatType": "Health",
+    "Value": 360,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 408020042,
+    "Source": "Equip",
+    "SourceTID": 802004,
+    "StatType": "Health",
+    "Value": 450,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 408020052,
+    "Source": "Equip",
+    "SourceTID": 802005,
+    "StatType": "Health",
+    "Value": 540,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 408020062,
+    "Source": "Equip",
+    "SourceTID": 802006,
+    "StatType": "Health",
+    "Value": 630,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 408031012,
+    "Source": "Equip",
+    "SourceTID": 803101,
+    "StatType": "Health",
+    "Value": 108,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 408031022,
+    "Source": "Equip",
+    "SourceTID": 803102,
+    "StatType": "Health",
+    "Value": 162,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 408031032,
+    "Source": "Equip",
+    "SourceTID": 803103,
+    "StatType": "Health",
+    "Value": 216,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 408031042,
+    "Source": "Equip",
+    "SourceTID": 803104,
+    "StatType": "Health",
+    "Value": 270,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 408031052,
+    "Source": "Equip",
+    "SourceTID": 803105,
+    "StatType": "Health",
+    "Value": 324,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 408031062,
+    "Source": "Equip",
+    "SourceTID": 803106,
+    "StatType": "Health",
+    "Value": 378,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 408032011,
+    "Source": "Equip",
+    "SourceTID": 803201,
+    "StatType": "Attack",
+    "Value": 18,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 408032021,
+    "Source": "Equip",
+    "SourceTID": 803202,
+    "StatType": "Attack",
+    "Value": 36,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 408032031,
+    "Source": "Equip",
+    "SourceTID": 803203,
+    "StatType": "Attack",
+    "Value": 54,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 408032041,
+    "Source": "Equip",
+    "SourceTID": 803204,
+    "StatType": "Attack",
+    "Value": 72,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 408032051,
+    "Source": "Equip",
+    "SourceTID": 803205,
+    "StatType": "Attack",
+    "Value": 90,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 408032061,
+    "Source": "Equip",
+    "SourceTID": 803206,
+    "StatType": "Attack",
+    "Value": 108,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 408033012,
+    "Source": "Equip",
+    "SourceTID": 803301,
+    "StatType": "Health",
+    "Value": 108,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 408033022,
+    "Source": "Equip",
+    "SourceTID": 803302,
+    "StatType": "Health",
+    "Value": 162,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 408033032,
+    "Source": "Equip",
+    "SourceTID": 803303,
+    "StatType": "Health",
+    "Value": 216,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 408033042,
+    "Source": "Equip",
+    "SourceTID": 803304,
+    "StatType": "Health",
+    "Value": 270,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 408033052,
+    "Source": "Equip",
+    "SourceTID": 803305,
+    "StatType": "Health",
+    "Value": 324,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 408033062,
+    "Source": "Equip",
+    "SourceTID": 803306,
+    "StatType": "Health",
+    "Value": 378,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 408034011,
+    "Source": "Equip",
+    "SourceTID": 803401,
+    "StatType": "Attack",
+    "Value": 18,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 408034021,
+    "Source": "Equip",
+    "SourceTID": 803402,
+    "StatType": "Attack",
+    "Value": 36,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 408034031,
+    "Source": "Equip",
+    "SourceTID": 803403,
+    "StatType": "Attack",
+    "Value": 54,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 408034041,
+    "Source": "Equip",
+    "SourceTID": 803404,
+    "StatType": "Attack",
+    "Value": 72,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 408034051,
+    "Source": "Equip",
+    "SourceTID": 803405,
+    "StatType": "Attack",
+    "Value": 90,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 408034061,
+    "Source": "Equip",
+    "SourceTID": 803406,
+    "StatType": "Attack",
+    "Value": 108,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 408035012,
+    "Source": "Equip",
+    "SourceTID": 803501,
+    "StatType": "Health",
+    "Value": 108,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 408035022,
+    "Source": "Equip",
+    "SourceTID": 803502,
+    "StatType": "Health",
+    "Value": 162,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 408035032,
+    "Source": "Equip",
+    "SourceTID": 803503,
+    "StatType": "Health",
+    "Value": 216,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 408035042,
+    "Source": "Equip",
+    "SourceTID": 803504,
+    "StatType": "Health",
+    "Value": 270,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 408035052,
+    "Source": "Equip",
+    "SourceTID": 803505,
+    "StatType": "Health",
+    "Value": 324,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 408035062,
+    "Source": "Equip",
+    "SourceTID": 803506,
+    "StatType": "Health",
+    "Value": 378,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 409011011,
+    "Source": "Equip",
+    "SourceTID": 901101,
+    "StatType": "Attack",
+    "Value": 38,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 409011021,
+    "Source": "Equip",
+    "SourceTID": 901102,
+    "StatType": "Attack",
+    "Value": 57,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 409011031,
+    "Source": "Equip",
+    "SourceTID": 901103,
+    "StatType": "Attack",
+    "Value": 76,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 409011041,
+    "Source": "Equip",
+    "SourceTID": 901104,
+    "StatType": "Attack",
+    "Value": 95,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 409011051,
+    "Source": "Equip",
+    "SourceTID": 901105,
+    "StatType": "Attack",
+    "Value": 114,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 409011061,
+    "Source": "Equip",
+    "SourceTID": 901106,
+    "StatType": "Attack",
+    "Value": 133,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 409012011,
+    "Source": "Equip",
+    "SourceTID": 901201,
+    "StatType": "Attack",
+    "Value": 38,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 409012021,
+    "Source": "Equip",
+    "SourceTID": 901202,
+    "StatType": "Attack",
+    "Value": 57,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 409012031,
+    "Source": "Equip",
+    "SourceTID": 901203,
+    "StatType": "Attack",
+    "Value": 76,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 409012041,
+    "Source": "Equip",
+    "SourceTID": 901204,
+    "StatType": "Attack",
+    "Value": 95,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 409012051,
+    "Source": "Equip",
+    "SourceTID": 901205,
+    "StatType": "Attack",
+    "Value": 114,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 409012061,
+    "Source": "Equip",
+    "SourceTID": 901206,
+    "StatType": "Attack",
+    "Value": 133,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 409013011,
+    "Source": "Equip",
+    "SourceTID": 901301,
+    "StatType": "Attack",
+    "Value": 38,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 409013021,
+    "Source": "Equip",
+    "SourceTID": 901302,
+    "StatType": "Attack",
+    "Value": 57,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 409013031,
+    "Source": "Equip",
+    "SourceTID": 901303,
+    "StatType": "Attack",
+    "Value": 76,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 409013041,
+    "Source": "Equip",
+    "SourceTID": 901304,
+    "StatType": "Attack",
+    "Value": 95,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 409013051,
+    "Source": "Equip",
+    "SourceTID": 901305,
+    "StatType": "Attack",
+    "Value": 114,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 409013061,
+    "Source": "Equip",
+    "SourceTID": 901306,
+    "StatType": "Attack",
+    "Value": 133,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 409014011,
+    "Source": "Equip",
+    "SourceTID": 901401,
+    "StatType": "Attack",
+    "Value": 38,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 409014021,
+    "Source": "Equip",
+    "SourceTID": 901402,
+    "StatType": "Attack",
+    "Value": 57,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 409014031,
+    "Source": "Equip",
+    "SourceTID": 901403,
+    "StatType": "Attack",
+    "Value": 76,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 409014041,
+    "Source": "Equip",
+    "SourceTID": 901404,
+    "StatType": "Attack",
+    "Value": 95,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 409014051,
+    "Source": "Equip",
+    "SourceTID": 901405,
+    "StatType": "Attack",
+    "Value": 114,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 409014061,
+    "Source": "Equip",
+    "SourceTID": 901406,
+    "StatType": "Attack",
+    "Value": 133,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 409015011,
+    "Source": "Equip",
+    "SourceTID": 901501,
+    "StatType": "Attack",
+    "Value": 38,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 409015021,
+    "Source": "Equip",
+    "SourceTID": 901502,
+    "StatType": "Attack",
+    "Value": 57,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 409015031,
+    "Source": "Equip",
+    "SourceTID": 901503,
+    "StatType": "Attack",
+    "Value": 76,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 409015041,
+    "Source": "Equip",
+    "SourceTID": 901504,
+    "StatType": "Attack",
+    "Value": 95,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 409015051,
+    "Source": "Equip",
+    "SourceTID": 901505,
+    "StatType": "Attack",
+    "Value": 114,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 409015061,
+    "Source": "Equip",
+    "SourceTID": 901506,
+    "StatType": "Attack",
+    "Value": 133,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 409020012,
+    "Source": "Equip",
+    "SourceTID": 902001,
+    "StatType": "Health",
+    "Value": 190,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 409020022,
+    "Source": "Equip",
+    "SourceTID": 902002,
+    "StatType": "Health",
+    "Value": 285,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 409020032,
+    "Source": "Equip",
+    "SourceTID": 902003,
+    "StatType": "Health",
+    "Value": 380,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 409020042,
+    "Source": "Equip",
+    "SourceTID": 902004,
+    "StatType": "Health",
+    "Value": 475,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 409020052,
+    "Source": "Equip",
+    "SourceTID": 902005,
+    "StatType": "Health",
+    "Value": 570,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 409020062,
+    "Source": "Equip",
+    "SourceTID": 902006,
+    "StatType": "Health",
+    "Value": 665,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 409031012,
+    "Source": "Equip",
+    "SourceTID": 903101,
+    "StatType": "Health",
+    "Value": 114,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 409031022,
+    "Source": "Equip",
+    "SourceTID": 903102,
+    "StatType": "Health",
+    "Value": 171,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 409031032,
+    "Source": "Equip",
+    "SourceTID": 903103,
+    "StatType": "Health",
+    "Value": 228,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 409031042,
+    "Source": "Equip",
+    "SourceTID": 903104,
+    "StatType": "Health",
+    "Value": 285,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 409031052,
+    "Source": "Equip",
+    "SourceTID": 903105,
+    "StatType": "Health",
+    "Value": 342,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 409031062,
+    "Source": "Equip",
+    "SourceTID": 903106,
+    "StatType": "Health",
+    "Value": 399,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 409032011,
+    "Source": "Equip",
+    "SourceTID": 903201,
+    "StatType": "Attack",
+    "Value": 19,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 409032021,
+    "Source": "Equip",
+    "SourceTID": 903202,
+    "StatType": "Attack",
+    "Value": 38,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 409032031,
+    "Source": "Equip",
+    "SourceTID": 903203,
+    "StatType": "Attack",
+    "Value": 57,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 409032041,
+    "Source": "Equip",
+    "SourceTID": 903204,
+    "StatType": "Attack",
+    "Value": 76,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 409032051,
+    "Source": "Equip",
+    "SourceTID": 903205,
+    "StatType": "Attack",
+    "Value": 95,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 409032061,
+    "Source": "Equip",
+    "SourceTID": 903206,
+    "StatType": "Attack",
+    "Value": 114,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 409033012,
+    "Source": "Equip",
+    "SourceTID": 903301,
+    "StatType": "Health",
+    "Value": 114,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 409033022,
+    "Source": "Equip",
+    "SourceTID": 903302,
+    "StatType": "Health",
+    "Value": 171,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 409033032,
+    "Source": "Equip",
+    "SourceTID": 903303,
+    "StatType": "Health",
+    "Value": 228,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 409033042,
+    "Source": "Equip",
+    "SourceTID": 903304,
+    "StatType": "Health",
+    "Value": 285,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 409033052,
+    "Source": "Equip",
+    "SourceTID": 903305,
+    "StatType": "Health",
+    "Value": 342,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 409033062,
+    "Source": "Equip",
+    "SourceTID": 903306,
+    "StatType": "Health",
+    "Value": 399,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 409034011,
+    "Source": "Equip",
+    "SourceTID": 903401,
+    "StatType": "Attack",
+    "Value": 19,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 409034021,
+    "Source": "Equip",
+    "SourceTID": 903402,
+    "StatType": "Attack",
+    "Value": 38,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 409034031,
+    "Source": "Equip",
+    "SourceTID": 903403,
+    "StatType": "Attack",
+    "Value": 57,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 409034041,
+    "Source": "Equip",
+    "SourceTID": 903404,
+    "StatType": "Attack",
+    "Value": 76,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 409034051,
+    "Source": "Equip",
+    "SourceTID": 903405,
+    "StatType": "Attack",
+    "Value": 95,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 409034061,
+    "Source": "Equip",
+    "SourceTID": 903406,
+    "StatType": "Attack",
+    "Value": 114,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 409035012,
+    "Source": "Equip",
+    "SourceTID": 903501,
+    "StatType": "Health",
+    "Value": 114,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 409035022,
+    "Source": "Equip",
+    "SourceTID": 903502,
+    "StatType": "Health",
+    "Value": 171,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 409035032,
+    "Source": "Equip",
+    "SourceTID": 903503,
+    "StatType": "Health",
+    "Value": 228,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 409035042,
+    "Source": "Equip",
+    "SourceTID": 903504,
+    "StatType": "Health",
+    "Value": 285,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 409035052,
+    "Source": "Equip",
+    "SourceTID": 903505,
+    "StatType": "Health",
+    "Value": 342,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 409035062,
+    "Source": "Equip",
+    "SourceTID": 903506,
+    "StatType": "Health",
+    "Value": 399,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 410011011,
+    "Source": "Equip",
+    "SourceTID": 1001101,
+    "StatType": "Attack",
+    "Value": 40,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 410011021,
+    "Source": "Equip",
+    "SourceTID": 1001102,
+    "StatType": "Attack",
+    "Value": 60,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 410011031,
+    "Source": "Equip",
+    "SourceTID": 1001103,
+    "StatType": "Attack",
+    "Value": 80,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 410011041,
+    "Source": "Equip",
+    "SourceTID": 1001104,
+    "StatType": "Attack",
+    "Value": 100,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 410011051,
+    "Source": "Equip",
+    "SourceTID": 1001105,
+    "StatType": "Attack",
+    "Value": 120,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 410011061,
+    "Source": "Equip",
+    "SourceTID": 1001106,
+    "StatType": "Attack",
+    "Value": 140,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 410012011,
+    "Source": "Equip",
+    "SourceTID": 1001201,
+    "StatType": "Attack",
+    "Value": 40,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 410012021,
+    "Source": "Equip",
+    "SourceTID": 1001202,
+    "StatType": "Attack",
+    "Value": 60,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 410012031,
+    "Source": "Equip",
+    "SourceTID": 1001203,
+    "StatType": "Attack",
+    "Value": 80,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 410012041,
+    "Source": "Equip",
+    "SourceTID": 1001204,
+    "StatType": "Attack",
+    "Value": 100,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 410012051,
+    "Source": "Equip",
+    "SourceTID": 1001205,
+    "StatType": "Attack",
+    "Value": 120,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 410012061,
+    "Source": "Equip",
+    "SourceTID": 1001206,
+    "StatType": "Attack",
+    "Value": 140,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 410013011,
+    "Source": "Equip",
+    "SourceTID": 1001301,
+    "StatType": "Attack",
+    "Value": 40,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 410013021,
+    "Source": "Equip",
+    "SourceTID": 1001302,
+    "StatType": "Attack",
+    "Value": 60,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 410013031,
+    "Source": "Equip",
+    "SourceTID": 1001303,
+    "StatType": "Attack",
+    "Value": 80,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 410013041,
+    "Source": "Equip",
+    "SourceTID": 1001304,
+    "StatType": "Attack",
+    "Value": 100,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 410013051,
+    "Source": "Equip",
+    "SourceTID": 1001305,
+    "StatType": "Attack",
+    "Value": 120,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 410013061,
+    "Source": "Equip",
+    "SourceTID": 1001306,
+    "StatType": "Attack",
+    "Value": 140,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 410014011,
+    "Source": "Equip",
+    "SourceTID": 1001401,
+    "StatType": "Attack",
+    "Value": 40,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 410014021,
+    "Source": "Equip",
+    "SourceTID": 1001402,
+    "StatType": "Attack",
+    "Value": 60,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 410014031,
+    "Source": "Equip",
+    "SourceTID": 1001403,
+    "StatType": "Attack",
+    "Value": 80,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 410014041,
+    "Source": "Equip",
+    "SourceTID": 1001404,
+    "StatType": "Attack",
+    "Value": 100,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 410014051,
+    "Source": "Equip",
+    "SourceTID": 1001405,
+    "StatType": "Attack",
+    "Value": 120,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 410014061,
+    "Source": "Equip",
+    "SourceTID": 1001406,
+    "StatType": "Attack",
+    "Value": 140,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 410015011,
+    "Source": "Equip",
+    "SourceTID": 1001501,
+    "StatType": "Attack",
+    "Value": 40,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 410015021,
+    "Source": "Equip",
+    "SourceTID": 1001502,
+    "StatType": "Attack",
+    "Value": 60,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 410015031,
+    "Source": "Equip",
+    "SourceTID": 1001503,
+    "StatType": "Attack",
+    "Value": 80,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 410015041,
+    "Source": "Equip",
+    "SourceTID": 1001504,
+    "StatType": "Attack",
+    "Value": 100,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 410015051,
+    "Source": "Equip",
+    "SourceTID": 1001505,
+    "StatType": "Attack",
+    "Value": 120,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 410015061,
+    "Source": "Equip",
+    "SourceTID": 1001506,
+    "StatType": "Attack",
+    "Value": 140,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 410020012,
+    "Source": "Equip",
+    "SourceTID": 1002001,
+    "StatType": "Health",
+    "Value": 200,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 410020022,
+    "Source": "Equip",
+    "SourceTID": 1002002,
+    "StatType": "Health",
+    "Value": 300,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 410020032,
+    "Source": "Equip",
+    "SourceTID": 1002003,
+    "StatType": "Health",
+    "Value": 400,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 410020042,
+    "Source": "Equip",
+    "SourceTID": 1002004,
+    "StatType": "Health",
+    "Value": 500,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 410020052,
+    "Source": "Equip",
+    "SourceTID": 1002005,
+    "StatType": "Health",
+    "Value": 600,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 410020062,
+    "Source": "Equip",
+    "SourceTID": 1002006,
+    "StatType": "Health",
+    "Value": 700,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 410031012,
+    "Source": "Equip",
+    "SourceTID": 1003101,
+    "StatType": "Health",
+    "Value": 120,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 410031022,
+    "Source": "Equip",
+    "SourceTID": 1003102,
+    "StatType": "Health",
+    "Value": 180,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 410031032,
+    "Source": "Equip",
+    "SourceTID": 1003103,
+    "StatType": "Health",
+    "Value": 240,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 410031042,
+    "Source": "Equip",
+    "SourceTID": 1003104,
+    "StatType": "Health",
+    "Value": 300,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 410031052,
+    "Source": "Equip",
+    "SourceTID": 1003105,
+    "StatType": "Health",
+    "Value": 360,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 410031062,
+    "Source": "Equip",
+    "SourceTID": 1003106,
+    "StatType": "Health",
+    "Value": 420,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 410032011,
+    "Source": "Equip",
+    "SourceTID": 1003201,
+    "StatType": "Attack",
+    "Value": 20,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 410032021,
+    "Source": "Equip",
+    "SourceTID": 1003202,
+    "StatType": "Attack",
+    "Value": 40,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 410032031,
+    "Source": "Equip",
+    "SourceTID": 1003203,
+    "StatType": "Attack",
+    "Value": 60,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 410032041,
+    "Source": "Equip",
+    "SourceTID": 1003204,
+    "StatType": "Attack",
+    "Value": 80,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 410032051,
+    "Source": "Equip",
+    "SourceTID": 1003205,
+    "StatType": "Attack",
+    "Value": 100,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 410032061,
+    "Source": "Equip",
+    "SourceTID": 1003206,
+    "StatType": "Attack",
+    "Value": 120,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 410033012,
+    "Source": "Equip",
+    "SourceTID": 1003301,
+    "StatType": "Health",
+    "Value": 120,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 410033022,
+    "Source": "Equip",
+    "SourceTID": 1003302,
+    "StatType": "Health",
+    "Value": 180,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 410033032,
+    "Source": "Equip",
+    "SourceTID": 1003303,
+    "StatType": "Health",
+    "Value": 240,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 410033042,
+    "Source": "Equip",
+    "SourceTID": 1003304,
+    "StatType": "Health",
+    "Value": 300,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 410033052,
+    "Source": "Equip",
+    "SourceTID": 1003305,
+    "StatType": "Health",
+    "Value": 360,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 410033062,
+    "Source": "Equip",
+    "SourceTID": 1003306,
+    "StatType": "Health",
+    "Value": 420,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 410034011,
+    "Source": "Equip",
+    "SourceTID": 1003401,
+    "StatType": "Attack",
+    "Value": 20,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 410034021,
+    "Source": "Equip",
+    "SourceTID": 1003402,
+    "StatType": "Attack",
+    "Value": 40,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 410034031,
+    "Source": "Equip",
+    "SourceTID": 1003403,
+    "StatType": "Attack",
+    "Value": 60,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 410034041,
+    "Source": "Equip",
+    "SourceTID": 1003404,
+    "StatType": "Attack",
+    "Value": 80,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 410034051,
+    "Source": "Equip",
+    "SourceTID": 1003405,
+    "StatType": "Attack",
+    "Value": 100,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 410034061,
+    "Source": "Equip",
+    "SourceTID": 1003406,
+    "StatType": "Attack",
+    "Value": 120,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 410035012,
+    "Source": "Equip",
+    "SourceTID": 1003501,
+    "StatType": "Health",
+    "Value": 120,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 410035022,
+    "Source": "Equip",
+    "SourceTID": 1003502,
+    "StatType": "Health",
+    "Value": 180,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 410035032,
+    "Source": "Equip",
+    "SourceTID": 1003503,
+    "StatType": "Health",
+    "Value": 240,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 410035042,
+    "Source": "Equip",
+    "SourceTID": 1003504,
+    "StatType": "Health",
+    "Value": 300,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 410035052,
+    "Source": "Equip",
+    "SourceTID": 1003505,
+    "StatType": "Health",
+    "Value": 360,
+    "Description": ""
+  },
+  {
+    "RaidStatTID": 410035062,
+    "Source": "Equip",
+    "SourceTID": 1003506,
+    "StatType": "Health",
+    "Value": 420,
+    "Description": ""
   }
 ]

@@ -504,5 +504,89 @@
       180
     ],
     "Description": "관리소 — Lv1 해금 · 켜면 1시간 즉시 판매 골드 +10%~18% (T-241)"
+  },
+  {
+    "UserTraitTID": 601,
+    "Name": "매물 칸",
+    "TraitPoint": 1,
+    "EffectType": "AuctionListingAdd",
+    "Industry": "None",
+    "EffectValue": 1,
+    "BaseLevel": 0,
+    "MaxLevel": 10,
+    "BuildingTID": 3,
+    "Column": 1,
+    "Row": 0,
+    "RequiredTraitTIDs": [],
+    "LevelValues": [],
+    "Description": "상회 — 경매장 판매 중 매물 상한 +1/Lv (기본 20 → 30) (T-243)"
+  },
+  {
+    "UserTraitTID": 602,
+    "Name": "판매가 +",
+    "TraitPoint": 1,
+    "EffectType": "SellPriceAdd",
+    "Industry": "None",
+    "EffectValue": 10,
+    "BaseLevel": 0,
+    "MaxLevel": 10,
+    "BuildingTID": 3,
+    "Column": 2,
+    "Row": 0,
+    "RequiredTraitTIDs": [],
+    "LevelValues": [],
+    "Description": "상회 — 즉시 판매 골드 +1%/Lv (T-249)"
+  },
+  {
+    "UserTraitTID": 603,
+    "Name": "등록비 할인",
+    "TraitPoint": 1,
+    "EffectType": "AuctionListingFeeDiscount",
+    "Industry": "None",
+    "EffectValue": 1,
+    "BaseLevel": 0,
+    "MaxLevel": 5,
+    "BuildingTID": 3,
+    "Column": 1,
+    "Row": 1,
+    "RequiredTraitTIDs": [
+      601
+    ],
+    "LevelValues": [],
+    "Description": "상회 — 경매 등록비 1% → 0.5% (-0.1%p/Lv) (T-249)"
+  },
+  {
+    "UserTraitTID": 701,
+    "Name": "감정 비용 할인",
+    "TraitPoint": 1,
+    "EffectType": "AppraiseCostDiscount",
+    "Industry": "None",
+    "EffectValue": 20,
+    "BaseLevel": 0,
+    "MaxLevel": 10,
+    "BuildingTID": 5,
+    "Column": 1,
+    "Row": 0,
+    "RequiredTraitTIDs": [],
+    "LevelValues": [],
+    "Description": "감정소 — 감정 비용 -2%/Lv · 아티팩트와 합쳐 최대 50% (T-249)"
+  },
+  {
+    "UserTraitTID": 702,
+    "Name": "유물 발견",
+    "TraitPoint": 1,
+    "EffectType": "RelicChanceAdd",
+    "Industry": "None",
+    "EffectValue": 50,
+    "BaseLevel": 0,
+    "MaxLevel": 10,
+    "BuildingTID": 5,
+    "Column": 1,
+    "Row": 1,
+    "RequiredTraitTIDs": [
+      701
+    ],
+    "LevelValues": [],
+    "Description": "감정소 — 발굴 유물 확률 +5%/Lv(곱) · 아티팩트와 더한다 (T-249)"
   }
 ]
