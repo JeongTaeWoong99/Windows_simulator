@@ -195,7 +195,7 @@ public partial class User
 
                 // 상자 — 자원 롤과 따로, 판정 1회마다 그 슬롯 (산업, 레벨)의 행을 굴려 이 슬롯의 수확에 얹는다(T-030).
                 // 발굴은 상자 대신 유물이 나오고, 아티팩트의 유물 발견 확률이 그 확률에 곱해진다(T-150). 나침반은 판정마다 더 얹는다.
-                var chanceAdd = rolledSlot.Industry == IndustryType.Excavation ? GetArtifactEffect(UserTraitEffect.RelicChanceAdd, IndustryType.None) : 0;
+                var chanceAdd = rolledSlot.Industry == IndustryType.Excavation ? RelicChanceAddPermille : 0;
                 var boxBuff   = SlotBuffAddsPerJudge(applied, harvest.JudgeCount, BoxBuffMatcher(rolledSlot.Industry));
                 foreach (var (judges, buffAdd) in RunsOf(boxBuff))
                 {
