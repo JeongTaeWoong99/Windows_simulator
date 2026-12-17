@@ -97,19 +97,30 @@ namespace GameData
 
     public enum UserTraitEffect : byte
     {
-        None                   = 0,
+        None                      = 0,
 
-        SpeedAdd               = 1,  // 작업속도 가산 — EffectValue 천분율, Industry None=전 산업
-        IndustryUnlock         = 2,  // 산업 개척 — 특성 레벨 N이면 그 산업 Lv N까지 열린다 (기본 레벨 1)
-        YieldAdd               = 3,  // 산출량 가산 — 레벨당 EffectValue 천분율, Industry None=전 산업
-        AppraiseCostDiscount   = 4,  // 감정 비용 할인 — EffectValue 천분율, 합계 500‰까지 (아티팩트 전용 — T-150)
-        RelicChanceAdd         = 5,  // 유물 발견 확률 — EffectValue 천분율, 유물 롤 확률에 곱한다 (아티팩트 전용 — T-150)
-        CharacterExpAdd        = 6,  // 캐릭터 경험치 가산 — 레벨당 EffectValue 천분율, 인챈트 경험치 칸과 더한다 (숙소 — T-224)
-        RaidStatAdd            = 7,  // 레이드 체력·공격력 배율 가산 — 레벨당 EffectValue 천분율, 편성 전원 (숙소 — T-224)
-        RaidPotionCapAdd       = 8,  // 한 전투 최대 물약 사용 횟수 가산(개) — LevelValues 누적값 (숙소 — T-224)
-        RaidPotionThresholdAdd = 9,  // 레이드 물약 사용 기준 가산 — 레벨당 EffectValue 천분율, 체력이 기준 이하면 마신다 (숙소·아티팩트 — T-221)
+        SpeedAdd                  = 1,  // 작업속도 가산 — EffectValue 천분율, Industry None=전 산업
+        IndustryUnlock            = 2,  // 산업 개척 — 특성 레벨 N이면 그 산업 Lv N까지 열린다 (기본 레벨 1)
+        YieldAdd                  = 3,  // 산출량 가산 — 레벨당 EffectValue 천분율, Industry None=전 산업
+        AppraiseCostDiscount      = 4,  // 감정 비용 할인 — EffectValue 천분율, 합계 500‰까지 (아티팩트 전용 — T-150)
+        RelicChanceAdd            = 5,  // 유물 발견 확률 — EffectValue 천분율, 유물 롤 확률에 곱한다 (아티팩트 전용 — T-150)
+        CharacterExpAdd           = 6,  // 캐릭터 경험치 가산 — 레벨당 EffectValue 천분율, 인챈트 경험치 칸과 더한다 (숙소 — T-224)
+        RaidStatAdd               = 7,  // 레이드 체력·공격력 배율 가산 — 레벨당 EffectValue 천분율, 편성 전원 (숙소 — T-224)
+        RaidPotionCapAdd          = 8,  // 한 전투 최대 물약 사용 횟수 가산(개) — LevelValues 누적값 (숙소 — T-224)
+        RaidPotionThresholdAdd    = 9,  // 레이드 물약 사용 기준 가산 — 레벨당 EffectValue 천분율, 체력이 기준 이하면 마신다 (숙소·아티팩트 — T-221)
+        ResourceSlotAdd           = 10,  // 인벤토리 자원 칸 가산(칸) — 레벨당 EffectValue (관리소 — T-241)
+        CharacterSlotAdd          = 11,  // 인벤토리 캐릭터 칸 가산(칸) — 레벨당 EffectValue (관리소 — T-241)
+        EquipSlotAdd              = 12,  // 인벤토리 장비 칸 가산(칸) — 아티팩트와 한 격자 · 레벨당 EffectValue (관리소 — T-241)
+        RaidTicketCapAdd          = 13,  // 레이드 티켓 매일 충전 상한 가산(장) — 레벨당 EffectValue (관리소 — T-241)
+        BoostSpeedAdd             = 14,  // 작업속도 부스트 — 켜진 동안 전 산업 속도 가산 · LevelValues 천분율 (관리소 — T-241)
+        BoostYieldAdd             = 15,  // 산출량 부스트 — 켜진 동안 전 산업 산출량 가산 · LevelValues 천분율 (관리소 — T-241)
+        BoostExpAdd               = 16,  // 경험치 부스트 — 켜진 동안 캐릭터 경험치 가산 · LevelValues 천분율 (관리소 — T-241)
+        BoostGoldAdd              = 17,  // 골드 부스트 — 켜진 동안 즉시 판매 골드 가산 · LevelValues 천분율 (관리소 — T-241)
+        AuctionListingAdd         = 18,  // 경매장 판매 중 매물 상한 가산(개) — 레벨당 EffectValue개 (상회 — T-243)
+        SellPriceAdd              = 19,  // 즉시 판매 골드 가산 — 레벨당 EffectValue 천분율 · 골드 부스트와 더한다 (상회 — T-249)
+        AuctionListingFeeDiscount = 20,  // 경매 등록비 할인 — 레벨당 EffectValue 천분율을 등록비 천분율에서 뺀다 · 최소 1골드 (상회 — T-249)
 
-        Max                   ,
+        Max                      ,
     };
 
     public enum EnchantOptionType : byte

@@ -48,7 +48,7 @@ public class RaidPotionFlowTest
     [Fact]
     public void 마신_물약만_져도_빠지고_재전송에는_다시_빠지지_않는다()
     {
-        // 시작 캐릭터 체력 100 · 보스 공격 14 → 6번째에 16(≤20%) → 작은 물약 +15 = 31 → 7번째 17 → 또 마신다.
+        // 시작 캐릭터 체력 1000 · 보스 공격 140 → 6번째에 160(≤20%) → 작은 물약 +150 = 310 → 7번째 170 → 또 마신다.
         // 물약을 다 쓴 뒤 10번째(32초)에 쓰러진다.
         var (user, builder, db) = Login();
         using var _ = db;
@@ -59,7 +59,7 @@ public class RaidPotionFlowTest
 
         (first.Result, first.Outcome, first.DurationMs).ShouldBe((EResultCode.Ok, ERaidBattleOutcome.PartyDefeated, 32_000));
         first.PotionUses.Select(u => (u.ElapsedMs, u.ItemTID, u.Heal, u.TargetHealth))
-            .ShouldBe([(19_200, Small, 15, 31), (22_400, Small, 15, 32)]);
+            .ShouldBe([(19_200, Small, 150, 310), (22_400, Small, 150, 320)]);
         replay.PotionUses.Count.ShouldBe(2);
         user.GetItemCount(Small).ShouldBe(1);
         CountInDb(db, Small).ShouldBe(1);

@@ -44,30 +44,30 @@ public class RaidLodgeTraitTest
     }
 
     [Fact]
-    public void 노드가_없으면_시작_캐릭터는_8번_맞고_보스에_160을_넣는다()
+    public void 노드가_없으면_시작_캐릭터는_8번_맞고_보스에_1600을_넣는다()
     {
-        // 돌문 수호자 공격력 14 · 3.2초 → 체력 100은 8번째(25.6초)에 쓰러진다.
-        // 그때까지 공격력 10으로 16타(같은 시각엔 편성이 먼저) = 160 → 보스 체력 500 − 160 = 340
+        // 돌문 수호자 공격력 140 · 3.2초 → 체력 1000은 8번째(25.6초)에 쓰러진다.
+        // 그때까지 공격력 100으로 16타(같은 시각엔 편성이 먼저) = 1600 → 보스 체력 5000 − 1600 = 3400
         var (user, builder, db) = Login(statNodeLevel: 0);
         using var _ = db;
 
         var result = Challenge(user, builder);
 
         (result.Outcome, result.DurationMs, result.BossRemainingHealth)
-            .ShouldBe((ERaidBattleOutcome.PartyDefeated, 25_600, 340));
+            .ShouldBe((ERaidBattleOutcome.PartyDefeated, 25_600, 3_400));
     }
 
     [Fact]
     public void 노드_Lv10이면_체력과_공격력이_20퍼센트_올라_더_버티고_더_넣는다()
     {
-        // 체력 100 × 1.2 = 120 → 9번째(28.8초)에 쓰러진다. 공격력 10 × 1.2 = 12로 18타 = 216 → 500 − 216 = 284
+        // 체력 1000 × 1.2 = 1200 → 9번째(28.8초)에 쓰러진다. 공격력 100 × 1.2 = 120으로 18타 = 2160 → 5000 − 2160 = 2840
         var (user, builder, db) = Login(statNodeLevel: 10);
         using var _ = db;
 
         var result = Challenge(user, builder);
 
         (result.Outcome, result.DurationMs, result.BossRemainingHealth)
-            .ShouldBe((ERaidBattleOutcome.PartyDefeated, 28_800, 284));
+            .ShouldBe((ERaidBattleOutcome.PartyDefeated, 28_800, 2_840));
     }
 
     private static void Execute(SqliteConnection conn, string sql)
