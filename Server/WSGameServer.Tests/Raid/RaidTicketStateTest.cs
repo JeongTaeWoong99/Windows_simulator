@@ -8,7 +8,7 @@ public class RaidTicketStateTest
     [Fact]
     public void 첫_해금은_티켓_세_장으로_시작한다()
     {
-        RaidTicketState.FirstUnlock(BeforeMidnight).ShouldBe(new RaidTicketState(3, new DateOnly(2026, 11, 18)));
+        RaidTicketState.FirstUnlock(BeforeMidnight, 3).ShouldBe(new RaidTicketState(3, new DateOnly(2026, 11, 18)));
     }
 
     [Fact]
@@ -16,7 +16,7 @@ public class RaidTicketStateTest
     {
         var state = new RaidTicketState(1, new DateOnly(2026, 11, 18));
 
-        (state.Recharge(BeforeMidnight).Count, state.Recharge(BeforeMidnight.AddSeconds(1)).Count)
+        (state.Recharge(BeforeMidnight, 3).Count, state.Recharge(BeforeMidnight.AddSeconds(1), 3).Count)
             .ShouldBe((1, 2));
     }
 
@@ -24,9 +24,9 @@ public class RaidTicketStateTest
     public void 오프라인_충전은_세_장에서_멈추고_초과분은_보존하지_않는다()
     {
         var state = new RaidTicketState(0, new DateOnly(2026, 11, 10));
-        var afterVictory = state.Recharge(BeforeMidnight).ConsumeAfterVictory();
+        var afterVictory = state.Recharge(BeforeMidnight, 3).ConsumeAfterVictory();
 
-        afterVictory.Recharge(BeforeMidnight).ShouldBe(new RaidTicketState(2, new DateOnly(2026, 11, 18)));
+        afterVictory.Recharge(BeforeMidnight, 3).ShouldBe(new RaidTicketState(2, new DateOnly(2026, 11, 18)));
     }
 
     [Fact]
@@ -34,7 +34,7 @@ public class RaidTicketStateTest
     {
         var state = new RaidTicketState(1, new DateOnly(2026, 11, 19));
 
-        state.Recharge(BeforeMidnight).ShouldBe(state);
+        state.Recharge(BeforeMidnight, 3).ShouldBe(state);
     }
 
     [Fact]
@@ -51,7 +51,7 @@ public class RaidTicketStateTest
         // 충전은 3장까지만 채운다 — 넘긴 몫을 3장으로 깎으면 레이드권이 사라진다.
         var state = new RaidTicketState(5, new DateOnly(2026, 11, 16));
 
-        state.Recharge(BeforeMidnight).ShouldBe(new RaidTicketState(5, new DateOnly(2026, 11, 18)));
+        state.Recharge(BeforeMidnight, 3).ShouldBe(new RaidTicketState(5, new DateOnly(2026, 11, 18)));
     }
 
     [Fact]

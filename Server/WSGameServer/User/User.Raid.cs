@@ -27,8 +27,8 @@ public partial class User
             return;
         }
 
-        var tickets = _raid?.Tickets.Recharge(new DateTimeOffset(now, TimeSpan.Zero))
-                      ?? RaidTicketState.FirstUnlock(new DateTimeOffset(now, TimeSpan.Zero));
+        var tickets = _raid?.Tickets.Recharge(new DateTimeOffset(now, TimeSpan.Zero), RaidTicketCap)
+                      ?? RaidTicketState.FirstUnlock(new DateTimeOffset(now, TimeSpan.Zero), RaidTicketCap);
         if (_raid?.Tickets != tickets)
         {
             var profile = new RaidProfile(tickets, _raid?.PartyCharacterIds ?? []);
@@ -54,16 +54,20 @@ public partial class User
         }
     }
 
+    /// <summary>레이드 티켓 매일 충전 상한 — 기본 + 관리소 노드(T-241). 레이드권은 이 상한을 넘겨 쌓인다.</summary>
+    public int RaidTicketCap => (int)Constants.RaidTicketBaseCap + GetTraitEffect(UserTraitEffect.RaidTicketCapAdd);
+
     public void SendRaidStatus(DateTime now)
     {
         var raid = _raid;
-        var tickets = raid?.Tickets.Recharge(new DateTimeOffset(now, TimeSpan.Zero));
+        var tickets = raid?.Tickets.Recharge(new DateTimeOffset(now, TimeSpan.Zero), RaidTicketCap);
         Send(new S_RaidStatusResponse
         {
             Result = EResultCode.Ok,
             Unlocked = raid is not null,
             TicketCount = tickets?.Count ?? 0,
             NextRechargeUnixMs = tickets?.NextRechargeAt.ToUnixTimeMilliseconds() ?? 0,
+            TicketCap = RaidTicketCap,
             PartyCharacterIds = raid?.PartyCharacterIds.ToList() ?? [],
             Bosses = _raids.Bosses.Where(boss => IsUnlocked(boss.UnlockTID)).OrderBy(boss => boss.Level)
                 .ThenBy(boss => boss.RaidBossTID).Select(boss => new RaidBossInfo
@@ -95,7 +99,7 @@ public partial class User
             return;
         }
 
-        var updated = new RaidProfile(raid.Tickets.Recharge(new DateTimeOffset(now, TimeSpan.Zero)), characterIds!.ToArray());
+        var updated = new RaidProfile(raid.Tickets.Recharge(new DateTimeOffset(now, TimeSpan.Zero), RaidTicketCap), characterIds!.ToArray());
         _raidBusy = true;
         SaveRaidProfile(updated, () =>
         {
@@ -156,7 +160,7 @@ public partial class User
             return;
         }
 
-        var tickets = raid.Tickets.Recharge(new DateTimeOffset(now, TimeSpan.Zero)).AddFromItem(use.EffectValue * count);
+        var tickets = raid.Tickets.Recharge(new DateTimeOffset(now, TimeSpan.Zero), RaidTicketCap).AddFromItem(use.EffectValue * count);
         var updated = raid with { Tickets = tickets };
         _raid = updated;
         SaveRaidProfile(updated);
@@ -227,7 +231,7 @@ public partial class User
             return;
         }
 
-        var tickets = raid.Tickets.Recharge(new DateTimeOffset(now, TimeSpan.Zero));
+        var tickets = raid.Tickets.Recharge(new DateTimeOffset(now, TimeSpan.Zero), RaidTicketCap);
         if (tickets.Count == 0)
         {
             Reject(EResultCode.NotEnoughRaidTicket);
