@@ -9,10 +9,10 @@ namespace WSGameServer;
 /// </summary>
 public class ShopBuyTest
 {
-    /// <summary>상점 1번 = 캐릭터 뽑기권 A · 1,000골드.</summary>
-    private const int TicketAShopTid = 1;
+    /// <summary>상점 5번 = 작은 회복 물약 · 500골드. 뽑기권(1~4번)은 팔지 않는다(T-244).</summary>
+    private const int PotionShopTid = 5;
 
-    private const int TicketATid = 100071;
+    private const int PotionTid = 100090;
 
     public ShopBuyTest() => GameTableFixture.EnsureLoaded();
 
@@ -37,29 +37,29 @@ public class ShopBuyTest
     {
         var (user, b) = UserWithGold(5000);
 
-        ShopService.Instance.Buy(user, TicketAShopTid, 3);
+        ShopService.Instance.Buy(user, PotionShopTid, 3);
 
-        // 1,000 × 3 = 3,000
-        user.Gold.ShouldBe(2000);
-        user.GetItemCount(TicketATid).ShouldBe(3);
+        // 500 × 3 = 1,500
+        user.Gold.ShouldBe(3500);
+        user.GetItemCount(PotionTid).ShouldBe(3);
 
         var res = b.Channel.SentOf<S_ShopBuyResponse>().Single();
         res.Result.ShouldBe(EResultCode.Ok);
-        res.ShopTID.ShouldBe(TicketAShopTid);
+        res.ShopTID.ShouldBe(PotionShopTid);
         res.ItemChangeInfos!.Single().Count.ShouldBe(3);
-        b.Channel.SentOf<S_CurrencyResponse>().Last().Gold.ShouldBe(2000);
+        b.Channel.SentOf<S_CurrencyResponse>().Last().Gold.ShouldBe(3500);
     }
 
     [Fact]
     public void 골드가_모자라면_거절되고_아무것도_바뀌지_않는다()
     {
-        var (user, b) = UserWithGold(2999);
+        var (user, b) = UserWithGold(1499);
 
-        ShopService.Instance.Buy(user, TicketAShopTid, 3);
+        ShopService.Instance.Buy(user, PotionShopTid, 3);
 
         b.Channel.SentOf<S_ShopBuyResponse>().Single().Result.ShouldBe(EResultCode.NotEnoughCurrency);
-        user.Gold.ShouldBe(2999);
-        user.GetItemCount(TicketATid).ShouldBe(0);
+        user.Gold.ShouldBe(1499);
+        user.GetItemCount(PotionTid).ShouldBe(0);
         b.DB.Posted.ShouldBeEmpty();
     }
 
@@ -69,8 +69,8 @@ public class ShopBuyTest
         var (user, b) = UserWithGold(1_000_000);
 
         ShopService.Instance.Buy(user, 999, 1);
-        ShopService.Instance.Buy(user, TicketAShopTid, 0);
-        ShopService.Instance.Buy(user, TicketAShopTid, GachaService.MaxOpenCount + 1);
+        ShopService.Instance.Buy(user, PotionShopTid, 0);
+        ShopService.Instance.Buy(user, PotionShopTid, GachaService.MaxOpenCount + 1);
 
         b.Channel.SentOf<S_ShopBuyResponse>().ShouldAllBe(r => r.Result == EResultCode.InvalidShopRequest);
         user.Gold.ShouldBe(1_000_000);
@@ -82,8 +82,8 @@ public class ShopBuyTest
     {
         var (user, b) = UserWithGold(5000);
 
-        // 서로 다른 자원으로 인벤토리 칸을 전부 채운다 — 뽑기권이 들어갈 새 칸이 없다.
-        var fillers = GameTable.ItemTable.All.Where(r => r.ItemTID != TicketATid).Take((int)Constants.StorageCapacity);
+        // 서로 다른 자원으로 인벤토리 칸을 전부 채운다 — 물약이 들어갈 새 칸이 없다.
+        var fillers = GameTable.ItemTable.All.Where(r => r.ItemTID != PotionTid).Take((int)Constants.StorageCapacity);
         foreach (var row in fillers)
         {
             user.GainItem(row.ItemTID, 1);
@@ -92,10 +92,10 @@ public class ShopBuyTest
         b.Channel.Sent.Clear();
         b.DB.Posted.Clear();
 
-        ShopService.Instance.Buy(user, TicketAShopTid, 1);
+        ShopService.Instance.Buy(user, PotionShopTid, 1);
 
         b.Channel.SentOf<S_ShopBuyResponse>().Single().Result.ShouldBe(EResultCode.StorageFull);
         user.Gold.ShouldBe(5000);
-        user.GetItemCount(TicketATid).ShouldBe(0);
+        user.GetItemCount(PotionTid).ShouldBe(0);
     }
 }

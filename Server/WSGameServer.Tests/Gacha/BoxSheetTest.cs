@@ -200,10 +200,11 @@ public class BoxSheetTest
     }
 
     [Fact]
-    public void 캐릭터는_상점_뽑기권과_테마_상자에서만_나온다()
+    public void 캐릭터는_뽑기권과_테마_상자에서만_나온다()
     {
         // 테마 상자는 캐릭터를 준다(#117 · T-209 — 레벨테마 7.2). 열쇠·유물에서는 나오지 않는다.
-        var sold     = GameTable.ShopTable.All.Select(r => r.ItemTID).ToHashSet();
+        // 뽑기권은 더 팔지 않지만(T-244) 가진 사람은 열 수 있다.
+        var sold     = CharacterTicketSheetTest.TicketTids.ToHashSet();
         var themeBox = ThemeBoxOfLevel.Values.ToHashSet();
         var pools    = Openables.Where(r => !sold.Contains(r.ItemTID) && !themeBox.Contains(r.ItemTID))
                                 .Select(r => r.OpenGachaId).ToHashSet();

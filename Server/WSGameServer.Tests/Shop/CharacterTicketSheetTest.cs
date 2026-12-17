@@ -3,20 +3,31 @@ using GameData;
 namespace WSGameServer;
 
 /// <summary>
-/// 실제 캐릭터 뽑기권 시트 검증(#78). 뽑기권은 <b>최고 등급이 고정</b>되고, <b>상점 가격이 기대 판매가보다 비싸다.</b>
-/// 깨지면: 엑셀에서 뽑기권 풀에 등급을 넘는 캐릭터가 들어갔거나, 가격을 기대 판매가 아래로 내려 사서 팔면 골드가 남는 것이다.
+/// 실제 캐릭터 뽑기권 시트 검증(#78). 뽑기권은 <b>최고 등급이 고정</b>되고, <b>골드 상점에서 팔지 않는다</b>(1122 회의 · T-244).
+/// 깨지면: 엑셀에서 뽑기권 풀에 등급을 넘는 캐릭터가 들어갔거나, 상점에 뽑기권·상자 행이 다시 들어간 것이다.
 /// </summary>
 public class CharacterTicketSheetTest
 {
     public CharacterTicketSheetTest() => GameTableFixture.EnsureLoaded();
 
-    // 상점에서 파는 아이템 중 캐릭터 풀을 여는 것 = 캐릭터 뽑기권
-    private static List<(ShopTableRow Shop, ItemTableRow Item, List<GachaCharacterTableRow> Pool)> Tickets()
-        => GameTable.ShopTable.All
-            .Select(s => (Shop: s, Item: GameTable.ItemTable[s.ItemTID]))
-            .Select(t => (t.Shop, t.Item, Pool: GameTable.GachaCharacterTable.All.Where(r => r.GachaId == t.Item.OpenGachaId).ToList()))
-            .Where(t => t.Pool.Count > 0)
+    /// <summary>캐릭터 뽑기권 A~D. 더는 팔지 않지만 가진 사람은 열 수 있다.</summary>
+    internal static readonly int[] TicketTids = { 100071, 100072, 100073, 100074 };
+
+    private static List<(ItemTableRow Item, List<GachaCharacterTableRow> Pool)> Tickets()
+        => TicketTids
+            .Select(tid => GameTable.ItemTable[tid])
+            .Select(item => (item, GameTable.GachaCharacterTable.All.Where(r => r.GachaId == item.OpenGachaId).ToList()))
             .ToList();
+
+    [Fact]
+    public void 상점은_뽑기권과_상자를_팔지_않는다()
+    {
+        // 1122 회의(#149) — 상자와 뽑기권은 골드로 판매하지 않는다. 여는 아이템이 상점에 있으면 막힌 길이 다시 열린다.
+        foreach (var shop in GameTable.ShopTable.All)
+        {
+            GameTable.ItemTable[shop.ItemTID].OpenGachaId.ShouldBe(0, $"상점 {shop.ShopTID}");
+        }
+    }
 
     [Fact]
     public void 뽑기권은_네_장이고_최고_등급이_희귀_영웅_전설_신화다()
@@ -28,7 +39,7 @@ public class CharacterTicketSheetTest
     [Fact]
     public void 뽑기권_풀은_뽑기권_등급을_넘는_캐릭터를_담지_않고_그_등급은_담는다()
     {
-        foreach (var (_, item, pool) in Tickets())
+        foreach (var (item, pool) in Tickets())
         {
             var rarities = pool.Select(r => GameTable.CharacterTable[r.CharacterTID].GlobalRarity).ToList();
             rarities.Max().ShouldBe(item.GlobalRarity, $"뽑기권 {item.ItemTID}");
@@ -38,7 +49,7 @@ public class CharacterTicketSheetTest
     [Fact]
     public void 뽑기권_풀은_상자_전용이라_골드로_직접_뽑을_수_없다()
     {
-        foreach (var (_, item, _) in Tickets())
+        foreach (var (item, _) in Tickets())
         {
             GameTable.GachaInfoTable[item.OpenGachaId].CostCurrency.ShouldBe(CurrencyType.None);
         }
@@ -51,19 +62,6 @@ public class CharacterTicketSheetTest
         foreach (var gachaId in GameTable.GachaCharacterTable.All.Select(r => r.GachaId).Distinct())
         {
             GameTable.GachaInfoTable[gachaId].CostCurrency.ShouldBe(CurrencyType.None, $"캐릭터 풀 {gachaId}");
-        }
-    }
-
-    [Fact]
-    public void 상점_가격은_기대_판매가와_되팔기_값보다_비싸다()
-    {
-        foreach (var (shop, item, pool) in Tickets())
-        {
-            var weight = pool.Sum(r => (long)r.Weight);
-            var expectedSell = pool.Sum(r => (long)r.Weight * GameTable.CharacterTable[r.CharacterTID].BasePrice) / weight;
-
-            shop.PriceGold.ShouldBeGreaterThan(expectedSell, $"뽑기권 {item.ItemTID}");
-            shop.PriceGold.ShouldBeGreaterThan(item.BasePrice, $"뽑기권 {item.ItemTID}");
         }
     }
 }
