@@ -26,7 +26,7 @@ public partial class User
     {
         var to = from == EContainer.Inventory ? EContainer.Warehouse : EContainer.Inventory;
         // 아티팩트 탭은 창고에 없다(T-181).
-        if (!IsInGrid(from, fromSlot) || !IsInGrid(to, toSlot) || tab == EStorageTab.Artifact)
+        if (tab == EStorageTab.Artifact || !IsKeptSlot(from, tab, fromSlot) || !IsInGrid(to, tab, toSlot))
         {
             SendTransfer(EResultCode.StorageSlotOutOfRange, tab, new List<WarehouseChangeInfo>());
             return;

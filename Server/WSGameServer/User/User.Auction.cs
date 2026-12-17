@@ -24,6 +24,13 @@ public partial class User
 
     public int ActiveListingCount => _activeListings;
 
+    /// <summary>판매 중 매물 상한 = 기본값 + 상회 매물 칸 노드(T-243).</summary>
+    public int MaxActiveListings => AuctionRules.MaxActiveListings + GetTraitEffect(UserTraitEffect.AuctionListingAdd);
+
+    /// <summary>등록비 — 상회 등록비 할인 노드를 뺀 천분율(T-249). 판매 수수료는 그대로라 자전거래는 여전히 손해다.</summary>
+    public long AuctionListingFee(long totalPrice)
+        => AuctionRules.ListingFee(totalPrice, GetTraitEffect(UserTraitEffect.AuctionListingFeeDiscount));
+
     private void LoadAuctionState() => PostDBTask(new LoadAuctionStateRepository(this));
 
     public void OnAuctionStateLoaded(int activeListings) => _activeListings = activeListings;
@@ -42,7 +49,7 @@ public partial class User
             return;
         }
 
-        if (_activeListings >= AuctionRules.MaxActiveListings)
+        if (_activeListings >= MaxActiveListings)
         {
             Reject(EResultCode.AuctionListingLimit);
             return;
@@ -68,7 +75,7 @@ public partial class User
             return;
         }
 
-        var fee = AuctionRules.ListingFee(checked(unitPrice * item!.Count));
+        var fee = AuctionListingFee(checked(unitPrice * item!.Count));
         if (AvailableGold < fee)
         {
             Reject(EResultCode.NotEnoughCurrency);

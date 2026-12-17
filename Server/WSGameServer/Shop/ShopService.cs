@@ -46,6 +46,7 @@ public sealed class ShopService : Singleton<ShopService>
             totalGold += (long)row.BasePrice * item.Count * SellRatePermille / 1000;
         }
 
+        totalGold = user.ApplySellBoost(totalGold);
         if (!user.TrySellItems(request, totalGold, out var changes))
         {
             user.Send(new S_ItemSellResponse { Result = EResultCode.NotEnoughItem });
