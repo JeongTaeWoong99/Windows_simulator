@@ -92,7 +92,7 @@
 
 #### 3.2.1 골드 상점 (2026-10-24 회의 · [#78](https://github.com/JeongTaeWoong99/Windows_simulator/issues/78))
 
-**골드를 내고 아이템을 산다.** 품목은 `Shop.xlsx`/`ShopTable`(`ShopTID` · `ItemTID` · `PriceGold`)이 원본이다. 지금 품목은 **레이드 물약 3종**(500 · 1,500 · 4,000골드 · T-221)이다. **상자와 뽑기권은 팔지 않는다** (1122 회의 · [#149](https://github.com/JeongTaeWoong99/Windows_simulator/issues/149) · [T-244](../../../tasks/T-244-뽑기권상점판매중단.md)) — 캐릭터 뽑기권 A~D(`ShopTable` 1~4)는 지웠고, 가진 뽑기권은 그대로 연다 → [캐릭터](../character/README.md) 5.1. 서버 테스트 `CharacterTicketSheetTest`가 상점에 여는 아이템(`OpenGachaId` ≠ 0)이 없는지 지킨다.
+**골드를 내고 아이템을 산다.** 품목은 `Shop.xlsx`/`ShopTable`(`ShopTID` · `ItemTID` · `PriceGold`)이 원본이다. 지금 품목은 **레이드 물약 2종**(작은 500 · 보통 1,500골드 · T-221)이다. **큰 회복 물약은 팔지 않는다** — 보스 상자에서만 나온다(2026-12-18 · [T-252](../../../tasks/T-252-큰회복물약보스상자.md)). **상자와 뽑기권은 팔지 않는다** (1122 회의 · [#149](https://github.com/JeongTaeWoong99/Windows_simulator/issues/149) · [T-244](../../../tasks/T-244-뽑기권상점판매중단.md)) — 캐릭터 뽑기권 A~D(`ShopTable` 1~4)는 지웠고, 가진 뽑기권은 그대로 연다 → [캐릭터](../character/README.md) 5.1. 서버 테스트 `CharacterTicketSheetTest`가 상점에 여는 아이템(`OpenGachaId` ≠ 0)이 없는지 지킨다.
 
 - **가격은 서버가 정한다** — 클라는 품목과 개수(1~50)만 보낸다. `C_ShopBuyRequest` / `S_ShopBuyResponse`
 - **칸 → 잔액 순으로 보고, 하나라도 걸리면 아무것도 바뀌지 않는다** — 칸 부족 `StorageFull` · 골드 부족 `NotEnoughCurrency` · 없는 품목·범위 밖 개수 `InvalidShopRequest`

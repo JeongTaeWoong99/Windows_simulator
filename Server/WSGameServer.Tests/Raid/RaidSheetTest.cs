@@ -1,4 +1,4 @@
-using GameData;
+﻿using GameData;
 
 namespace WSGameServer;
 
@@ -24,6 +24,28 @@ public class RaidSheetTest
             boss.RewardArtifactTIDs.ShouldAllBe(tid => GameTable.ArtifactTable.Contains(tid));
             boss.ArtifactChancePermilles.Sum().ShouldBeInRange(0, RaidBoxReward.MaxArtifactChancePermille);
         }
+    }
+
+    [Theory]
+    [InlineData(100075, null)]     // 돌문 수호자 — 추가 아이템 없음
+    [InlineData(100077, 100092)]   // 회색곰 우두머리
+    [InlineData(100078, 100092)]   // 백년 소나무 정령
+    [InlineData(100093, 100092)]   // 갱도 박쥐 군주
+    [InlineData(100095, 100092)]   // 황금 탐욕의 두더지 군주
+    public void 큰_회복_물약은_회색곰부터_보스_상자에서_5퍼센트로_나온다(int boxTid, int? expectedBonusTid)
+    {
+        // 5% = 50‰ — 추가 아이템 굴림 49는 당첨, 50은 꽝이다(T-252).
+        var raids = new RaidCatalog();
+        raids.LoadAll();
+        raids.TryGetBoxReward(boxTid, out var reward).ShouldBeTrue();
+
+        (reward.Open(999, 49).BonusItemTid, reward.Open(999, 50).BonusItemTid).ShouldBe((expectedBonusTid, (int?)null));
+    }
+
+    [Fact]
+    public void 큰_회복_물약은_상점에서_팔지_않는다()
+    {
+        GameTable.ShopTable.All.ShouldNotContain(row => row.ItemTID == 100092);
     }
 
     [Fact]
