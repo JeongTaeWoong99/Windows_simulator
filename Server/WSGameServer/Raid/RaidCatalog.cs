@@ -1,4 +1,4 @@
-using GameData;
+﻿using GameData;
 using MikaUtils;
 
 namespace WSGameServer;
@@ -46,7 +46,8 @@ public sealed class RaidCatalog : Singleton<RaidCatalog>
 
             boxRewards.Add(boss.RewardBoxItemTID, new RaidBoxReward(boss.RewardGold, boss.RewardMaterialTID,
                                                                     boss.RewardMaterialCount, boss.RewardArtifactTIDs,
-                                                                    boss.ArtifactChancePermilles));
+                                                                    boss.ArtifactChancePermilles, boss.RewardBonusItemTID,
+                                                                    boss.BonusItemChancePermille));
         }
 
         ValidateSkillFirstUseRange(Constants.RaidSkillFirstUseMinMs, Constants.RaidSkillFirstUseMaxMs);
