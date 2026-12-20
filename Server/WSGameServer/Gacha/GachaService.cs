@@ -367,7 +367,8 @@ public sealed class GachaService : Singleton<GachaService>
         var rolled = new List<(GachaEntry Entry, int Count)>(count * 4);
         for (int index = 0; index < count; index++)
         {
-            var opened = reward.Open(Random.Shared.Next(RaidBoxReward.RollCount), Random.Shared.Next(RaidBoxReward.RollCount));
+            var opened = reward.Open(Random.Shared.Next(RaidBoxReward.RollCount), Random.Shared.Next(RaidBoxReward.RollCount),
+                                     Random.Shared.Next(RaidBoxReward.RollCount));
             rolled.Add((new GachaEntry(0, GachaRewardType.Gold, 0, opened.Gold, 0), opened.Gold));
             rolled.Add((new GachaEntry(0, GachaRewardType.Item, opened.MaterialTid, opened.MaterialCount, 0),
                         opened.MaterialCount));
