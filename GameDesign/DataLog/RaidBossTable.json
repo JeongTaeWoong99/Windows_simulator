@@ -10,16 +10,7 @@
     "RewardBoxItemTID": 100075,
     "RewardGold": 1000,
     "RewardMaterialTID": 100087,
-    "RewardMaterialCounts": [
-      2,
-      3,
-      4
-    ],
-    "MaterialCountWeights": [
-      450,
-      450,
-      100
-    ],
+    "RewardMaterialCount": 1,
     "RewardArtifactTIDs": [
       40,
       41,
@@ -30,8 +21,6 @@
       3,
       2
     ],
-    "RewardBonusItemTID": 0,
-    "BonusItemChancePermille": 0,
     "Description": "입문 레이드"
   },
   {
@@ -45,16 +34,7 @@
     "RewardBoxItemTID": 100077,
     "RewardGold": 3000,
     "RewardMaterialTID": 100089,
-    "RewardMaterialCounts": [
-      2,
-      3,
-      4
-    ],
-    "MaterialCountWeights": [
-      450,
-      450,
-      100
-    ],
+    "RewardMaterialCount": 1,
     "RewardArtifactTIDs": [
       45,
       46,
@@ -65,8 +45,6 @@
       3,
       2
     ],
-    "RewardBonusItemTID": 100092,
-    "BonusItemChancePermille": 50,
     "Description": "산기슭 레이드 — 느린 거인형 + 포효 (임시값 · T-219)"
   },
   {
@@ -80,16 +58,7 @@
     "RewardBoxItemTID": 100078,
     "RewardGold": 5000,
     "RewardMaterialTID": 100088,
-    "RewardMaterialCounts": [
-      2,
-      3,
-      4
-    ],
-    "MaterialCountWeights": [
-      450,
-      450,
-      100
-    ],
+    "RewardMaterialCount": 1,
     "RewardArtifactTIDs": [
       42,
       43,
@@ -102,8 +71,6 @@
       2,
       1
     ],
-    "RewardBonusItemTID": 100092,
-    "BonusItemChancePermille": 50,
     "Description": "장기전형 — 화력 시험 (T-223 · 수치 임시)"
   },
   {
@@ -117,16 +84,7 @@
     "RewardBoxItemTID": 100093,
     "RewardGold": 7000,
     "RewardMaterialTID": 100094,
-    "RewardMaterialCounts": [
-      2,
-      3,
-      4
-    ],
-    "MaterialCountWeights": [
-      450,
-      450,
-      100
-    ],
+    "RewardMaterialCount": 1,
     "RewardArtifactTIDs": [
       50,
       51,
@@ -139,8 +97,6 @@
       2,
       1
     ],
-    "RewardBonusItemTID": 100092,
-    "BonusItemChancePermille": 50,
     "Description": "갱도 레이드 — 빠른 흡혈형 (임시값 · T-229)"
   },
   {
@@ -154,16 +110,7 @@
     "RewardBoxItemTID": 100095,
     "RewardGold": 9000,
     "RewardMaterialTID": 100096,
-    "RewardMaterialCounts": [
-      2,
-      3,
-      4
-    ],
-    "MaterialCountWeights": [
-      450,
-      450,
-      100
-    ],
+    "RewardMaterialCount": 1,
     "RewardArtifactTIDs": [
       54,
       55,
@@ -176,8 +123,6 @@
       2,
       1
     ],
-    "RewardBonusItemTID": 100092,
-    "BonusItemChancePermille": 50,
     "Description": "갱도 아래 레이드 — 뒷줄 기습형 (임시값 · T-231)"
   }
 ]

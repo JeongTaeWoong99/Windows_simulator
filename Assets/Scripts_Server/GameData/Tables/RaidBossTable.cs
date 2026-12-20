@@ -20,12 +20,9 @@ namespace GameData
         public int    RewardBoxItemTID        { get; set; }                               // int [1..-]
         public int    RewardGold              { get; set; }                               // int [1..-]
         public int    RewardMaterialTID       { get; set; }                               // int [1..-]
-        public int[]  RewardMaterialCounts    { get; set; } = System.Array.Empty<int>();  // int[] [1..-]
-        public int[]  MaterialCountWeights    { get; set; } = System.Array.Empty<int>();  // int[] [0..1000]
+        public int    RewardMaterialCount     { get; set; }                               // int [1..-]
         public int[]  RewardArtifactTIDs      { get; set; } = System.Array.Empty<int>();  // int[]
         public int[]  ArtifactChancePermilles { get; set; } = System.Array.Empty<int>();  // int[] [0..10]
-        public int    RewardBonusItemTID      { get; set; }                               // int [0..-]
-        public int    BonusItemChancePermille { get; set; }                               // int [0..1000]
         public string Description             { get; set; } = "";                         // string 기본="" [기획 메모 — 로직에서 읽지 않는다]
 
         /// <summary>Name의 번역 키 — Loc.Get(row.NameLocKey)</summary>

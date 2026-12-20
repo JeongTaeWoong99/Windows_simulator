@@ -10,5 +10,11 @@
     "ItemTID": 100091,
     "PriceGold": 1500,
     "Description": "회복 물약 (T-221)"
+  },
+  {
+    "ShopTID": 7,
+    "ItemTID": 100092,
+    "PriceGold": 40000,
+    "Description": "큰 회복 물약 (T-221)"
   }
 ]
