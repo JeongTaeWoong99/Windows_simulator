@@ -147,7 +147,8 @@ public class RaidBossDetailPresenter : MonoBehaviour
 
             if (row.RewardMaterialTID > 0)
             {
-                _rewards.Get(used++).Bind(ItemIconContent.ForItem(row.RewardMaterialTID, row.RewardMaterialCount),
+                // 수량은 상자마다 굴린다(T-253) — 아이콘에는 가장 적은 수량을 보인다
+                _rewards.Get(used++).Bind(ItemIconContent.ForItem(row.RewardMaterialTID, row.RewardMaterialCounts[0]),
                                           GameDataLoader.GetItemName(row.RewardMaterialTID),
                                           Lang.Get("UI.Raid.RewardSure"));
             }

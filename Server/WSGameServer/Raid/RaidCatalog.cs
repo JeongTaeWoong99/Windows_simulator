@@ -45,7 +45,8 @@ public sealed class RaidCatalog : Singleton<RaidCatalog>
             }
 
             boxRewards.Add(boss.RewardBoxItemTID, new RaidBoxReward(boss.RewardGold, boss.RewardMaterialTID,
-                                                                    boss.RewardMaterialCount, boss.RewardArtifactTIDs,
+                                                                    boss.RewardMaterialCounts, boss.MaterialCountWeights,
+                                                                    boss.RewardArtifactTIDs,
                                                                     boss.ArtifactChancePermilles, boss.RewardBonusItemTID,
                                                                     boss.BonusItemChancePermille));
         }

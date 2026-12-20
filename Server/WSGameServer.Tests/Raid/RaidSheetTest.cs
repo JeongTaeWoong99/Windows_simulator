@@ -39,7 +39,7 @@ public class RaidSheetTest
         raids.LoadAll();
         raids.TryGetBoxReward(boxTid, out var reward).ShouldBeTrue();
 
-        (reward.Open(999, 49).BonusItemTid, reward.Open(999, 50).BonusItemTid).ShouldBe((expectedBonusTid, (int?)null));
+        (reward.Open(999, 49, 0).BonusItemTid, reward.Open(999, 50, 0).BonusItemTid).ShouldBe((expectedBonusTid, (int?)null));
     }
 
     [Fact]
@@ -49,14 +49,16 @@ public class RaidSheetTest
     }
 
     [Fact]
-    public void 보스_재료는_보스마다_다르고_그_보스_상자에서만_나온다()
+    public void 보스_재료는_보스마다_다르고_그_보스_상자에서만_2에서_4개_나온다()
     {
         var bosses = GameTable.RaidBossTable.All;
         bosses.Select(r => r.RewardMaterialTID).ToHashSet().Count.ShouldBe(bosses.Count);
 
         foreach (var boss in bosses)
         {
-            (GameTable.ItemTable[boss.RewardMaterialTID].ItemType, boss.RewardMaterialCount > 0).ShouldBe((ItemType.Misc, true));
+            (GameTable.ItemTable[boss.RewardMaterialTID].ItemType,
+             string.Join(",", boss.RewardMaterialCounts), string.Join(",", boss.MaterialCountWeights))
+                .ShouldBe((ItemType.Misc, "2,3,4", "450,450,100"), $"보스 {boss.RaidBossTID}");
             GameTable.GachaItemTable.All.ShouldNotContain(r => r.ItemTID == boss.RewardMaterialTID);
         }
     }
