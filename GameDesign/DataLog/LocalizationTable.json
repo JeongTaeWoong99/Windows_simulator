@@ -15988,5 +15988,170 @@
     "Key": "UI.Raid.PotionBuy",
     "KR": "물약 사기",
     "EN": "Buy"
+  },
+  {
+    "Key": "UI.Raid.RewardSureRange",
+    "KR": "{0}~{1}개 · 상자에서 확정",
+    "EN": "{0}–{1} · guaranteed from chest"
+  },
+  {
+    "Key": "UI.Raid.RewardSureCount",
+    "KR": "{0}개 · 상자에서 확정",
+    "EN": "{0} · guaranteed from chest"
+  },
+  {
+    "Key": "UI.Equip.RaidStat",
+    "KR": "레이드 능력치",
+    "EN": "Raid Stats"
+  },
+  {
+    "Key": "UI.Trait.ResourceSlot",
+    "KR": "자원 칸 +{0}",
+    "EN": "Resource slots +{0}"
+  },
+  {
+    "Key": "UI.Trait.CharacterSlot",
+    "KR": "캐릭터 칸 +{0}",
+    "EN": "Character slots +{0}"
+  },
+  {
+    "Key": "UI.Trait.EquipSlot",
+    "KR": "장비 칸 +{0}",
+    "EN": "Equipment slots +{0}"
+  },
+  {
+    "Key": "UI.Trait.RaidTicket",
+    "KR": "도전권 상한 +{0}장",
+    "EN": "Ticket cap +{0}"
+  },
+  {
+    "Key": "UI.Trait.SellGold",
+    "KR": "즉시 판매 골드",
+    "EN": "Instant sell gold"
+  },
+  {
+    "Key": "UI.Trait.Listing",
+    "KR": "매물 칸 +{0}",
+    "EN": "Listing slots +{0}"
+  },
+  {
+    "Key": "UI.Trait.ListingFee",
+    "KR": "등록비 -{0}%p",
+    "EN": "Listing fee -{0}%p"
+  },
+  {
+    "Key": "UI.Trait.AppraiseCost",
+    "KR": "감정 비용 -{0}%",
+    "EN": "Appraisal cost -{0}%"
+  },
+  {
+    "Key": "UI.Trait.RelicChance",
+    "KR": "유물 발견",
+    "EN": "Relic find"
+  },
+  {
+    "Key": "UI.Trait.DescResourceSlot",
+    "KR": "인벤토리 자원 탭의 칸이 늘어납니다.",
+    "EN": "Adds slots to the Resources tab of your inventory."
+  },
+  {
+    "Key": "UI.Trait.DescCharacterSlot",
+    "KR": "인벤토리 캐릭터 탭의 칸이 늘어납니다.",
+    "EN": "Adds slots to the Characters tab of your inventory."
+  },
+  {
+    "Key": "UI.Trait.DescEquipSlot",
+    "KR": "인벤토리 장비 탭의 칸이 늘어납니다. 아티팩트 탭도 같은 칸 수를 씁니다.",
+    "EN": "Adds slots to the Equipment tab of your inventory. The Artifacts tab uses the same count."
+  },
+  {
+    "Key": "UI.Trait.DescRaidTicket",
+    "KR": "매일 충전되는 레이드 도전권의 최대치가 늘어납니다.",
+    "EN": "Raises the cap of raid tickets refilled each day."
+  },
+  {
+    "Key": "UI.Trait.DescBoostSpeedAdd",
+    "KR": "켜 두는 동안 모든 산업의 작업 속도가 오릅니다.",
+    "EN": "While active, work speed rises in every industry."
+  },
+  {
+    "Key": "UI.Trait.DescBoostYieldAdd",
+    "KR": "켜 두는 동안 모든 산업의 산출량이 늘어납니다.",
+    "EN": "While active, yield rises in every industry."
+  },
+  {
+    "Key": "UI.Trait.DescBoostExpAdd",
+    "KR": "켜 두는 동안 작업하는 캐릭터가 받는 경험치가 늘어납니다.",
+    "EN": "While active, working characters earn more EXP."
+  },
+  {
+    "Key": "UI.Trait.DescBoostGoldAdd",
+    "KR": "켜 두는 동안 즉시 판매로 받는 골드가 늘어납니다.",
+    "EN": "While active, instant sales earn more gold."
+  },
+  {
+    "Key": "UI.Trait.BoostRule",
+    "KR": "한 번 켜면 {0}분 동안 이어지고, 하루 {1}회 켤 수 있습니다. 부스트는 한 번에 하나만 켜집니다.",
+    "EN": "Each use lasts {0} min, up to {1} times a day. Only one boost can be active at a time."
+  },
+  {
+    "Key": "UI.Trait.DescListing",
+    "KR": "경매장에 동시에 올릴 수 있는 매물이 늘어납니다.",
+    "EN": "Lets you list more items on the auction house at once."
+  },
+  {
+    "Key": "UI.Trait.DescSellPrice",
+    "KR": "인벤토리에서 바로 팔 때 받는 골드가 늘어납니다. 경매장 판매에는 붙지 않습니다.",
+    "EN": "Instant sales from the inventory earn more gold. Does not apply to auction sales."
+  },
+  {
+    "Key": "UI.Trait.DescListingFee",
+    "KR": "경매장에 올릴 때 내는 등록비가 줄어듭니다. 최소 1골드는 냅니다.",
+    "EN": "Lowers the auction listing fee. The minimum fee is 1 gold."
+  },
+  {
+    "Key": "UI.Trait.DescAppraiseCost",
+    "KR": "유물을 감정할 때 드는 골드가 줄어듭니다. 아티팩트 할인과 합쳐 최대 50%입니다.",
+    "EN": "Lowers the gold cost of appraising relics. Up to 50% combined with artifact discounts."
+  },
+  {
+    "Key": "UI.Trait.DescRelicChance",
+    "KR": "발굴에서 유물이 나올 확률이 오릅니다. 아티팩트 효과와 더해집니다.",
+    "EN": "Raises the chance of finding relics while excavating. Adds to artifact effects."
+  },
+  {
+    "Key": "UI.Trait.BoostUse",
+    "KR": "부스트 켜기 (오늘 {0}/{1}회)",
+    "EN": "Activate ({0}/{1} today)"
+  },
+  {
+    "Key": "UI.Trait.BoostRunning",
+    "KR": "켜짐 · {0}까지",
+    "EN": "Active · until {0}"
+  },
+  {
+    "Key": "UI.Trait.ConfirmBoost",
+    "KR": "'{0}'을(를) 켭니다.\r\n{1}분 동안 이어집니다.",
+    "EN": "Activate '{0}'?\r\nIt lasts {1} min."
+  },
+  {
+    "Key": "UI.Result.InvalidActiveBoost",
+    "KR": "켤 수 없는 부스트입니다.",
+    "EN": "That boost cannot be activated."
+  },
+  {
+    "Key": "UI.Result.ActiveBoostLocked",
+    "KR": "Lv1 이상이어야 켤 수 있습니다.",
+    "EN": "Reach Lv1 to activate."
+  },
+  {
+    "Key": "UI.Result.ActiveBoostRunning",
+    "KR": "이미 켜진 부스트가 있습니다. 끝난 뒤 다시 켜 주세요.",
+    "EN": "A boost is already active. Try again after it ends."
+  },
+  {
+    "Key": "UI.Result.NotEnoughActiveBoostUse",
+    "KR": "오늘 부스트 횟수를 다 썼습니다.",
+    "EN": "No boost uses left today."
   }
 ]
