@@ -456,7 +456,7 @@ public static class AuctionText
             .Header(Lang.Get("UI.Auction.RuleHeader"))
             .Row(Lang.Get("UI.Auction.UnitPrice"), Lang.Format("UI.Auction.RulePrice", AuctionModel.FormatMaxUnitPrice()))
             .Row(Lang.Get("UI.Auction.RuleCountLabel"), Lang.Format("UI.Auction.RuleCount", AuctionModel.MaxListingCount.ToString("N0")))
-            .Row(Lang.Get("UI.Auction.OnSale"), Lang.Format("UI.Auction.RuleSlots", Constants.AuctionMaxActiveListings.ToString("N0")))
+            .Row(Lang.Get("UI.Auction.OnSale"), Lang.Format("UI.Auction.RuleSlots", AuctionModel.MaxActiveListings.ToString("N0")))
             .Row(Lang.Get("UI.Auction.ListingPeriod"), Lang.Format("UI.Auction.HoursOnly", Constants.AuctionListingHours))
             .Row(Lang.Get("UI.Auction.ListingFee"), AuctionModel.FormatPermille(AuctionModel.ListingFeePermille), Lang.Get("UI.Auction.RuleListingFee"), null)
             .Row(Lang.Get("UI.Auction.SaleFee"), AuctionModel.FormatPermille(Constants.AuctionSaleFeePermille), Lang.Get("UI.Auction.RuleSaleFee"), null)

@@ -126,7 +126,7 @@ public class RaidBossDetailPresenter : MonoBehaviour
         DrawRewards(boss.BossTID);
     }
 
-    // 상자 → 상자에서 나오는 골드 · 보스 전용 재료 · 등급별 아티팩트
+    // 상자 → 상자에서 나오는 골드 · 보스 전용 재료 · 추가 아이템 · 등급별 아티팩트
     private void DrawRewards(int bossTid)
     {
         int used = 0;
@@ -147,10 +147,18 @@ public class RaidBossDetailPresenter : MonoBehaviour
 
             if (row.RewardMaterialTID > 0)
             {
-                // 수량은 상자마다 굴린다(T-253) — 아이콘에는 가장 적은 수량을 보인다
-                _rewards.Get(used++).Bind(ItemIconContent.ForItem(row.RewardMaterialTID, row.RewardMaterialCounts[0]),
+                // 수량은 상자마다 굴린다(T-253) — 아이콘에는 수량을 싣지 않고, 보조 줄에 '2~4개'로 적는다
+                _rewards.Get(used++).Bind(ItemIconContent.ForItem(row.RewardMaterialTID, 1),
                                           GameDataLoader.GetItemName(row.RewardMaterialTID),
-                                          Lang.Get("UI.Raid.RewardSure"));
+                                          MaterialCountText(row.RewardMaterialCounts));
+            }
+
+            // 추가 아이템(큰 회복 물약 등) — 아티팩트와 따로 굴린다. 0이면 없는 보스다
+            if (row.RewardBonusItemTID > 0)
+            {
+                _rewards.Get(used++).Bind(ItemIconContent.ForItem(row.RewardBonusItemTID, 1),
+                                          GameDataLoader.GetItemName(row.RewardBonusItemTID),
+                                          $"{row.BonusItemChancePermille / 10f:0.#}%");
             }
 
             // 아티팩트는 상자 1개에서 최대 1개 — 확률은 같은 칸의 '‰'
@@ -163,5 +171,27 @@ public class RaidBossDetailPresenter : MonoBehaviour
         }
 
         _rewards.HideFrom(used);
+    }
+
+    // 재료 수량 후보 → '2~4개 · 상자에서 확정'. 후보가 하나뿐이면 범위 없이 그 수량만 적는다
+    private static string MaterialCountText(int[] counts)
+    {
+        if (counts.Length == 0)
+        {
+            return Lang.Get("UI.Raid.RewardSure");
+        }
+
+        int min = counts[0];
+        int max = counts[0];
+
+        foreach (int count in counts)
+        {
+            min = Mathf.Min(min, count);
+            max = Mathf.Max(max, count);
+        }
+
+        return min == max
+            ? Lang.Format("UI.Raid.RewardSureCount", min)
+            : Lang.Format("UI.Raid.RewardSureRange", min, max);
     }
 }

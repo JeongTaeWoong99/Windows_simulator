@@ -13,7 +13,7 @@ using UnityEngine.UI;
 // ■ 취소하면 물건은 **우편**으로 돌아오고 등록비는 돌려받지 못한다. 확인 창에서 먼저 알린다.
 // ■ 공용 검색창은 받은 목록을 이름으로 거르기만 한다 — 서버에 묻지 않는다.
 // ■ 쪽으로 나눈다 — 한 쪽 9줄('AuctionModel.RowsPerPage'). 내 매물은 한 번에 다 받으므로 [◀][▶]는 받은 목록을 자르기만 한다.
-// ■ 판매 중이 상한(Constants.AuctionMaxActiveListings)이면 [+ 판매 등록]을 잠근다.
+// ■ 판매 중이 상한(AuctionModel.MaxActiveListings)이면 [+ 판매 등록]을 잠근다.
 public class AuctionMyListingPresenter : MonoBehaviour, IAuctionQueryTarget
 {
     [CenterHeader("머리")]
@@ -345,12 +345,12 @@ public class AuctionMyListingPresenter : MonoBehaviour, IAuctionQueryTarget
                    _contents.Count > 0 ? Lang.Format("UI.Auction.RangeOf", (first + 1).ToString("N0"), (first + _contents.Count).ToString("N0"), matched.ToString("N0")) : "");
 
         int  total  = _auction.MyListings.Count;
-        bool isFull = total >= Constants.AuctionMaxActiveListings;
+        bool isFull = total >= AuctionModel.MaxActiveListings;
 
         emptyText.gameObject.SetActive(_contents.Count == 0);
         emptyText.text = Lang.Get(total == 0 ? "UI.Auction.MyEmpty" : "UI.Auction.MyNoMatch");
 
-        countText.text = $"{Lang.Get("UI.Auction.OnSale")} {UIRichText.Paint(total.ToString("N0"), isFull ? UIThemeRole.Negative : UIThemeRole.HighlightDark)} / {Constants.AuctionMaxActiveListings:N0}";
+        countText.text = $"{Lang.Get("UI.Auction.OnSale")} {UIRichText.Paint(total.ToString("N0"), isFull ? UIThemeRole.Negative : UIThemeRole.HighlightDark)} / {AuctionModel.MaxActiveListings:N0}";
 
         string received = AuctionModel.FormatReceivedAgo(_auction.MyListingsReceivedAt);
 

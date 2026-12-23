@@ -314,6 +314,7 @@ public static class EquipLabel
             .Row(Lang.Get("UI.Equip.Kind"), GetKindName(row.EquipKind))
             .Row(Lang.Get("UI.Equip.BaseStat"), GetEffectText(equipTid));
 
+        AddRaidStatRow(content, equipTid);
         addStateRows?.Invoke(content);
 
         content.Row(Lang.Get("UI.Equip.InstantSellPrice"), Lang.Format("UI.Equip.Gold", $"{AuctionModel.InstantSellPrice(row.BasePrice):N0}"), Lang.Get("UI.Equip.InventorySell"), null)
@@ -325,6 +326,29 @@ public static class EquipLabel
         AddStatRows(content, options);
 
         return content;
+    }
+
+    // '레이드 능력치' 줄 — 장비를 바꿀 때 얼마나 오르는지 보이게 한다(#219). 레이드 능력치가 없는 장비면 줄을 두지 않는다.
+    private static void AddRaidStatRow(TooltipContent content, int equipTid)
+    {
+        (int attack, int health) = RaidStats.OfEquip(equipTid);
+
+        var parts = new List<string>(2);
+
+        if (attack > 0)
+        {
+            parts.Add($"{Lang.Get("UI.Equip.Attack")} +{attack:N0}");
+        }
+
+        if (health > 0)
+        {
+            parts.Add($"{Lang.Get("UI.Equip.Health")} +{health:N0}");
+        }
+
+        if (parts.Count > 0)
+        {
+            content.Row(Lang.Get("UI.Equip.RaidStat"), string.Join(" · ", parts));
+        }
     }
 
     // 이 칸에 낄 수 있는 종류인가. 클라가 목록을 거를 때만 쓴다 —

@@ -1,11 +1,11 @@
-using System;
+﻿using System;
 using System.Threading;
 using Cysharp.Threading.Tasks;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// 레이드 화면 머리 줄 — 제목 · 도전권(칸 3개 · n/3 · 충전 안내) · [X].
+// 레이드 화면 머리 줄 — 제목 · 도전권(칸 · n/상한 · 충전 안내) · [X]. 상한이 깔린 칸보다 크면 칸을 복제해 늘린다.
 // 열어 둔 채 충전 시각(한국시간 00시)이 지나면 상태를 다시 청한다 — 서버는 물어봐야 충전을 계산한다.
 public class RaidHeaderPresenter : MonoBehaviour
 {
@@ -105,16 +105,43 @@ public class RaidHeaderPresenter : MonoBehaviour
         Lang.Changed  -= Refresh;
     }
 
+    // 상한(관리소 노드로 늘어난다)이 깔린 칸보다 많으면 마지막 칸을 복제해 채운다 (Refresh)
+    private void EnsurePipCount(int count)
+    {
+        if (ticketPips.Length == 0 || count <= ticketPips.Length)
+        {
+            return;
+        }
+
+        var pips = new Image[count];
+        Array.Copy(ticketPips, pips, ticketPips.Length);
+
+        Image last = ticketPips[^1];
+        for (int i = ticketPips.Length; i < count; i++)
+        {
+            pips[i] = Instantiate(last, last.transform.parent);
+            pips[i].name = $"{last.name} ({i})";
+            // 머리 줄은 가로 배치라 형제 순서가 곧 위치다 — 끝에 붙으면 [X] 뒤로 간다
+            pips[i].transform.SetSiblingIndex(pips[i - 1].transform.GetSiblingIndex() + 1);
+        }
+
+        ticketPips = pips;
+    }
+
     // 도전권을 그린다 (Start · OnEnable · RaidModel.Changed 구독)
     private void Refresh()
     {
+        EnsurePipCount(_raid.TicketCap);
+
+        // 상한보다 많은 칸은 끈다 — 상한이 줄 일은 없지만 접속 직후 기본값(3)에서 시작한다
         for (int i = 0; i < ticketPips.Length; i++)
         {
+            ticketPips[i].gameObject.SetActive(i < _raid.TicketCap);
             ticketPips[i].color = i < _raid.TicketCount ? filledColor : emptyColor;
         }
 
         ticketText.text = _raid.HasStatus
-            ? $"{_raid.TicketCount}/{RaidModel.MaxTickets}  {Lang.Get(_raid.IsTicketFull ? "UI.Raid.TicketFull" : "UI.Raid.TicketRecharge")}"
+            ? $"{_raid.TicketCount}/{_raid.TicketCap}  {Lang.Get(_raid.IsTicketFull ? "UI.Raid.TicketFull" : "UI.Raid.TicketRecharge")}"
             : "";
 
         StopRechargeWait();

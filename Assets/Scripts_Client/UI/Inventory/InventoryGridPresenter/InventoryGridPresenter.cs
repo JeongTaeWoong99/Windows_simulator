@@ -388,6 +388,7 @@ public class InventoryGridPresenter : MonoBehaviour
         _data.StorageSlotsResponded      += OnStorageSlotsResponded;
         _data.WarehouseTransferResponded += OnStorageSlotsResponded; // 대기를 닫는 일은 같다
         _data.EntityLockCompleted        += OnEntityLockCompleted;
+        _data.TraitsChanged              += OnTraitsChanged; // 관리소 칸 노드가 칸 수를 바꾼다 (T-241)
 
         // 응축 창의 대상·재료가 바뀌면 칸 표시(테두리·체크·흑백)를 다시 그린다.
         // ※ 켜고 끌 때 풀지 않는다 — 응축 창이 닫힐 때의 알림(표시 걷기)을 격자가 꺼져 있어도 놓치면 안 된다.
@@ -457,12 +458,23 @@ public class InventoryGridPresenter : MonoBehaviour
         _data.StorageSlotsResponded      -= OnStorageSlotsResponded;
         _data.WarehouseTransferResponded -= OnStorageSlotsResponded;
         _data.EntityLockCompleted        -= OnEntityLockCompleted;
+        _data.TraitsChanged              -= OnTraitsChanged;
 
         characterCondense.SelectionChanged -= Redraw;
         equipEnchant.TargetChanged         -= Redraw;
 
         scrollRect.onValueChanged.RemoveListener(OnScrollChanged);
         Grids.Remove(this);
+    }
+
+    // 특성 레벨이 바뀌었다 — 칸 노드면 칸 수가 바뀐다 (PlayerDataModel.TraitsChanged 구독).
+    // 꺼져 있으면 그리지 않는다 — 켜질 때 'OnEnable'이 다시 그린다.
+    private void OnTraitsChanged()
+    {
+        if (isActiveAndEnabled)
+        {
+            Redraw();
+        }
     }
 
     #region 구독
@@ -2518,7 +2530,8 @@ public class InventoryGridPresenter : MonoBehaviour
             return;
         }
 
-        int capacity = Mathf.Max(0, _data.GetStorageCapacity(container, tab));
+        // 칸 노드가 내려가 칸 수보다 많이 들고 있으면(서버는 넘친 칸을 제자리에 둔다) 넘친 칸까지 연다 — 가진 것이 숨지 않게
+        int capacity = Mathf.Max(0, _data.GetStorageCapacity(container, tab), _current?.Count ?? 0);
 
         if (capacity == _openFrames)
         {

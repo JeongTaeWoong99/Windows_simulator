@@ -930,9 +930,9 @@ public class AuctionRegisterPresenter : MonoBehaviour
     private void RefreshCard()
     {
         long active = _auction.MyListings.Count;
-        bool isFull = active >= Constants.AuctionMaxActiveListings;
+        bool isFull = active >= AuctionModel.MaxActiveListings;
 
-        slotsText.text = $"{UIRichText.Label(Lang.Get("UI.Auction.OnSale"))} {UIRichText.Paint(active.ToString("N0"), isFull ? UIThemeRole.Negative : UIThemeRole.HighlightDark)} / {Constants.AuctionMaxActiveListings:N0}";
+        slotsText.text = $"{UIRichText.Label(Lang.Get("UI.Auction.OnSale"))} {UIRichText.Paint(active.ToString("N0"), isFull ? UIThemeRole.Negative : UIThemeRole.HighlightDark)} / {AuctionModel.MaxActiveListings:N0}";
 
         bool has = _selectedKey != 0L;
 

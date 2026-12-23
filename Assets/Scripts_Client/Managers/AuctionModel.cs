@@ -111,6 +111,9 @@ public class AuctionModel : MonoService<AuctionModel>
     private NetworkManager  _network = null!;
     private PlayerDataModel _data    = null!;
 
+    // 정적 계산(즉시 판매가 · 등록비)이 읽는 특성 상태 — 'Start'에서 잡는다. 잡기 전에는 노드 효과 없이 센다.
+    private static PlayerDataModel? s_data;
+
     private bool _isSubscribed;
     private bool _isReady; // Start 완료 여부 — OnEnable 재구독 가드
 
@@ -193,6 +196,7 @@ public class AuctionModel : MonoService<AuctionModel>
     {
         _network = NetworkManager.Instance;
         _data    = Services.Get<PlayerDataModel>();
+        s_data   = _data;
 
         Subscribe();
 
@@ -761,12 +765,16 @@ public class AuctionModel : MonoService<AuctionModel>
             : Lang.Format("UI.Common.ReceivedMinutesAgo", (int)ago.TotalMinutes);
     }
 
-    // 즉시 판매가 — 인벤토리에서 바로 팔 때 받는 정해진 값(BasePrice x SellRatePermille).
-    public static long InstantSellPrice(int basePrice) => basePrice * Constants.SellRatePermille / 1000L;
+    // 즉시 판매가 — 인벤토리에서 바로 팔 때 받는 값(BasePrice x SellRatePermille) + 상회 판매가 노드 · 골드 부스트 가산.
+    public static long InstantSellPrice(int basePrice) => ApplySellBonus(basePrice * Constants.SellRatePermille / 1000L);
 
-    // 즉시 판매 합계 — N개를 한꺼번에 팔 때. **서버 'ShopService'와 같은 순서로 곱한다**(개수까지 곱한 뒤 나눈다) —
+    // 즉시 판매 합계 — N개를 한꺼번에 팔 때. **서버 'ShopService'와 같은 순서로 곱한다**(개수까지 곱한 뒤 나누고, 가산은 그 합에 한 번) —
     // 개당 값에 개수를 곱하면 비율이 1000이 아닐 때 끝자리가 서버와 어긋난다.
-    public static long InstantSellTotal(int basePrice, long count) => basePrice * count * Constants.SellRatePermille / 1000L;
+    // ※ 여러 줄을 한 번에 파는 판매 바구니는 줄마다 가산을 붙여 더한다 — 서버(요청 합계에 한 번)와 끝자리가 몇 골드 어긋날 수 있다.
+    public static long InstantSellTotal(int basePrice, long count) => ApplySellBonus(basePrice * count * Constants.SellRatePermille / 1000L);
+
+    // 즉시 판매 가산(상회 판매가 노드 + 골드 부스트) — 서버 'User.ApplySellBoost'와 같은 식. 거래소 판매에는 붙지 않는다.
+    private static long ApplySellBonus(long gold) => s_data != null ? s_data.ApplySellBonus(gold) : gold;
 
     // 경매 단가 하한 — 즉시 판매가가 곧 바닥이다. 서버 'AuctionRules.MinUnitPrice'와 같은 식(최소 1).
     public static long MinUnitPrice(int basePrice) => Math.Max(basePrice, 1L);
@@ -791,11 +799,14 @@ public class AuctionModel : MonoService<AuctionModel>
         return MaxUnitPrice % Jo == 0 ? Lang.Format("UI.Common.Trillion", $"{MaxUnitPrice / Jo:N0}") : MaxUnitPrice.ToString("N0");
     }
 
-    // 등록비 비율(천분율) — 안내 문구의 '1%'에 쓴다.
-    public static long ListingFeePermille => Constants.AuctionListingFeePermille;
+    // 등록비 비율(천분율) — 기본에서 상회 등록비 할인 노드를 뺀 값. 안내 문구의 '1%'에 쓴다.
+    public static long ListingFeePermille => s_data != null ? s_data.AuctionListingFeePermille : Constants.AuctionListingFeePermille;
 
-    // 등록비 — 총액의 천분율, 최소 1. 서버 'AuctionRules.ListingFee'와 같은 식이다.
-    public static long ListingFee(long totalPrice) => Math.Max(1L, totalPrice * Constants.AuctionListingFeePermille / 1000L);
+    // 동시에 걸 수 있는 매물 수 — 기본 + 상회 매물 칸 노드.
+    public static int MaxActiveListings => s_data != null ? s_data.MaxActiveListings : (int)Constants.AuctionMaxActiveListings;
+
+    // 등록비 — 총액의 천분율(노드 할인 반영), 최소 1. 서버 'AuctionRules.ListingFee'와 같은 식이다.
+    public static long ListingFee(long totalPrice) => Math.Max(1L, totalPrice * ListingFeePermille / 1000L);
 
     // 판매 수수료 — 총액의 천분율(내림). 서버 'AuctionRules.SaleFee'와 같은 식이다.
     public static long SaleFee(long totalPrice) => totalPrice * Constants.AuctionSaleFeePermille / 1000L;

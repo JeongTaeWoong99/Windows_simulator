@@ -98,6 +98,11 @@ public static class RaidStats
         return (int)(basis * (PermilleBase + percent) / PermilleBase + flat);
     }
 
+    // 장비 하나가 주는 레이드 고정 능력치 — 장비 툴팁이 쓴다(#219). 인챈트 옵션은 빼고 장비 표 값만이다.
+    public static (int Attack, int Health) OfEquip(int equipTid)
+        => (ValueOf(RaidStatSource.Equip, equipTid, RaidStatType.Attack),
+            ValueOf(RaidStatSource.Equip, equipTid, RaidStatType.Health));
+
     // 능력치 표의 값 하나. 없으면 0.
     // ※ 표를 훑는다 — 사전을 만들어 두지 않는다. 편성 창을 그릴 때(사람이 누를 때)만 부른다.
     private static int ValueOf(RaidStatSource source, int sourceTid, RaidStatType type)

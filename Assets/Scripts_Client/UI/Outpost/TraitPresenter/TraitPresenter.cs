@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using GameData;
 using MikaNetwork;
 using MikaProtocol;
@@ -57,6 +58,12 @@ public class TraitPresenter : MonoBehaviour
 
     [SerializeField, Tooltip("버튼 글씨 — '레벨 올리기 (1점)'. 비용을 코드가 채운다")]
     private TMP_Text confirmLabel = null!;
+
+    [SerializeField, Tooltip("관리소 부스트 노드를 골랐을 때만 보이는 [부스트 켜기] 버튼 (T-241). OnClick은 코드가 연결한다")]
+    private Button boostButton = null!;
+
+    [SerializeField, Tooltip("[부스트 켜기] 글씨 — 남은 횟수 · 켜져 있으면 끝나는 시각을 코드가 채운다")]
+    private TMP_Text boostLabel = null!;
 
     [CenterHeader("색")]
     [SerializeField, Tooltip("[레벨 올리기] — 지금 올릴 수 있을 때")]
@@ -153,6 +160,8 @@ public class TraitPresenter : MonoBehaviour
         this.RequireRef(detailEmptyText, nameof(detailEmptyText));
         this.RequireRef(confirmButton,   nameof(confirmButton));
         this.RequireRef(confirmLabel,    nameof(confirmLabel));
+        this.RequireRef(boostButton,     nameof(boostButton));
+        this.RequireRef(boostLabel,      nameof(boostLabel));
 
         _data = Services.Get<PlayerDataModel>();
         _ui   = Services.Get<UIManager>();
@@ -162,6 +171,7 @@ public class TraitPresenter : MonoBehaviour
         _links = new UIRowList<Image>(linkPrefab, linkArea);
 
         confirmButton.onClick.AddListener(OnConfirmClicked);
+        boostButton.onClick.AddListener(OnBoostClicked);
         helpTooltip.SetProvider(BuildHelpTooltip);
     }
 
@@ -213,6 +223,8 @@ public class TraitPresenter : MonoBehaviour
         _data.TraitsChanged       += Redraw;      // 특성 레벨 (로그인 목록 · 올리기 응답)
         _data.BuildingsChanged    += Redraw;      // 건물 레벨이 곧 포인트다
         _data.TraitLearnCompleted += OnTraitLearnCompleted;
+        _data.BoostChanged        += Redraw;      // 부스트 켬 · 끝남 · 남은 횟수
+        _data.BoostUseCompleted   += OnBoostUseCompleted;
         Lang.Changed              += Redraw;
     }
 
@@ -228,6 +240,8 @@ public class TraitPresenter : MonoBehaviour
         _data.TraitsChanged       -= Redraw;
         _data.BuildingsChanged    -= Redraw;
         _data.TraitLearnCompleted -= OnTraitLearnCompleted;
+        _data.BoostChanged        -= Redraw;
+        _data.BoostUseCompleted   -= OnBoostUseCompleted;
         Lang.Changed              -= Redraw;
     }
 
@@ -383,6 +397,7 @@ public class TraitPresenter : MonoBehaviour
         {
             requirementText.text = DescribePoint(null);
             confirmButton.gameObject.SetActive(false);
+            boostButton.gameObject.SetActive(false);
 
             return;
         }
@@ -410,8 +425,62 @@ public class TraitPresenter : MonoBehaviour
 
         confirmButton.gameObject.SetActive(!isMax);
         confirmLabel.text = Lang.Format("UI.Trait.LevelUp", trait.TraitPoint);
-        PaintConfirm(!hasUnmet && pointOk);
+        PaintButton(confirmButton, !hasUnmet && pointOk);
+
+        RedrawBoost(trait, level);
     }
+
+    // [부스트 켜기] — 부스트 노드를 골랐을 때만 보인다 (RedrawDetail에서 호출).
+    //
+    // 켤 수 있으면 강조색, 아니면 회색이지만 눌리게 둔다 — 누르면 이유(Lv0 · 켜져 있음 · 횟수)가 알림으로 뜬다.
+    // ※ 끝나는 시각은 PC 시계로 적는다 — 남은 시간을 매초 세지 않는다(끝나면 서버 알림이 'BoostChanged'로 다시 그린다).
+    private void RedrawBoost(UserTraitTableRow trait, int level)
+    {
+        bool isBoost = IsBoostEffect(trait.EffectType);
+
+        boostButton.gameObject.SetActive(isBoost);
+
+        if (!isBoost)
+        {
+            return;
+        }
+
+        int running = _data.RunningBoostTid;
+
+        boostLabel.text = running == trait.UserTraitTID
+            ? Lang.Format("UI.Trait.BoostRunning", BoostEndText())
+            : Lang.Format("UI.Trait.BoostUse", _data.BoostRemainingUses, GameData.Constants.ActiveBoostDailyUses);
+
+        PaintButton(boostButton, CanBoost(trait, level) == null);
+    }
+
+    // 부스트가 끝나는 시각 — '14:32' (PC 시계 기준).
+    private string BoostEndText()
+    {
+        DateTimeOffset end = DateTimeOffset.FromUnixTimeMilliseconds(_data.ActiveBoostUntilUnixMs) - ServerClock.Offset;
+
+        return end.ToLocalTime().ToString("HH:mm");
+    }
+
+    // 부스트를 켤 수 없는 이유 — 켤 수 있으면 null. 순서는 서버 판정과 같다(Lv0 → 켜져 있음 → 횟수).
+    private string? CanBoost(UserTraitTableRow trait, int level)
+    {
+        if (level <= trait.BaseLevel)
+        {
+            return Lang.Get("UI.Result.ActiveBoostLocked");
+        }
+
+        if (_data.RunningBoostTid != 0)
+        {
+            return Lang.Get("UI.Result.ActiveBoostRunning");
+        }
+
+        return _data.BoostRemainingUses <= 0 ? Lang.Get("UI.Result.NotEnoughActiveBoostUse") : null;
+    }
+
+    private static bool IsBoostEffect(UserTraitEffect effect)
+        => effect is UserTraitEffect.BoostSpeedAdd or UserTraitEffect.BoostYieldAdd
+                  or UserTraitEffect.BoostExpAdd or UserTraitEffect.BoostGoldAdd;
 
     // 비교 상자를 채운다 (RedrawDetail에서 호출).
     //
@@ -457,21 +526,21 @@ public class TraitPresenter : MonoBehaviour
     private static string Paint(string text, bool ok)
         => $"<color=#{Hex(ok ? UIThemeRole.Positive : UIThemeRole.Negative)}>{text}</color>";
 
-    // [레벨 올리기] 색 — 지금 올릴 수 있으면 강조색, 아니면 회색 (RedrawDetail에서 호출).
+    // [레벨 올리기] · [부스트 켜기] 색 — 지금 누를 수 있으면 강조색, 아니면 회색 (RedrawDetail에서 호출).
     //
     // ※ 'interactable'은 끄지 않는다 — 눌러서 이유를 들을 수 있어야 한다. 그래서 색만 'ColorBlock'으로 바꾼다
     //   ('UIThemeColor'가 구운 값과 같은 공식 — 바탕은 흰색, 틴트가 역할 색).
-    private void PaintConfirm(bool ready)
+    private void PaintButton(Button button, bool ready)
     {
         Color      color  = UIThemePalette.Of(ready ? confirmReadyRole : confirmBlockedRole);
-        ColorBlock colors = confirmButton.colors;
+        ColorBlock colors = button.colors;
 
         colors.normalColor      = color;
         colors.highlightedColor = UIThemePalette.HoverOf(color);
         colors.pressedColor     = UIThemePalette.PressedOf(color);
         colors.selectedColor    = color;
 
-        confirmButton.colors = colors;
+        button.colors = colors;
     }
 
     // 테마 색을 리치 텍스트용 16진수로 — 색을 코드에 박지 않고 팔레트를 따른다.
@@ -508,6 +577,44 @@ public class TraitPresenter : MonoBehaviour
 
             case UserTraitEffect.RaidPotionThresholdAdd:
                 return $"{Lang.Get("UI.Trait.RaidPotionThreshold")} {FormatPermille(value)}";
+
+            case UserTraitEffect.ResourceSlotAdd:
+                return Lang.Format("UI.Trait.ResourceSlot", value);
+
+            case UserTraitEffect.CharacterSlotAdd:
+                return Lang.Format("UI.Trait.CharacterSlot", value);
+
+            case UserTraitEffect.EquipSlotAdd:
+                return Lang.Format("UI.Trait.EquipSlot", value);
+
+            case UserTraitEffect.RaidTicketCapAdd:
+                return Lang.Format("UI.Trait.RaidTicket", value);
+
+            case UserTraitEffect.BoostSpeedAdd:
+                return $"{Lang.Get("UI.Trait.Speed")} {FormatPermille(value)}";
+
+            case UserTraitEffect.BoostYieldAdd:
+                return $"{Lang.Get("UI.WorkStation.Yield")} {FormatPermille(value)}";
+
+            case UserTraitEffect.BoostExpAdd:
+                return $"{Lang.Get("UI.Equip.Exp")} {FormatPermille(value)}";
+
+            case UserTraitEffect.BoostGoldAdd:
+            case UserTraitEffect.SellPriceAdd:
+                return $"{Lang.Get("UI.Trait.SellGold")} {FormatPermille(value)}";
+
+            case UserTraitEffect.AuctionListingAdd:
+                return Lang.Format("UI.Trait.Listing", value);
+
+            // 등록비 천분율에서 빼는 값이다 — 1%가 0.9%가 되면 '-0.1%p'
+            case UserTraitEffect.AuctionListingFeeDiscount:
+                return Lang.Format("UI.Trait.ListingFee", $"{value / 10f:0.#}");
+
+            case UserTraitEffect.AppraiseCostDiscount:
+                return Lang.Format("UI.Trait.AppraiseCost", $"{value / 10f:0.#}");
+
+            case UserTraitEffect.RelicChanceAdd:
+                return $"{Lang.Get("UI.Trait.RelicChance")} {FormatPermille(value)}";
 
             default:
                 return "";
@@ -572,6 +679,40 @@ public class TraitPresenter : MonoBehaviour
 
             case UserTraitEffect.RaidPotionThresholdAdd:
                 return Lang.Get("UI.Trait.DescRaidPotionThreshold");
+
+            case UserTraitEffect.ResourceSlotAdd:
+                return Lang.Get("UI.Trait.DescResourceSlot");
+
+            case UserTraitEffect.CharacterSlotAdd:
+                return Lang.Get("UI.Trait.DescCharacterSlot");
+
+            case UserTraitEffect.EquipSlotAdd:
+                return Lang.Get("UI.Trait.DescEquipSlot");
+
+            case UserTraitEffect.RaidTicketCapAdd:
+                return Lang.Get("UI.Trait.DescRaidTicket");
+
+            case UserTraitEffect.BoostSpeedAdd:
+            case UserTraitEffect.BoostYieldAdd:
+            case UserTraitEffect.BoostExpAdd:
+            case UserTraitEffect.BoostGoldAdd:
+                return $"{Lang.Get("UI.Trait.Desc" + trait.EffectType)} "
+                     + Lang.Format("UI.Trait.BoostRule", GameData.Constants.ActiveBoostDurationMinutes, GameData.Constants.ActiveBoostDailyUses);
+
+            case UserTraitEffect.AuctionListingAdd:
+                return Lang.Get("UI.Trait.DescListing");
+
+            case UserTraitEffect.SellPriceAdd:
+                return Lang.Get("UI.Trait.DescSellPrice");
+
+            case UserTraitEffect.AuctionListingFeeDiscount:
+                return Lang.Get("UI.Trait.DescListingFee");
+
+            case UserTraitEffect.AppraiseCostDiscount:
+                return Lang.Get("UI.Trait.DescAppraiseCost");
+
+            case UserTraitEffect.RelicChanceAdd:
+                return Lang.Get("UI.Trait.DescRelicChance");
 
             default:
                 return "";
@@ -748,6 +889,55 @@ public class TraitPresenter : MonoBehaviour
         {
             _learnWait.Fail(ResultMessages.ToText(code));
         }
+    }
+
+    // [부스트 켜기]를 눌렀다 — 고른 부스트 노드를 켠다 (boostButton.onClick).
+    // ※ 클라 판정은 안내일 뿐이다. 서버가 다시 검사하고, 거절이면 'OnBoostUseCompleted'가 이유를 띄운다.
+    private void OnBoostClicked()
+    {
+        if (!GameDataLoader.TryGetUserTrait(_selectedTraitTid, out var trait) || !IsBoostEffect(trait.EffectType))
+        {
+            return;
+        }
+
+        string? reason = CanBoost(trait, _data.GetTraitLevel(trait.UserTraitTID));
+
+        if (reason != null)
+        {
+            _wait.RaiseRefusal(reason);
+
+            return;
+        }
+
+        if (!_data.IsLoggedIn)
+        {
+            ClientLogger.Warn(ClientLogger.Send, "부스트 켜기 요청을 보내지 않았다 — 로그인이 먼저다");
+
+            return;
+        }
+
+        string name = Loc.Get(trait.NameLocKey);
+
+        _ui.AskConfirm(Lang.Format("UI.Trait.ConfirmBoost", name, GameData.Constants.ActiveBoostDurationMinutes),
+                       () =>
+                       {
+                           ClientLogger.Info(ClientLogger.Send, $"부스트 켜기 요청 — {trait.UserTraitTID}");
+                           _data.RequestBoost(trait.UserTraitTID);
+                       });
+    }
+
+    // 부스트 켜기 결과 (PlayerDataModel.BoostUseCompleted 구독). 상태는 이미 'BoostChanged'로 다시 그려졌다.
+    private void OnBoostUseCompleted(EResultCode code)
+    {
+        if (code != EResultCode.Ok)
+        {
+            _wait.RaiseRefusal(ResultMessages.ToText(code));
+
+            return;
+        }
+
+        FindNode(_selectedTraitTid)?.PlayLevelUp();
+        Services.Get<SoundManager>().PlaySfx(Sounds.LevelUp);
     }
 
     // 이 특성을 그리는 노드 — 트리에 없으면 null (OnTraitLearnCompleted에서 호출)

@@ -29,9 +29,8 @@ using UnityEngine;
 // - 능력치 계산: 'RaidStats'(표시용).
 public class RaidModel : MonoService<RaidModel>
 {
-    // 편성 자리 수 · 도전권 최대 장수 · 전투 제한 시간 — 서버 'RaidBattleSimulator'(MaxPartySize · TimeLimitMs) · 'RaidTicketState'(Capacity)와 같은 값이다.
+    // 편성 자리 수 · 전투 제한 시간 — 서버 'RaidBattleSimulator'(MaxPartySize · TimeLimitMs)와 같은 값이다.
     public const int PartySize       = 3;
-    public const int MaxTickets      = 3;
     public const int BattleTimeLimit = 60_000;
 
     private const string PotionPrefKey = "Raid.Potion."; // 뒤에 물약 TID를 붙인다
@@ -59,7 +58,10 @@ public class RaidModel : MonoService<RaidModel>
     // 다음 충전 시각(Unix ms, UTC). 가득 찼으면 0일 수 있다.
     public long NextRechargeUnixMs { get; private set; }
 
-    public bool IsTicketFull => TicketCount >= MaxTickets;
+    // 도전권 매일 충전 상한 — 기본 + 관리소 노드(T-241). 서버가 상태에 실어 보낸다. 받기 전에는 기본값이다.
+    public int TicketCap { get; private set; } = (int)Constants.RaidTicketBaseCap;
+
+    public bool IsTicketFull => TicketCount >= TicketCap;
 
     // 보스 전부 — 잠긴 보스도 들어 있다. 레벨 순.
     public IReadOnlyList<RaidBossInfo> Bosses => _bosses;
@@ -390,6 +392,7 @@ public class RaidModel : MonoService<RaidModel>
         HasStatus          = true;
         IsUnlocked         = res.Unlocked;
         TicketCount        = res.TicketCount;
+        TicketCap          = res.TicketCap > 0 ? res.TicketCap : (int)Constants.RaidTicketBaseCap;
         NextRechargeUnixMs = res.NextRechargeUnixMs;
 
         SetBosses(res.Bosses);

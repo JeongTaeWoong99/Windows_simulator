@@ -172,12 +172,42 @@ public class PlayerDataModel : MonoService<PlayerDataModel>
         return false;
     }
 
-    // 보관함 탭 하나의 칸 수 — 지금은 모든 유저·모든 탭이 인벤토리 'Constants.StorageCapacity' · 창고 'Constants.WarehouseCapacity'다.
+    // 보관함 탭 하나의 칸 수 — 창고는 'Constants.WarehouseCapacity', 인벤토리는 'Constants.StorageCapacity' + 관리소 칸 노드(T-241).
     //
     // ★ 칸 수를 묻는 곳은 여기 하나다 — 칸 프레임('InventoryGridPresenter')은 이 값만큼 열고 나머지는 끈다.
-    //   유저마다 칸이 늘어나는 확장(특성 등)이 생기면 서버가 유저별 칸 수를 보내고, 이 메서드가 그 값을 돌려주면 된다(이슈 #73).
+    // ⚠️ 서버 'User.StorageCapacityOf'의 사본이다 — 자원 탭은 자원 칸, 캐릭터 탭은 캐릭터 칸, 그 밖(장비·아티팩트 한 격자)은 장비 칸 노드.
     public int GetStorageCapacity(EContainer container, EStorageTab tab)
-        => (int)(container == EContainer.Warehouse ? Constants.WarehouseCapacity : Constants.StorageCapacity);
+    {
+        if (container == EContainer.Warehouse)
+        {
+            return (int)Constants.WarehouseCapacity;
+        }
+
+        UserTraitEffect slotEffect = tab switch
+        {
+            EStorageTab.Resource  => UserTraitEffect.ResourceSlotAdd,
+            EStorageTab.Character => UserTraitEffect.CharacterSlotAdd,
+            _                     => UserTraitEffect.EquipSlotAdd,
+        };
+
+        return (int)Constants.StorageCapacity + GetTraitEffectSum(slotEffect, EIndustryType.None);
+    }
+
+    // 경매장에 동시에 걸 수 있는 매물 수 — 기본 + 상회 매물 칸 노드(T-243). 서버 'User.MaxActiveListings'와 같다.
+    public int MaxActiveListings
+        => (int)Constants.AuctionMaxActiveListings + GetTraitEffectSum(UserTraitEffect.AuctionListingAdd, EIndustryType.None);
+
+    // 경매 등록비 천분율 — 기본에서 상회 등록비 할인 노드(T-249)를 뺀다. 0 밑으로는 내려가지 않는다.
+    public int AuctionListingFeePermille
+        => Mathf.Max(0, (int)Constants.AuctionListingFeePermille - GetTraitEffectSum(UserTraitEffect.AuctionListingFeeDiscount, EIndustryType.None));
+
+    // 즉시 판매 골드 가산(천분율) — 상회 판매가 노드(T-249) + 켜진 골드 부스트(T-241). 서버 'User.ApplySellBoost'의 가산분이다.
+    public int SellBonusPermille
+        => GetTraitEffectSum(UserTraitEffect.SellPriceAdd, EIndustryType.None) + GetBoostEffect(UserTraitEffect.BoostGoldAdd);
+
+    // 즉시 판매 골드에 가산을 붙인다 — 서버와 같이 합계를 먼저 구한 뒤 한 번만 곱하고 소수는 버린다.
+    public long ApplySellBonus(long gold)
+        => gold * (Constants.WorkSpeedScale + SellBonusPermille) / Constants.WorkSpeedScale;
 
     // 내가 가진 캐릭터들.
     //
@@ -480,7 +510,7 @@ public class PlayerDataModel : MonoService<PlayerDataModel>
         return sum;
     }
 
-    // 이 유물 1개의 감정 비용 — 기본 비용에 장착한 아티팩트의 감정 할인을 붙인다(서버 'User.GetAppraiseCost'와 같은 식).
+    // 이 유물 1개의 감정 비용 — 기본 비용에 아티팩트와 감정소 노드(T-249)의 감정 할인을 더해 붙인다(서버 'User.GetAppraiseCost'와 같은 식).
     // 0이면 골드 없이 여는 상자다. 실제 차감은 서버가 정한다 — 이 값은 보여 주고 미리 막는 데만 쓴다.
     public long GetAppraiseCost(int itemId)
     {
@@ -491,7 +521,8 @@ public class PlayerDataModel : MonoService<PlayerDataModel>
             return 0L;
         }
 
-        int  discount = GetArtifactEffectSum(UserTraitEffect.AppraiseCostDiscount);
+        int  discount = GetArtifactEffectSum(UserTraitEffect.AppraiseCostDiscount)
+                      + GetTraitEffectSum(UserTraitEffect.AppraiseCostDiscount, EIndustryType.None);
         long scale    = Constants.WorkSpeedScale;
 
         return baseCost * (scale - Mathf.Clamp(discount, 0, MaxAppraiseDiscountPermille)) / scale;
@@ -659,6 +690,59 @@ public class PlayerDataModel : MonoService<PlayerDataModel>
         }
 
         return sum;
+    }
+
+    // ─── 관리소 부스트 (T-241) ───
+    // 서버가 'S_ActiveBoostResponse'로 알려 준 상태 그대로다 — 로그인 직후 · 켤 때 · 끝날 때 온다.
+
+    public int  ActiveBoostTid         { get; private set; } // 켜진 부스트 노드, 0이면 없음
+    public long ActiveBoostUntilUnixMs { get; private set; } // 끝나는 시각(UTC ms), 없으면 0
+    public int  BoostRemainingUses     { get; private set; } // 오늘 남은 횟수
+    public long BoostNextResetUnixMs   { get; private set; } // 횟수가 돌아오는 시각(한국 자정)
+
+    public event Action?              BoostChanged;      // 부스트 상태 갱신됨
+    public event Action<EResultCode>? BoostUseCompleted; // 켜기 결과 (거절 포함 — 켜기를 청한 뒤에만)
+
+    private bool _boostRequested; // 켜기를 청했나 — 로그인·끝남 알림은 결과로 나르지 않는다
+
+    // 지금 켜져 있는 부스트 노드. 끝난 시각이 지났으면 서버 알림이 오기 전이어도 0으로 읽는다.
+    public int RunningBoostTid
+        => ActiveBoostTid != 0 && ServerClock.UtcNowUnixMs < ActiveBoostUntilUnixMs ? ActiveBoostTid : 0;
+
+    // 켜진 부스트의 효과(천분율) — 그 종류가 아니면 0. 서버 'User.GetBoostEffect'와 같다.
+    public int GetBoostEffect(UserTraitEffect effect)
+    {
+        int tid = RunningBoostTid;
+
+        if (tid == 0 || !GameDataLoader.TryGetUserTrait(tid, out var trait) || trait.EffectType != effect)
+        {
+            return 0;
+        }
+
+        return GetTraitEffectSum(effect, EIndustryType.None);
+    }
+
+    // 부스트를 켠다 — 결과는 'BoostUseCompleted'로 온다.
+    public void RequestBoost(int userTraitTid)
+    {
+        _boostRequested = true;
+        NetworkManager.Instance.Send(new C_ActiveBoostUseRequest { UserTraitTID = userTraitTid });
+    }
+
+    private void OnActiveBoostReceived(S_ActiveBoostResponse res)
+    {
+        ActiveBoostTid         = res.ActiveTraitTID;
+        ActiveBoostUntilUnixMs = res.ActiveUntilUnixMs;
+        BoostRemainingUses     = res.RemainingUses;
+        BoostNextResetUnixMs   = res.NextResetUnixMs;
+
+        Notify(BoostChanged);
+
+        if (_boostRequested)
+        {
+            _boostRequested = false;
+            Notify(BoostUseCompleted, res.Result);
+        }
     }
 
     // 우편함 — 안 받은 우편과 받은 지 7일이 안 된 우편. 서버가 준 순서 그대로다(정렬은 화면이 한다).
@@ -874,6 +958,7 @@ public class PlayerDataModel : MonoService<PlayerDataModel>
         ServerPacketHandler.AccountLevelReceived     += OnAccountLevelReceived;
         ServerPacketHandler.UserTraitLearnResponded  += OnUserTraitLearnResponded;
         ServerPacketHandler.UserTraitListReceived    += OnUserTraitListReceived;
+        ServerPacketHandler.ActiveBoostReceived      += OnActiveBoostReceived;
         ServerPacketHandler.BuildingListReceived     += OnBuildingListReceived;
         ServerPacketHandler.BuildingUpgradeResponded += OnBuildingUpgradeResponded;
         ServerPacketHandler.MailListReceived         += OnMailListReceived;
@@ -928,6 +1013,7 @@ public class PlayerDataModel : MonoService<PlayerDataModel>
         ServerPacketHandler.AccountLevelReceived     -= OnAccountLevelReceived;
         ServerPacketHandler.UserTraitLearnResponded  -= OnUserTraitLearnResponded;
         ServerPacketHandler.UserTraitListReceived    -= OnUserTraitListReceived;
+        ServerPacketHandler.ActiveBoostReceived      -= OnActiveBoostReceived;
         ServerPacketHandler.BuildingListReceived     -= OnBuildingListReceived;
         ServerPacketHandler.BuildingUpgradeResponded -= OnBuildingUpgradeResponded;
         ServerPacketHandler.MailListReceived         -= OnMailListReceived;

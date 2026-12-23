@@ -102,7 +102,7 @@ public class RaidResultPresenter : MonoBehaviour
     // '돌문 수호자 보상 상자 × 1을 우편으로 보냈다 · 도전권 2 / 3'
     private static string RewardOf(S_RaidChallengeResponse battle, bool won)
     {
-        string tickets = Lang.Format("UI.Raid.TicketLeft", battle.TicketCount, RaidModel.MaxTickets);
+        string tickets = Lang.Format("UI.Raid.TicketLeft", battle.TicketCount, Services.Get<RaidModel>().TicketCap);
 
         if (!won)
         {

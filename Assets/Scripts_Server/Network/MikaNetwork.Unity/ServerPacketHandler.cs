@@ -851,6 +851,22 @@ namespace MikaNetwork
 
         #endregion
 
+        #region 관리소 부스트 (T-241)
+
+        // 부스트 상태 도착 — 로그인 직후 · 켤 때(거절 포함) · 끝날 때 (구독: PlayerDataModel)
+        public static event Action<S_ActiveBoostResponse>? ActiveBoostReceived;
+
+        // 부스트 상태 (S_ActiveBoostResponse 수신 시 자동 호출)
+        // ※ 거절이어도 나머지 칸은 지금 상태다 — 캐시를 그대로 맞춘다.
+        [PacketHandler]
+        public static void Handle_S_ActiveBoostResponse(ISession session, S_ActiveBoostResponse res)
+        {
+            ClientLogger.Info(ClientLogger.Recv, $"부스트 상태 결과={res.Result}, 켜짐={res.ActiveTraitTID}, 남은 횟수={res.RemainingUses}");
+            ActiveBoostReceived?.Invoke(res);
+        }
+
+        #endregion
+
         #region 테스트용 (연결 확인) — 추후 필요 없어지면 삭제
 
         // 에코 응답 — 왕복 연결 테스트용 (S_EchoResponse 수신 시 자동 호출)
